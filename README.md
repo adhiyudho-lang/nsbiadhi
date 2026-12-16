@@ -34,7 +34,10 @@ Stack: Next.js 15 (static export) · TypeScript · Tailwind CSS 4 · Recharts ·
 
 ## Update data mingguan (Senin 08:00 WIB)
 
-Dashboard **tidak** mengumpulkan data otomatis dan tidak mensimulasikan update live.
+Dashboard tidak live dan tidak mensimulasikan update. Ada dua jalur pembaruan:
+
+- **Otomatis (terjadwal):** sesi Claude Code terjadwal berjalan setiap Senin pukul 07:34 WIB. Sesi ini mengecek sumber publik sesuai [`docs/UPDATE_PLAYBOOK.md`](docs/UPDATE_PLAYBOOK.md), memperbarui `data/*.json`, lalu commit dan push. GitHub Actions kemudian membangun ulang Pages. Situs yang memblokir bot (Tokopedia, Shopee, Monotaro) tidak dapat dicek otomatis.
+- **Manual (impor file):**
 
 1. Kumpulkan intelijen, lalu isi template CSV/Excel. Template diunduh dari tab **Kelola Data**.
 2. Di dashboard, aktifkan **Editor** → tab **Kelola Data** → pilih dataset → unggah file → periksa preview → **Konfirmasi impor**. Data tersimpan di browser Anda saja (label "lokal").

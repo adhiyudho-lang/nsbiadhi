@@ -50,7 +50,7 @@ export function DataTab() {
 
   return (
     <div className="space-y-5">
-      <SectionTitle sub="Dashboard tidak melakukan pengumpulan data otomatis dan tidak mensimulasikan update live. Data diperbarui melalui impor file mingguan (target: Senin 08:00 WIB).">Kelola Data & Evidence Governance</SectionTitle>
+      <SectionTitle sub="Dashboard tidak live dan tidak mensimulasikan update. Data diperbarui setiap Senin (siap sekitar 08:00 WIB) oleh sesi riset Claude terjadwal yang mengecek sumber publik lalu commit ke repo (docs/UPDATE_PLAYBOOK.md), atau lewat impor file manual.">Kelola Data & Evidence Governance</SectionTitle>
 
       <div className="grid gap-5 xl:grid-cols-3">
         <Card eyebrow="Status data" title="Update terakhir yang berhasil">

@@ -107,7 +107,7 @@ export function Header({ onSearch }: { onSearch: () => void }) {
               Update terakhir: <b className={local ? "text-warn" : "text-ink"}>{fmtDate(all.meta.lastSuccessfulUpdate)}</b>
               {local && <span className="ml-1 text-warn">(lokal)</span>}
             </span>
-            <span className="hidden lg:inline">Jadwal: Senin 08:00 WIB · manual/impor</span>
+            <span className="hidden lg:inline">Jadwal: Senin 08:00 WIB · riset web terjadwal (bukan live)</span>
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-2">

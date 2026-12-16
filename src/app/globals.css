@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #050e1f;
+  --color-panel: #0a1a35;
+  --color-card: #0e2347;
+  --color-card2: #11294f;
+  --color-line: #1c3766;
+  --color-ink: #e7e8ec;
+  --color-muted: #9da2b3;
+  --color-dim: #6b7690;
+  --color-cyan: #00b4d4;
+  --color-bsblue: #0044b4;
+  --color-midblue: #3269c3;
+  --color-dark: #002e7c;
+  --color-good: #0ac84e;
+  --color-warn: #ee8700;
+  --color-crit: #f05252;
+  --color-brandy: #ffe600;
+  --font-sans: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --font-head: "MaisonNeueExtended", "Arial Black", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html, body { background: var(--color-bg); color: var(--color-ink); }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+.num { font-variant-numeric: tabular-nums; font-family: var(--font-mono); }
+.eyebrow { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--color-muted); }
+.glow { box-shadow: 0 0 0 1px rgba(0,180,212,.35), 0 0 32px -8px rgba(0,180,212,.35); }
+.scroll-thin::-webkit-scrollbar { height: 6px; width: 6px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: #1c3766; border-radius: 3px; }
+@keyframes ticker { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+.ticker { animation: ticker 60s linear infinite; }
+.ticker:hover { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .ticker { animation: none; } }
+:focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 2px; }
+
+@media print {
+  @page { size: A4 landscape; margin: 10mm; }
+  html, body { background: #fff !important; color: #002e7c !important; }
+  .no-print { display: none !important; }
+  .print-area { margin: 0 !important; padding: 0 !important; }
+  .print-area * { color: #002e7c !important; border-color: #c9ccd6 !important; background: transparent !important; box-shadow: none !important; }
+  .print-area svg text { fill: #002e7c !important; }
+  .print-break { break-inside: avoid; }
+}
+.font-head { font-weight: 800; letter-spacing: -.01em; }

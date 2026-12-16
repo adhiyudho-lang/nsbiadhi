@@ -1,0 +1,7 @@
+[
+  { "id": "DG-TAT-AI", "competitorId": "tatalogam", "feature": "AI Chatbot / Omnichannel", "status": "Documented", "detail": "AI-powered omnichannel messaging terdokumentasi; belum diuji independen.", "evidenceStatus": "Company Claim", "sourceName": "Brief intelijen internal (Desember 2026)", "sourceUrl": "" },
+  { "id": "DG-TAT-REI", "competitorId": "tatalogam", "feature": "B2B Marketplace / e-Catalog", "status": "Documented", "detail": "Hadir di e-catalog REI.", "evidenceStatus": "Company Claim", "sourceName": "Brief intelijen internal (Desember 2026)", "sourceUrl": "" },
+  { "id": "DG-KEN-SEO", "competitorId": "kencana", "feature": "SEO Content", "status": "Documented", "detail": "Konten edukasi untuk aplikator dan pemilik rumah.", "evidenceStatus": "Company Claim", "sourceName": "Brief intelijen internal (Desember 2026)", "sourceUrl": "" },
+  { "id": "DG-KEN-CALC", "competitorId": "kencana", "feature": "Kalkulator Material", "status": "Documented", "detail": "Panduan estimasi material (format panduan; belum dipastikan berupa kalkulator interaktif).", "evidenceStatus": "Company Claim", "sourceName": "Brief intelijen internal (Desember 2026)", "sourceUrl": "" },
+  { "id": "DG-REG-QUOTE", "competitorId": "regional", "feature": "Digital Quotation", "status": "Documented", "detail": "Quotation digital dan visibilitas stok oleh distributor regional (nama belum dicatat).", "evidenceStatus": "Market Indication", "sourceName": "Brief intelijen internal (Desember 2026)", "sourceUrl": "" }
+]

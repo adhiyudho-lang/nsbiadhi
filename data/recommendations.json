@@ -1,0 +1,62 @@
+[
+  {
+    "id": "REC-001", "title": "Counter-positioning sistem struktural sebelum ZIGMA 2027",
+    "trigger": "Kencana mengumumkan ZIGMA (Nov 2026), target nasional 2027", "triggerEventIds": ["EV-2026-11-001"],
+    "implication": "Kencana bergerak dari produk komponen ke sistem struktural; berisiko menggeser spesifikasi proyek residensial dari solusi berbasis baja BlueScope.",
+    "action": "Susun technical benchmark ZIGMA vs solusi rangka berbasis baja BlueScope begitu spesifikasi tersedia; siapkan value proposition sistem untuk developer & aplikator.",
+    "rationale": "Waktu tersedia ±1 kuartal sebelum peluncuran nasional; positioning lebih murah dibangun sebelum pasar terbentuk.",
+    "priority": "P1", "owner": "Product Management", "targetDate": "2027-02-28", "status": "Usulan",
+    "expectedOutcome": "Argumen teknis siap pakai untuk tim sales sebelum ZIGMA diluncurkan.",
+    "opportunityArea": "Product Differentiation", "impact": "High", "probability": "Medium", "urgency": "Kuartal Ini", "confidence": "Sedang"
+  },
+  {
+    "id": "REC-002", "title": "Percepat omnichannel & listing e-catalog developer Steel Solution",
+    "trigger": "Tatalogam: AI omnichannel terdokumentasi + hadir di e-catalog REI", "triggerEventIds": ["EV-2026-12-005", "EV-2026-12-006"],
+    "implication": "Kompetitor memperpendek waktu respons dan memiliki akses langsung ke procurement developer.",
+    "action": "Uji mystery-shopping kanal Tatalogam; tetapkan SLA respons WhatsApp Steel Solution; evaluasi pendaftaran di e-catalog REI.",
+    "rationale": "Kecepatan respons dan kehadiran di kanal developer adalah faktor menang tender perumahan.",
+    "priority": "P1", "owner": "Digital Transformation", "targetDate": "2027-01-31", "status": "Usulan",
+    "expectedOutcome": "Gap respons terukur dan keputusan listing e-catalog REI.",
+    "opportunityArea": "Digital Commerce", "impact": "High", "probability": "High", "urgency": "Segera", "confidence": "Sedang"
+  },
+  {
+    "id": "REC-003", "title": "Komunikasi value coating mass dan benchmark harga spec-matched",
+    "trigger": "Kencana memasarkan rangkaian atap AZ100", "triggerEventIds": ["EV-2026-12-003"],
+    "implication": "Pelanggan dapat membandingkan harga tanpa memperhitungkan perbedaan coating mass; risiko tekanan harga pada produk AZ150.",
+    "action": "Kumpulkan harga spec-matched (grade, BMT, coating mass sama) dan siapkan materi edukasi perbedaan AZ100 vs AZ150 untuk retailer.",
+    "rationale": "Perbandingan yang adil melindungi premium harga BlueScope.",
+    "priority": "P2", "owner": "Commercial", "targetDate": "2027-02-15", "status": "Usulan",
+    "expectedOutcome": "Price ladder terverifikasi dan sales kit coating mass.",
+    "opportunityArea": "Pricing Optimization", "impact": "Medium", "probability": "Medium", "urgency": "Kuartal Ini", "confidence": "Sedang"
+  },
+  {
+    "id": "REC-004", "title": "Kalkulator material & konten edukasi terhubung ke quotation",
+    "trigger": "Kencana: konten edukasi, panduan estimasi, komunitas arsitek", "triggerEventIds": ["EV-2026-12-007", "EV-2026-12-008"],
+    "implication": "Kompetitor membangun preferensi sejak tahap perencanaan (aplikator, arsitek).",
+    "action": "Rilis kalkulator kebutuhan material Steel Solution yang langsung menghasilkan quotation; program konten untuk aplikator dan spesifikator.",
+    "rationale": "Mengonversi traffic edukasi menjadi lead terukur.",
+    "priority": "P2", "owner": "VP Marketing & Sales", "targetDate": "2027-03-31", "status": "Usulan",
+    "expectedOutcome": "Lead quotation dari kalkulator dan engagement aplikator.",
+    "opportunityArea": "Applicator Engagement", "impact": "Medium", "probability": "Medium", "urgency": "Semester Ini", "confidence": "Rendah"
+  },
+  {
+    "id": "REC-005", "title": "Rekrut distributor digital-ready sebagai mitra fulfillment",
+    "trigger": "Distributor regional menawarkan digital quotation & visibilitas stok", "triggerEventIds": ["EV-2026-12-009"],
+    "implication": "Ekspektasi pelanggan terhadap visibilitas stok meningkat; distributor dengan kapabilitas ini adalah kandidat mitra.",
+    "action": "Identifikasi dan profil distributor tersebut; nilai kecocokan sebagai mitra fulfillment Steel Solution.",
+    "rationale": "Mempercepat jangkauan tanpa investasi gudang baru.",
+    "priority": "P2", "owner": "Steel Solution Lead", "targetDate": "2027-02-28", "status": "Usulan",
+    "expectedOutcome": "Shortlist mitra fulfillment per wilayah.",
+    "opportunityArea": "Channel Expansion", "impact": "Medium", "probability": "Medium", "urgency": "Kuartal Ini", "confidence": "Rendah"
+  },
+  {
+    "id": "REC-006", "title": "Bundling sistem Steel Solution vs sistem atap terintegrasi Tatalogam",
+    "trigger": "Tatalogam memasarkan sistem atap terintegrasi", "triggerEventIds": ["EV-2026-12-004"],
+    "implication": "Pembeli residensial dapat memilih satu penyedia sistem lengkap.",
+    "action": "Definisikan paket sistem Steel Solution (rangka + atap + aksesori + aplikator bersertifikat) dan bandingkan proposisinya.",
+    "rationale": "Menyamakan kenyamanan one-stop dengan keunggulan kualitas material.",
+    "priority": "P2", "owner": "Steel Solution Lead", "targetDate": "2027-03-31", "status": "Usulan",
+    "expectedOutcome": "Paket sistem siap dipasarkan.",
+    "opportunityArea": "Customer Experience", "impact": "High", "probability": "Medium", "urgency": "Semester Ini", "confidence": "Sedang"
+  }
+]

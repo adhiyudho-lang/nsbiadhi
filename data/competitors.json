@@ -1,0 +1,15 @@
+[
+  { "id": "bluescope", "name": "NS BlueScope / Steel Solution", "brands": ["Zincalume", "Steel Solution by BlueScope"], "type": "BlueScope", "classificationStatus": "Verified", "productFocus": ["Multi-kategori"], "isSelf": true },
+  { "id": "tatalogam", "name": "Tatalogam / TASO", "brands": ["TASO"], "type": "Direct Competitor", "classificationStatus": "Unverified", "productFocus": ["Light Gauge Steel C75 & Reng", "Metal Roofing / Spandek / Trimdek"] },
+  { "id": "kencana", "name": "Kencana", "brands": ["Kencana", "ZIGMA", "Ecospan", "Ecoclip"], "type": "Direct Competitor", "classificationStatus": "Unverified", "productFocus": ["Light Gauge Steel C75 & Reng", "Metal Roofing / Spandek / Trimdek", "Structural Systems", "Architectural Roofing"] },
+  { "id": "aplus", "name": "Aplus", "brands": ["Aplus"], "type": "Direct Competitor", "classificationStatus": "Unverified", "productFocus": ["Light Gauge Steel C75 & Reng"] },
+  { "id": "sakura", "name": "Sakura Roof", "brands": ["Sakura Roof"], "type": "Direct Competitor", "classificationStatus": "Unverified", "productFocus": ["Metal Roofing / Spandek / Trimdek"] },
+  { "id": "multiroof", "name": "Multi Roof", "brands": ["Multi Roof"], "type": "Direct Competitor", "classificationStatus": "Unverified", "productFocus": ["Metal Roofing / Spandek / Trimdek"] },
+  { "id": "rainbow", "name": "Rainbow Roof", "brands": ["Rainbow Roof"], "type": "Direct Competitor", "classificationStatus": "Unverified", "productFocus": ["Metal Roofing / Spandek / Trimdek"] },
+  { "id": "soka", "name": "Soka", "brands": ["Soka"], "type": "Direct Competitor", "classificationStatus": "Unverified", "productFocus": ["Metal Roofing / Spandek / Trimdek"] },
+  { "id": "decra", "name": "Decra", "brands": ["Decra"], "type": "Direct Competitor", "classificationStatus": "Unverified", "productFocus": ["Stone-Coated Metal Roofing"] },
+  { "id": "gerard", "name": "Gerard", "brands": ["Gerard"], "type": "Direct Competitor", "classificationStatus": "Unverified", "productFocus": ["Stone-Coated Metal Roofing"] },
+  { "id": "histeel", "name": "Hi Steel", "brands": ["Hi Steel"], "type": "Direct Competitor", "classificationStatus": "Unverified", "productFocus": ["Light Gauge Steel C75 & Reng"] },
+  { "id": "primaroof", "name": "Prima Roof", "brands": ["Prima Roof"], "type": "Direct Competitor", "classificationStatus": "Unverified", "productFocus": ["Metal Roofing / Spandek / Trimdek"] },
+  { "id": "regional", "name": "Distributor & Roll Former Regional", "brands": [], "type": "Distributor", "classificationStatus": "Market Indication", "productFocus": ["Multi-kategori"] }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "EV-2026-11-001", "competitorId": "kencana", "title": "Kencana mengumumkan sistem struktural ZIGMA",
+    "eventType": "Product Launch", "category": "Product & Innovation", "productCategory": "Structural Systems",
+    "regions": ["nasional"], "eventDate": "2026-11", "publicationDate": "2026-11", "verificationDate": "",
+    "description": "Kencana mengumumkan ZIGMA, sistem struktural baru, pada November 2026 dengan target peluncuran nasional pada 2027. Spesifikasi teknis (grade, BMT/TCT, coating) belum tersedia.",
+    "sourceName": "Brief intelijen internal (laporan November 2026)", "sourceUrl": "", "sourceType": "Laporan Internal",
+    "evidenceStatus": "Company Claim", "confidence": "Sedang", "businessImpact": "High", "priority": "P1", "novelty": "New",
+    "recommendedAction": "Siapkan technical benchmark dan positioning sistem struktural berbasis baja BlueScope sebelum peluncuran nasional 2027.",
+    "reportingWeek": "2026-11", "notes": "Pengumuman perusahaan; URL siaran pers belum dilampirkan. Revalidasi tanggal pengumuman dan target 2027."
+  },
+  {
+    "id": "EV-2026-12-002", "competitorId": "kencana", "title": "Kencana mempromosikan aplikasi desain Ceiling 3D, Para-Para, Ecospan, Ecoclip",
+    "eventType": "Product Promotion", "category": "Product & Innovation", "productCategory": "Architectural Roofing",
+    "regions": ["nasional"], "eventDate": "", "publicationDate": "", "verificationDate": "",
+    "description": "Kencana menampilkan aplikasi desain Ceiling 3D, Para-Para, Ecospan, dan Ecoclip. Status: produk/aplikasi existing yang sedang dipromosikan — tanggal peluncuran tidak terverifikasi, sehingga tidak dihitung sebagai peluncuran baru.",
+    "sourceName": "Brief intelijen internal (Desember 2026)", "sourceUrl": "", "sourceType": "Laporan Internal",
+    "evidenceStatus": "Company Claim", "confidence": "Sedang", "businessImpact": "Medium", "priority": "P2", "novelty": "Existing",
+    "recommendedAction": "Petakan use-case desain arsitektural yang dapat dilayani portofolio BlueScope dan siapkan materi spesifikasi untuk arsitek.",
+    "reportingWeek": "2026-12"
+  },
+  {
+    "id": "EV-2026-12-003", "competitorId": "kencana", "title": "Rangkaian produk atap Kencana AZ100",
+    "eventType": "Product Promotion", "category": "Product & Innovation", "productCategory": "Metal Roofing / Spandek / Trimdek",
+    "regions": ["nasional"], "eventDate": "", "publicationDate": "", "verificationDate": "",
+    "description": "Kencana memasarkan rangkaian produk atap dengan coating mass AZ100. Perbandingan harga hanya valid terhadap produk dengan coating mass, grade, dan basis ketebalan (BMT/TCT) yang setara.",
+    "sourceName": "Brief intelijen internal (Desember 2026)", "sourceUrl": "", "sourceType": "Laporan Internal",
+    "evidenceStatus": "Company Claim", "confidence": "Sedang", "businessImpact": "Medium", "priority": "P2", "novelty": "Existing",
+    "recommendedAction": "Bangun komunikasi value coating mass (AZ150 vs AZ100) dan benchmark harga spec-matched.",
+    "reportingWeek": "2026-12"
+  },
+  {
+    "id": "EV-2026-12-004", "competitorId": "tatalogam", "title": "Tatalogam memasarkan sistem atap terintegrasi",
+    "eventType": "Product Promotion", "category": "Product & Innovation", "productCategory": "Multi-kategori",
+    "regions": ["nasional"], "eventDate": "", "publicationDate": "", "verificationDate": "",
+    "description": "Tatalogam memposisikan penawaran sebagai sistem atap terintegrasi (rangka + penutup atap + aksesori). Detail komponen dan garansi sistem belum diverifikasi.",
+    "sourceName": "Brief intelijen internal (Desember 2026)", "sourceUrl": "", "sourceType": "Laporan Internal",
+    "evidenceStatus": "Company Claim", "confidence": "Sedang", "businessImpact": "High", "priority": "P2", "novelty": "Existing",
+    "recommendedAction": "Bandingkan proposisi sistem Tatalogam dengan bundling Steel Solution (rangka, atap, aksesori, aplikator).",
+    "reportingWeek": "2026-12"
+  },
+  {
+    "id": "EV-2026-12-005", "competitorId": "tatalogam", "title": "Tatalogam: AI-powered omnichannel messaging terdokumentasi",
+    "eventType": "Digital Capability", "category": "Digital & E-Commerce",
+    "regions": ["nasional"], "eventDate": "", "publicationDate": "", "verificationDate": "",
+    "description": "Kapabilitas pesan omnichannel berbasis AI milik Tatalogam terdokumentasi. Status: Documented — belum diuji secara independen (mystery shopping).",
+    "sourceName": "Brief intelijen internal (Desember 2026)", "sourceUrl": "", "sourceType": "Laporan Internal",
+    "evidenceStatus": "Company Claim", "confidence": "Sedang", "businessImpact": "High", "priority": "P1", "novelty": "Existing",
+    "recommendedAction": "Lakukan uji mystery-shopping kanal Tatalogam dan percepat respons WhatsApp/omnichannel Steel Solution.",
+    "reportingWeek": "2026-12"
+  },
+  {
+    "id": "EV-2026-12-006", "competitorId": "tatalogam", "title": "Tatalogam hadir di e-catalog REI",
+    "eventType": "Digital Capability", "category": "Digital & E-Commerce",
+    "regions": ["nasional"], "eventDate": "", "publicationDate": "", "verificationDate": "",
+    "description": "Tatalogam tercatat hadir di e-catalog REI (Real Estat Indonesia), memberi akses langsung ke pengembang perumahan.",
+    "sourceName": "Brief intelijen internal (Desember 2026)", "sourceUrl": "", "sourceType": "Laporan Internal",
+    "evidenceStatus": "Company Claim", "confidence": "Sedang", "businessImpact": "High", "priority": "P1", "novelty": "Existing",
+    "recommendedAction": "Evaluasi listing Steel Solution di e-catalog REI dan program kemitraan developer.",
+    "reportingWeek": "2026-12"
+  },
+  {
+    "id": "EV-2026-12-007", "competitorId": "kencana", "title": "Kencana: konten edukasi dan panduan estimasi material",
+    "eventType": "Content & Community", "category": "Digital & E-Commerce",
+    "regions": ["nasional"], "eventDate": "", "publicationDate": "", "verificationDate": "",
+    "description": "Kencana mempublikasikan konten edukasi dan panduan estimasi kebutuhan material untuk aplikator dan pemilik rumah.",
+    "sourceName": "Brief intelijen internal (Desember 2026)", "sourceUrl": "", "sourceType": "Laporan Internal",
+    "evidenceStatus": "Company Claim", "confidence": "Sedang", "businessImpact": "Medium", "priority": "P2", "novelty": "Existing",
+    "recommendedAction": "Kembangkan kalkulator material dan konten edukasi Steel Solution yang terhubung ke quotation.",
+    "reportingWeek": "2026-12"
+  },
+  {
+    "id": "EV-2026-12-008", "competitorId": "kencana", "title": "Kencana: engagement komunitas arsitek dan desain",
+    "eventType": "Content & Community", "category": "Digital & E-Commerce",
+    "regions": ["nasional"], "eventDate": "", "publicationDate": "", "verificationDate": "",
+    "description": "Kencana aktif berinteraksi dengan komunitas arsitektur dan desain untuk mendorong spesifikasi produk.",
+    "sourceName": "Brief intelijen internal (Desember 2026)", "sourceUrl": "", "sourceType": "Laporan Internal",
+    "evidenceStatus": "Market Indication", "confidence": "Rendah", "businessImpact": "Medium", "priority": "P3", "novelty": "Existing",
+    "recommendedAction": "Susun program spesifikator (arsitek/konsultan) untuk portofolio BlueScope.",
+    "reportingWeek": "2026-12"
+  },
+  {
+    "id": "EV-2026-12-009", "competitorId": "regional", "title": "Distributor regional menawarkan digital quotation & visibilitas stok",
+    "eventType": "Digital Capability", "category": "Channel & Distribution",
+    "regions": [], "eventDate": "", "publicationDate": "", "verificationDate": "",
+    "description": "Sejumlah distributor regional menawarkan quotation digital dan visibilitas stok. Nama distributor dan wilayah belum dicatat — perlu dilengkapi dari laporan mingguan.",
+    "sourceName": "Brief intelijen internal (Desember 2026)", "sourceUrl": "", "sourceType": "Laporan Internal",
+    "evidenceStatus": "Market Indication", "confidence": "Rendah", "businessImpact": "Medium", "priority": "P2", "novelty": "Existing",
+    "recommendedAction": "Identifikasi distributor dengan kapabilitas ini sebagai kandidat mitra fulfillment Steel Solution.",
+    "reportingWeek": "2026-12"
+  }
+]

@@ -11,7 +11,7 @@
    "jatim"
   ],
   "eventDate": "2026-11-19",
-  "publicationDate": "2026-11-23",
+  "publicationDate": "2026-11-24",
   "verificationDate": "2026-12-16",
   "description": "KENCANA memperkenalkan ZIGMA, inovasi struktur (sistem rangka/kolom) berbahan baja lapis seng (BjLS) yang diposisikan untuk ketahanan gempa, dalam talkshow Jawa Pos Property Week 2026 di Ciputra World Surabaya (19 Nov 2026). Head of Marketing menyatakan target peluncuran nasional 2027. Grade baja, BMT/TCT, dan massa coating belum dipublikasikan.",
   "sourceName": "KENCANA — Berita: Inovasi Struktur Tahan Gempa",
@@ -23,7 +23,7 @@
   "priority": "P1",
   "novelty": "New",
   "recommendedAction": "Siapkan technical benchmark dan positioning sistem struktural berbasis baja BlueScope sebelum peluncuran nasional 2027.",
-  "reportingWeek": "2026-11",
+  "reportingWeek": "2026-R06",
   "notes": "Fakta pengumuman = Verified (situs resmi, bertanggal). Klaim performa tahan gempa = Company Claim, belum diuji."
  },
  {
@@ -49,7 +49,7 @@
   "priority": "P2",
   "novelty": "Existing",
   "recommendedAction": "Petakan use-case desain arsitektural yang dapat dilayani portofolio BlueScope dan siapkan materi spesifikasi untuk arsitek.",
-  "reportingWeek": "2026-12"
+  "reportingWeek": "2026-R08"
  },
  {
   "id": "EV-2026-12-003",
@@ -74,7 +74,7 @@
   "priority": "P2",
   "novelty": "Existing",
   "recommendedAction": "Bangun komunikasi value coating mass (AZ150 vs AZ100) dan benchmark harga spec-matched.",
-  "reportingWeek": "2026-12",
+  "reportingWeek": "2026-R08",
   "notes": "Data produk terakhir diperbarui di situs 2026-10-01. Ketebalan dinyatakan TCT; bandingkan hanya dengan basis TCT yang sama."
  },
  {
@@ -99,7 +99,7 @@
   "priority": "P2",
   "novelty": "Existing",
   "recommendedAction": "Kembangkan kalkulator material dan konten edukasi Steel Solution yang terhubung ke quotation.",
-  "reportingWeek": "2026-12"
+  "reportingWeek": "2026-R08"
  },
  {
   "id": "EV-2026-12-004",
@@ -124,7 +124,7 @@
   "priority": "P2",
   "novelty": "Existing",
   "recommendedAction": "Bandingkan proposisi sistem Tatalogam dengan bundling Steel Solution (rangka, atap, aksesori, aplikator).",
-  "reportingWeek": "2026-12"
+  "reportingWeek": "2026-R08"
  },
  {
   "id": "EV-2026-12-005",
@@ -135,20 +135,21 @@
   "regions": [
    "nasional"
   ],
-  "eventDate": "",
-  "publicationDate": "",
-  "verificationDate": "",
-  "description": "Kapabilitas pesan omnichannel berbasis AI milik Tatalogam terdokumentasi. Status: Documented — belum diuji secara independen (mystery shopping).",
-  "sourceName": "Brief intelijen internal (Desember 2026)",
-  "sourceUrl": "",
-  "sourceType": "Laporan Internal",
-  "evidenceStatus": "Company Claim",
+  "eventDate": "2026-11-09",
+  "publicationDate": "2026-11-09",
+  "verificationDate": "2026-11-09",
+  "description": "Dokumen resmi syarat layanan pesan & kebijakan privasi Tatalogam menyebut kanal Messenger, Instagram, WhatsApp, TikTok dan website, serta penggunaan AI assistant untuk menyusun respons. Yang terverifikasi: keberadaan dokumen. Launch, cakupan otomasi, dan konversi belum terbukti (NV).",
+  "sourceName": "Tatalogam — Syarat & Ketentuan Layanan Pesan / Kebijakan Privasi",
+  "sourceUrl": "https://tatalogam.com/syarat-dan-ketentuan-layanan-pesan/",
+  "sourceType": "Website Resmi",
+  "evidenceStatus": "Verified",
   "confidence": "Sedang",
   "businessImpact": "High",
   "priority": "P1",
   "novelty": "Existing",
   "recommendedAction": "Lakukan uji mystery-shopping kanal Tatalogam dan percepat respons WhatsApp/omnichannel Steel Solution.",
-  "reportingWeek": "2026-12"
+  "reportingWeek": "2026-R03",
+  "notes": "Kebijakan privasi: https://tatalogam.com/tatalogam-com-kebijakan-privasi/ [S10–S11 laporan historis]"
  },
  {
   "id": "EV-2026-12-006",
@@ -159,11 +160,11 @@
   "regions": [
    "nasional"
   ],
-  "eventDate": "",
-  "publicationDate": "",
+  "eventDate": "2026-12",
+  "publicationDate": "2026-12-07",
   "verificationDate": "",
   "description": "Tatalogam tercatat hadir di e-catalog REI (Real Estat Indonesia), memberi akses langsung ke pengembang perumahan.",
-  "sourceName": "Brief intelijen internal (Desember 2026)",
+  "sourceName": "Laporan Komprehensif Residential Steel CI (29 Okt–14 Des 2026) — #07",
   "sourceUrl": "",
   "sourceType": "Laporan Internal",
   "evidenceStatus": "Company Claim",
@@ -172,7 +173,8 @@
   "priority": "P1",
   "novelty": "Existing",
   "recommendedAction": "Evaluasi listing Steel Solution di e-catalog REI dan program kemitraan developer.",
-  "reportingWeek": "2026-12"
+  "reportingWeek": "2026-R07",
+  "notes": "Tanggal peluncuran dan transaksi e-catalog REI belum terverifikasi."
  },
  {
   "id": "EV-2026-12-008",
@@ -196,7 +198,7 @@
   "priority": "P3",
   "novelty": "Existing",
   "recommendedAction": "Susun program spesifikator (arsitek/konsultan) untuk portofolio BlueScope.",
-  "reportingWeek": "2026-12"
+  "reportingWeek": "2026-R08"
  },
  {
   "id": "EV-2026-12-009",
@@ -204,12 +206,16 @@
   "title": "Distributor regional menawarkan digital quotation & visibilitas stok",
   "eventType": "Digital Capability",
   "category": "Channel & Distribution",
-  "regions": [],
+  "regions": [
+   "jabodetabek",
+   "jatim",
+   "nasional"
+  ],
   "eventDate": "",
-  "publicationDate": "",
+  "publicationDate": "2026-12-07",
   "verificationDate": "",
-  "description": "Sejumlah distributor regional menawarkan quotation digital dan visibilitas stok. Nama distributor dan wilayah belum dicatat — perlu dilengkapi dari laporan mingguan.",
-  "sourceName": "Brief intelijen internal (Desember 2026)",
+  "description": "Distributor lokal (Indah Murni, Mitra Histeel, MATERIALKU, SMS Perkasa, Depo Aplus) menampilkan SKU/harga katalog, kalkulator, keranjang, listing stok, dan pengiriman. Kapabilitas berasal dari listing/klaim penjual; SLA dan stok belum diaudit.",
+  "sourceName": "Laporan Komprehensif Residential Steel CI (29 Okt–14 Des 2026) — #05–#07",
   "sourceUrl": "",
   "sourceType": "Laporan Internal",
   "evidenceStatus": "Market Indication",
@@ -218,11 +224,11 @@
   "priority": "P2",
   "novelty": "Existing",
   "recommendedAction": "Identifikasi distributor dengan kapabilitas ini sebagai kandidat mitra fulfillment Steel Solution.",
-  "reportingWeek": "2026-12"
+  "reportingWeek": "2026-R07"
  },
  {
   "verificationDate": "2026-12-16",
-  "reportingWeek": "2026-12",
+  "reportingWeek": "2026-R08",
   "sourceType": "Website Resmi",
   "regions": [
    "nasional"
@@ -246,7 +252,7 @@
  },
  {
   "verificationDate": "2026-12-16",
-  "reportingWeek": "2026-12",
+  "reportingWeek": "2026-R04",
   "sourceType": "Website Resmi",
   "regions": [
    "bali",
@@ -262,7 +268,7 @@
   "eventType": "Content & Community",
   "category": "Promotion",
   "eventDate": "2026-11",
-  "publicationDate": "2026-11-11",
+  "publicationDate": "2026-11-12",
   "description": "Pelatihan aplikator bersama Himpunan Aplikator Indonesia (HAPI) di Bali, Temanggung, Manado, Tangerang, Palembang, dan Mojokerto, dengan pesan material BjLAS SNI 4096:2019, profil SNI 8399:2017, coating AZ100.",
   "sourceName": "KENCANA — Berita: Pelatihan di 6 Kota",
   "sourceUrl": "https://kencanaindonesia.co.id/berita/kencana-gelar-pelatihan-aplikator-baja-ringan-di-6-kota",
@@ -275,7 +281,7 @@
  },
  {
   "verificationDate": "2026-12-16",
-  "reportingWeek": "2026-12",
+  "reportingWeek": "2026-R09",
   "sourceType": "Website Resmi",
   "regions": [
    "sumatra"
@@ -299,7 +305,7 @@
  },
  {
   "verificationDate": "2026-12-16",
-  "reportingWeek": "2026-12",
+  "reportingWeek": "2026-R09",
   "sourceType": "Website Resmi",
   "regions": [
    "jatim"
@@ -324,7 +330,7 @@
  },
  {
   "verificationDate": "2026-12-16",
-  "reportingWeek": "2026-12",
+  "reportingWeek": "2026-R09",
   "sourceType": "Website Resmi",
   "regions": [
    "jatim",
@@ -350,7 +356,7 @@
  },
  {
   "verificationDate": "2026-12-16",
-  "reportingWeek": "2026-12",
+  "reportingWeek": "2026-R09",
   "sourceType": "Website Resmi",
   "regions": [
    "nasional"
@@ -375,7 +381,7 @@
  },
  {
   "verificationDate": "2026-12-16",
-  "reportingWeek": "2026-12",
+  "reportingWeek": "2026-R09",
   "sourceType": "Publikasi Industri",
   "regions": [
    "jabodetabek",
@@ -402,7 +408,7 @@
  },
  {
   "verificationDate": "2026-12-16",
-  "reportingWeek": "2026-12",
+  "reportingWeek": "2026-R09",
   "sourceType": "Website Resmi",
   "regions": [
    "nasional"
@@ -426,7 +432,7 @@
  },
  {
   "verificationDate": "2026-12-16",
-  "reportingWeek": "2026-12",
+  "reportingWeek": "2026-R09",
   "sourceType": "Publikasi Industri",
   "regions": [
    "nasional"
@@ -451,7 +457,7 @@
  },
  {
   "verificationDate": "2026-12-16",
-  "reportingWeek": "2026-12",
+  "reportingWeek": "2026-R09",
   "sourceType": "Publikasi Industri",
   "regions": [
    "jabodetabek"
@@ -473,5 +479,200 @@
   "priority": "P3",
   "novelty": "Existing",
   "recommendedAction": "Pantau perluasan portofolio non-baja Aplus (uPVC) sebagai substitusi atap metal di segmen ekonomis."
+ },
+ {
+  "regions": [
+   "nasional"
+  ],
+  "verificationDate": "2026-12-16",
+  "sourceName": "KENCANA — Berita",
+  "sourceUrl": "https://kencanaindonesia.co.id/berita/mengapa-baja-ringan-perlu-perlindungan-dari-karat-dan-korosi",
+  "sourceType": "Website Resmi",
+  "evidenceStatus": "Verified",
+  "confidence": "Tinggi",
+  "businessImpact": "Low",
+  "recommendedAction": "Siapkan materi anti-karat berbasis data grade/coating BlueScope (AZ150) yang dapat dipertanggungjawabkan.",
+  "novelty": "Existing",
+  "id": "EV-2026-11-020",
+  "competitorId": "kencana",
+  "title": "Kencana: artikel edukasi korosi & perlindungan lapisan Al-Zn",
+  "eventType": "Content & Community",
+  "category": "Digital & E-Commerce",
+  "eventDate": "2026-11-20",
+  "publicationDate": "2026-11-20",
+  "description": "Artikel resmi tentang korosi dan perlindungan lapisan aluminium-seng — bahan komunikasi kualitas, bukan uji komparatif terhadap kompetitor.",
+  "priority": "P3",
+  "reportingWeek": "2026-R05"
+ },
+ {
+  "regions": [
+   "jatim"
+  ],
+  "verificationDate": "2026-12-16",
+  "sourceName": "KENCANA — Berita",
+  "sourceUrl": "https://kencanaindonesia.co.id/berita/enam-tahun-menghijaukan-arjuno-welirang-kencana-group-tanam-6000-bibit-pohon-1",
+  "sourceType": "Website Resmi",
+  "evidenceStatus": "Company Claim",
+  "confidence": "Tinggi",
+  "businessImpact": "Low",
+  "recommendedAction": "Tidak perlu aksi langsung; catat sebagai narasi ESG kompetitor.",
+  "novelty": "Existing",
+  "id": "EV-2026-11-021",
+  "competitorId": "kencana",
+  "title": "Kencana Group: 6 tahun program penghijauan Arjuno-Welirang (6.000 bibit)",
+  "eventType": "Content & Community",
+  "category": "Corporate",
+  "eventDate": "2026-11",
+  "publicationDate": "2026-11-24",
+  "description": "Publikasi sustainability: enam tahun penghijauan, 6.000 bibit pohon. Program berjalan historis; publikasi baru, bukan program baru.",
+  "priority": "P3",
+  "reportingWeek": "2026-R06"
+ },
+ {
+  "regions": [
+   "jatim"
+  ],
+  "verificationDate": "2026-12-16",
+  "sourceName": "KENCANA — Berita",
+  "sourceUrl": "https://kencanaindonesia.co.id/berita/kencana-dukung-24-umkm-melalui-booth-baja-ringan-di-jfest",
+  "sourceType": "Website Resmi",
+  "evidenceStatus": "Verified",
+  "confidence": "Tinggi",
+  "businessImpact": "Medium",
+  "recommendedAction": "Pertimbangkan aktivasi event komunitas/UMKM dengan produk BlueScope sebagai proof-of-use.",
+  "novelty": "New",
+  "id": "EV-2026-12-022",
+  "competitorId": "kencana",
+  "title": "Kencana di JFest: roofing KR5 & hollow untuk 24 booth UMKM",
+  "eventType": "Product Promotion",
+  "category": "Promotion",
+  "productCategory": "Metal Roofing / Spandek / Trimdek",
+  "eventDate": "2026-12-08",
+  "publicationDate": "2026-12-08",
+  "description": "Rilis resmi: penerapan roofing KR5 dan hollow pada 24 booth UMKM di JFest — demonstrasi produk/use-case.",
+  "priority": "P2",
+  "reportingWeek": "2026-R08"
+ },
+ {
+  "regions": [
+   "nasional"
+  ],
+  "verificationDate": "2026-12-16",
+  "sourceName": "KENCANA — Berita",
+  "sourceUrl": "https://kencanaindonesia.co.id/berita/berapa-kebutuhan-baja-ringan-rumah-6x10",
+  "sourceType": "Website Resmi",
+  "evidenceStatus": "Verified",
+  "confidence": "Tinggi",
+  "businessImpact": "High",
+  "recommendedAction": "Bangun roadmap design-to-cart: konten estimasi → kalkulator → quotation Steel Solution.",
+  "novelty": "New",
+  "id": "EV-2026-12-023",
+  "competitorId": "kencana",
+  "title": "Kencana: konten estimasi baja ringan rumah 6x10 → kalkulator",
+  "eventType": "Digital Capability",
+  "category": "Digital & E-Commerce",
+  "eventDate": "2026-12-08",
+  "publicationDate": "2026-12-08",
+  "description": "Artikel estimasi kebutuhan kanal C & reng untuk rumah 6x10 (contoh 110,9 m², 74 batang C, 89 batang reng) yang mengarahkan ke kalkulator digital. Angka ilustratif, bukan BoM teknis.",
+  "priority": "P1",
+  "reportingWeek": "2026-R08"
+ },
+ {
+  "regions": [
+   "jabodetabek"
+  ],
+  "verificationDate": "",
+  "sourceName": "Laporan Komprehensif Residential Steel CI (29 Okt–14 Des 2026) — #07",
+  "sourceUrl": "",
+  "sourceType": "Laporan Internal",
+  "evidenceStatus": "Company Claim",
+  "confidence": "Rendah",
+  "businessImpact": "Low",
+  "recommendedAction": "Jadikan benchmark kualitas data stok/ETA untuk platform Steel Solution.",
+  "novelty": "Existing",
+  "id": "EV-2026-12-024",
+  "competitorId": "histeel",
+  "title": "Mitra Histeel Bekasi mempublikasikan stok TASO C75 4.708 batang",
+  "eventType": "Distribution Expansion",
+  "category": "Channel & Distribution",
+  "eventDate": "2026-12-02",
+  "publicationDate": "2026-12-02",
+  "description": "Klaim stok terpublikasi distributor (TASO C75 0,75: 4.708 batang). Bukan hasil audit gudang.",
+  "priority": "P3",
+  "reportingWeek": "2026-R07"
+ },
+ {
+  "regions": [
+   "nasional"
+  ],
+  "verificationDate": "",
+  "sourceName": "Laporan Komprehensif Residential Steel CI (29 Okt–14 Des 2026) — #06",
+  "sourceUrl": "",
+  "sourceType": "Laporan Internal",
+  "evidenceStatus": "Company Claim",
+  "confidence": "Rendah",
+  "businessImpact": "Medium",
+  "recommendedAction": "Benchmark alur B2B quote & katalog Depo Aplus terhadap SteelHub.",
+  "novelty": "Existing",
+  "id": "EV-2026-11-025",
+  "competitorId": "aplus",
+  "title": "Depo Aplus: klaim >252 item, >11 wilayah, layanan project B2B",
+  "eventType": "Digital Capability",
+  "category": "Digital & E-Commerce",
+  "eventDate": "2026-11",
+  "publicationDate": "2026-11-30",
+  "description": "Depo Aplus mengiklankan variasi katalog, cakupan wilayah dan layanan project B2B. Angka cakupan = klaim penjual, bukan audit fulfillment.",
+  "priority": "P2",
+  "reportingWeek": "2026-R06"
+ },
+ {
+  "regions": [
+   "nasional"
+  ],
+  "verificationDate": "",
+  "sourceName": "Laporan Komprehensif Residential Steel CI (29 Okt–14 Des 2026) — #04",
+  "sourceUrl": "",
+  "sourceType": "Laporan Internal",
+  "evidenceStatus": "Historical Benchmark",
+  "confidence": "Sedang",
+  "businessImpact": "Medium",
+  "recommendedAction": "Gunakan pasangan BMT/TCT sebagai standar perbandingan spesifikasi di pricing intelligence.",
+  "novelty": "Existing",
+  "id": "EV-2026-11-026",
+  "competitorId": "aplus",
+  "title": "Aplus Truss: data teknis G550, AZ100, TCT/BMT 0,75/0,70 & 1,00/0,95",
+  "eventType": "Product Promotion",
+  "category": "Product & Innovation",
+  "productCategory": "Light Gauge Steel C75 & Reng",
+  "eventDate": "2026-11",
+  "publicationDate": "2026-11-16",
+  "description": "Aplus Truss pernah didokumentasikan dengan data teknis G550, AZ100 dan pasangan TCT/BMT 0,75/0,70 atau 1,00/0,95 mm — contoh pentingnya memisahkan BMT dan TCT.",
+  "priority": "P2",
+  "reportingWeek": "2026-R04"
+ },
+ {
+  "regions": [
+   "bali"
+  ],
+  "verificationDate": "",
+  "sourceName": "Laporan Komprehensif Residential Steel CI (29 Okt–14 Des 2026) — #08",
+  "sourceUrl": "",
+  "sourceType": "Laporan Internal",
+  "evidenceStatus": "Historical Benchmark",
+  "confidence": "Sedang",
+  "businessImpact": "Medium",
+  "recommendedAction": "Uji paket material + aplikator dengan total installed cost transparan di Bali.",
+  "novelty": "Existing",
+  "id": "EV-2026-09-027",
+  "competitorId": "regional",
+  "title": "Lagas Jaya Bali: paket pemasangan rangka Kencana C75 Rp195–220rb/m²",
+  "eventType": "Product Promotion",
+  "category": "Pricing",
+  "productCategory": "Light Gauge Steel C75 & Reng",
+  "eventDate": "2026-09-11",
+  "publicationDate": "2026-09-11",
+  "description": "Data Sep 2026: pemasangan rangka atap Kencana C75 nominal 0,75 mm Rp195.000/m² (jarak kuda-kuda 100 cm) dan Rp220.000/m² (80 cm). Bukan proposal aktual.",
+  "priority": "P2",
+  "reportingWeek": "2026-R08"
  }
 ]

@@ -76,89 +76,13 @@
   "brands": [
    "Aplus"
   ],
-  "type": "Direct Competitor",
-  "classificationStatus": "Company Claim",
+  "type": "Roll Former",
+  "classificationStatus": "Verified",
   "productFocus": [
    "Light Gauge Steel C75 & Reng"
   ],
   "website": "https://www.aplus.co.id/",
   "overview": "PT Aplus Pacific; pabrik kedua di Jatiuwung, Tangerang (hollow, baja ringan); 25 tahun pada Nov 2025."
- },
- {
-  "id": "sakura",
-  "name": "Sakura Roof",
-  "brands": [
-   "Sakura Roof"
-  ],
-  "type": "Direct Competitor",
-  "classificationStatus": "Verified",
-  "productFocus": [
-   "Metal Roofing / Spandek / Trimdek"
-  ],
-  "overview": "Merek genteng/atap Tatalogam (Sakura Roof, Sakura MX, Sakura Lite, Sakura DX)."
- },
- {
-  "id": "multiroof",
-  "name": "Multi Roof",
-  "brands": [
-   "Multi Roof"
-  ],
-  "type": "Direct Competitor",
-  "classificationStatus": "Verified",
-  "productFocus": [
-   "Metal Roofing / Spandek / Trimdek"
-  ],
-  "overview": "Merek genteng metal milik PT Tatalogam Lestari (tercantum di layanan garansi SiMantapp)."
- },
- {
-  "id": "rainbow",
-  "name": "Rainbow Roof",
-  "brands": [
-   "Rainbow Roof"
-  ],
-  "type": "Direct Competitor",
-  "classificationStatus": "Unverified",
-  "productFocus": [
-   "Metal Roofing / Spandek / Trimdek"
-  ],
-  "overview": "Rainbow Group (sejak 1981; merek Rainbow, Arista, Maestro) — dari publikasi pihak ketiga, belum diverifikasi ke situs resmi."
- },
- {
-  "id": "soka",
-  "name": "Soka",
-  "brands": [
-   "Soka"
-  ],
-  "type": "Direct Competitor",
-  "classificationStatus": "Verified",
-  "productFocus": [
-   "Metal Roofing / Spandek / Trimdek"
-  ],
-  "overview": "SOKA adalah merek atap metal Zinc-Aluminium milik PT Tatalogam Lestari (halaman produk resmi Tatalogam)."
- },
- {
-  "id": "decra",
-  "name": "Decra",
-  "brands": [
-   "Decra"
-  ],
-  "type": "Direct Competitor",
-  "classificationStatus": "Unverified",
-  "productFocus": [
-   "Stone-Coated Metal Roofing"
-  ]
- },
- {
-  "id": "gerard",
-  "name": "Gerard",
-  "brands": [
-   "Gerard"
-  ],
-  "type": "Direct Competitor",
-  "classificationStatus": "Unverified",
-  "productFocus": [
-   "Stone-Coated Metal Roofing"
-  ]
  },
  {
   "id": "histeel",
@@ -172,18 +96,6 @@
    "Light Gauge Steel C75 & Reng"
   ],
   "overview": "HI STEEL (Jl Wibawa Mukti II No 69, Jatiasih, Bekasi) tercantum sebagai reseller resmi Tatalogam."
- },
- {
-  "id": "primaroof",
-  "name": "Prima Roof",
-  "brands": [
-   "Prima Roof"
-  ],
-  "type": "Direct Competitor",
-  "classificationStatus": "Unverified",
-  "productFocus": [
-   "Metal Roofing / Spandek / Trimdek"
-  ]
  },
  {
   "id": "regional",
@@ -331,6 +243,61 @@
   ],
   "threats": [
    "Volume Galvalume 300 kt/thn (klaim) di Jatim dapat menekan harga substrat lokal"
+  ]
+ },
+ {
+  "id": "prometama",
+  "name": "PT Prometama",
+  "brands": [],
+  "type": "Potential Partner",
+  "classificationStatus": "Unverified",
+  "productFocus": [],
+  "overview": "Ditetapkan internal sebagai potential partner (16 Des 2026). Profil, produk dan lokasi belum diriset."
+ },
+ {
+  "id": "wkd",
+  "name": "PT Wadja Karya Dunia (WKD)",
+  "brands": [],
+  "type": "Potential Partner",
+  "classificationStatus": "Unverified",
+  "productFocus": [],
+  "overview": "Ditetapkan internal sebagai potential partner (16 Des 2026). Profil, produk dan lokasi belum diriset."
+ },
+ {
+  "id": "milono",
+  "name": "PT Milono Truss",
+  "brands": [],
+  "type": "Potential Partner",
+  "classificationStatus": "Unverified",
+  "productFocus": [],
+  "overview": "Ditetapkan internal sebagai potential partner (16 Des 2026). Profil, produk dan lokasi belum diriset."
+ },
+ {
+  "id": "cbm",
+  "name": "PT Cahaya Benteng Mas (CBM)",
+  "brands": [
+   "CBMRoof",
+   "CBMTruss",
+   "CBMHollow",
+   "Seng Super KOALA",
+   "Seng Super KOALA Berlian"
+  ],
+  "type": "Potential Partner",
+  "classificationStatus": "Historical Benchmark",
+  "productFocus": [
+   "Light Gauge Steel C75 & Reng",
+   "Metal Roofing / Spandek / Trimdek"
+  ],
+  "website": "",
+  "overview": "Roll former yang hampir tiga dekade memproduksi penutup atap dengan material dari NS BlueScope Indonesia. Juni 2022: kerja sama merek bersama 'Steel Supplied by BlueScope' untuk CBMRoof, CBMTruss, CBMHollow, Seng Super KOALA dan KOALA Berlian (Kontan, 22 Jun 2022).",
+  "positioning": "Fokus jaminan mutu dan keekonomisan atap, rangka baja ringan dan rangka plafon (Presiden Direktur Novia Budiman, 2022).",
+  "pricingPositioning": "Produk 'CBM Kanal C/Reng' tercatat di daftar harga SMS Perkasa (data historis, 29 Sep 2026); afiliasi merek perlu dikonfirmasi.",
+  "strengths": [
+   "Sudah co-branding 'Steel Supplied by BlueScope' (2022)",
+   "Portofolio atap + rangka + plafon"
+  ],
+  "threats": [
+   "Status kerja sama 2022 belum direvalidasi; risiko beralih ke substrat lain"
   ]
  }
 ]

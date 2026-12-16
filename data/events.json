@@ -929,5 +929,30 @@
   "priority": "P2",
   "novelty": "Existing",
   "notes": "Tanggal klaim tidak tercantum; tanggal = tanggal akses."
+ },
+ {
+  "id": "EV-2022-06-038",
+  "competitorId": "cbm",
+  "title": "NS BlueScope x PT Cahaya Benteng Mas: merek bersama 'Steel Supplied by BlueScope'",
+  "eventType": "Partnership",
+  "category": "Channel & Distribution",
+  "productCategory": "Multi-kategori",
+  "regions": [
+   "nasional"
+  ],
+  "eventDate": "2022-06-21",
+  "publicationDate": "2022-06-22",
+  "verificationDate": "2026-12-16",
+  "description": "CBM (roll former, hampir 3 dekade memakai material NS BlueScope) memakai logo Steel Supplied by BlueScope pada CBMRoof, CBMTruss, CBMHollow, Seng Super KOALA dan KOALA Berlian.",
+  "sourceName": "Kontan — Mengembangkan Merek Bersama, NS BlueScope Gandeng PT Cahaya Benteng Mas",
+  "sourceUrl": "https://industri.kontan.co.id/news/mengembangkan-merek-bersama-ns-bluescope-gandeng-pt-cahaya-benteng-mas",
+  "sourceType": "Publikasi Industri",
+  "evidenceStatus": "Historical Benchmark",
+  "confidence": "Sedang",
+  "businessImpact": "Medium",
+  "priority": "P2",
+  "novelty": "Existing",
+  "reportingWeek": "2026-R09",
+  "recommendedAction": "Revalidasi status co-branding CBM dan jadikan model untuk Prometama, WKD dan Milono Truss."
  }
 ]

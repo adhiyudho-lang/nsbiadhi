@@ -38,6 +38,7 @@ export type ProductCategory =
   | "Stone-Coated Metal Roofing"
   | "Architectural Roofing"
   | "Structural Systems"
+  | "Coated Steel Coil (Substrat)"
   | "Accessories & Insulation"
   | "Multi-kategori";
 

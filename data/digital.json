@@ -395,5 +395,157 @@
   "sourceName": "Laporan Komprehensif Residential Steel CI (29 Okt–14 Des 2026) — #05–#07",
   "sourceUrl": "",
   "reportingWeek": "2026-R07"
+ },
+ {
+  "id": "DG-SAR-WEB",
+  "competitorId": "sarana",
+  "feature": "Website Resmi",
+  "status": "Documented",
+  "detail": "Situs baru (© 2026, dibuat Kresuber Digital): profil, spesifikasi, investor relations, FAQ. Sosial: Instagram @saranalume, YouTube, LinkedIn.",
+  "evidenceStatus": "Verified",
+  "confidence": "Tinggi",
+  "sourceUrl": "https://www.saranacentral.com/",
+  "sourceName": "Saranacentral — Website",
+  "sourceType": "Website Resmi",
+  "verificationDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "category": "Digital & E-Commerce",
+  "reportingWeek": "2026-R09",
+  "regions": [
+   "nasional"
+  ]
+ },
+ {
+  "id": "DG-SAR-QUOTE",
+  "competitorId": "sarana",
+  "feature": "Digital Quotation",
+  "status": "Documented",
+  "detail": "Tombol 'Get Quote' + form 'Sales & Quotation Request' (kategori, kota, volume). Klaim respons dalam 24 jam, proposal tender 2–3 hari kerja.",
+  "evidenceStatus": "Company Claim",
+  "confidence": "Tinggi",
+  "sourceUrl": "https://saranacentral.com/contact/",
+  "sourceName": "Saranacentral — Contact",
+  "sourceType": "Website Resmi",
+  "verificationDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "category": "Digital & E-Commerce",
+  "reportingWeek": "2026-R09",
+  "regions": [
+   "nasional"
+  ]
+ },
+ {
+  "id": "DG-SAR-CAT",
+  "competitorId": "sarana",
+  "feature": "Katalog Produk Online",
+  "status": "Documented",
+  "detail": "Halaman spesifikasi teknis per produk + unduh PDF; tabel umur pakai XTRACOLOR.",
+  "evidenceStatus": "Verified",
+  "confidence": "Tinggi",
+  "sourceUrl": "https://saranacentral.com/products/saranacolor/specifications/",
+  "sourceName": "Saranacentral — Specifications",
+  "sourceType": "Website Resmi",
+  "verificationDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "category": "Digital & E-Commerce",
+  "reportingWeek": "2026-R09",
+  "regions": [
+   "nasional"
+  ]
+ },
+ {
+  "id": "DG-ALX-WEB",
+  "competitorId": "alexindo",
+  "feature": "Website Resmi",
+  "status": "Documented",
+  "detail": "Situs gabungan aluminium & steel (WordPress); halaman produk steel, artikel SEO 'ALEXINDO Steel Coil' (25 Nov 2025). Sosial: Instagram @pt.alexindo, Facebook, YouTube, LinkedIn.",
+  "evidenceStatus": "Verified",
+  "confidence": "Tinggi",
+  "sourceUrl": "https://pt-alexindo.com/",
+  "sourceName": "Alexindo — Website",
+  "sourceType": "Website Resmi",
+  "verificationDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "category": "Digital & E-Commerce",
+  "reportingWeek": "2026-R09",
+  "regions": [
+   "nasional"
+  ]
+ },
+ {
+  "id": "DG-ALX-CAT",
+  "competitorId": "alexindo",
+  "feature": "Katalog Produk Online",
+  "status": "Documented",
+  "detail": "Form 'Download Our Catalogue' (perlu isi data).",
+  "evidenceStatus": "Verified",
+  "confidence": "Tinggi",
+  "sourceUrl": "https://pt-alexindo.com/",
+  "sourceName": "Alexindo — Website",
+  "sourceType": "Website Resmi",
+  "verificationDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "category": "Digital & E-Commerce",
+  "reportingWeek": "2026-R09",
+  "regions": [
+   "nasional"
+  ]
+ },
+ {
+  "id": "DG-ALX-SEO",
+  "competitorId": "alexindo",
+  "feature": "SEO Content",
+  "status": "Documented",
+  "detail": "Artikel blog berbahasa Indonesia tentang lini steel coil, spesifikasi & kapasitas.",
+  "evidenceStatus": "Verified",
+  "confidence": "Tinggi",
+  "sourceUrl": "https://pt-alexindo.com/alexindo-steel-coil/",
+  "sourceName": "Alexindo — Artikel",
+  "sourceType": "Website Resmi",
+  "verificationDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "category": "Digital & E-Commerce",
+  "reportingWeek": "2026-R09",
+  "regions": [
+   "nasional"
+  ]
+ },
+ {
+  "id": "DG-JP-WEB",
+  "competitorId": "javapacific",
+  "feature": "Website Resmi",
+  "status": "Documented",
+  "detail": "Situs statis bilingual; spesifikasi & sertifikasi; berita terakhir Jan 2018. Tidak ada form, katalog unduh, atau tautan sosial media.",
+  "evidenceStatus": "Verified",
+  "confidence": "Tinggi",
+  "sourceUrl": "https://www.javapacific.co.id/",
+  "sourceName": "Java Pacific — Website",
+  "sourceType": "Website Resmi",
+  "verificationDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "category": "Digital & E-Commerce",
+  "reportingWeek": "2026-R09",
+  "regions": [
+   "nasional"
+  ]
+ },
+ {
+  "id": "DG-NAI-WEB",
+  "competitorId": "newasia",
+  "feature": "Website Resmi",
+  "status": "Documented",
+  "detail": "Situs template: produk, karier, pengumuman anti-penipuan loker. Tautan Facebook, Instagram @newasiainternational, LinkedIn, YouTube.",
+  "evidenceStatus": "Verified",
+  "confidence": "Tinggi",
+  "sourceUrl": "https://ptnai.co.id/",
+  "sourceName": "PT New Asia International — Website",
+  "sourceType": "Website Resmi",
+  "verificationDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "category": "Digital & E-Commerce",
+  "reportingWeek": "2026-R09",
+  "regions": [
+   "nasional"
+  ]
  }
 ]

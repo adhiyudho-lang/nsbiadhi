@@ -4743,5 +4743,130 @@
   "regions": [
    "jatim"
   ]
+ },
+ {
+  "verificationDate": "2026-12-16",
+  "reportingWeek": "2026-R09",
+  "sourceType": "Website Resmi",
+  "recommendedAction": "",
+  "id": "LOC-SAR-HQ",
+  "competitorId": "sarana",
+  "name": "Kantor Pusat PT Saranacentral Bajatama Tbk",
+  "locationType": "Cabang",
+  "address": "Jl. P. Jayakarta No. 55, RT.7/RW.7, Mangga Dua Selatan, Kec. Sawah Besar, Jakarta Pusat 10730",
+  "city": "Jakarta Pusat",
+  "regions": [
+   "jabodetabek"
+  ],
+  "category": "Channel & Distribution",
+  "eventDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "description": "Head office; tel. +62 21 6288647, hotline +62 823 1128 0055. Lokasi pabrik tidak dicantumkan di situs.",
+  "sourceName": "Saranacentral — Contact",
+  "sourceUrl": "https://saranacentral.com/contact/",
+  "evidenceStatus": "Verified",
+  "confidence": "Tinggi",
+  "businessImpact": "Medium",
+  "novelty": "Existing"
+ },
+ {
+  "verificationDate": "2026-12-16",
+  "reportingWeek": "2026-R09",
+  "sourceType": "Website Resmi",
+  "recommendedAction": "",
+  "id": "LOC-ALX-P2",
+  "competitorId": "alexindo",
+  "name": "ALEXINDO Plant 2 (Steel) — Dawuan",
+  "locationType": "Pabrik",
+  "address": "Kawasan Industri Mandala Pratama Permai, Dawuan, Cikampek, Jawa Barat 41373",
+  "city": "Karawang (Cikampek)",
+  "regions": [
+   "jabar"
+  ],
+  "category": "Channel & Distribution",
+  "eventDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "description": "Lini CRC, CGL Galvalume, color coating, galvanizing. Beroperasi sejak 2019 (klaim perusahaan). Tel. +62 264 8330 088.",
+  "sourceName": "Alexindo — Steel Contact",
+  "sourceUrl": "https://pt-alexindo.com/steel-contact/",
+  "evidenceStatus": "Verified",
+  "confidence": "Tinggi",
+  "businessImpact": "Medium",
+  "novelty": "Existing"
+ },
+ {
+  "verificationDate": "2026-12-16",
+  "reportingWeek": "2026-R09",
+  "sourceType": "Website Resmi",
+  "recommendedAction": "",
+  "id": "LOC-ALX-P1",
+  "competitorId": "alexindo",
+  "name": "PT Aluminium Extrusion Indonesia Plant 1 (aluminium)",
+  "locationType": "Cabang",
+  "address": "Jl. Raya Bekasi Km 28,7, Jawa Barat 17124",
+  "city": "Bekasi",
+  "regions": [
+   "jabodetabek"
+  ],
+  "category": "Channel & Distribution",
+  "eventDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "description": "Plant aluminium ekstrusi & kantor lokal (info@alexindo.com); bukan lini baja.",
+  "sourceName": "Alexindo — Steel Contact",
+  "sourceUrl": "https://pt-alexindo.com/steel-contact/",
+  "evidenceStatus": "Verified",
+  "confidence": "Tinggi",
+  "businessImpact": "Medium",
+  "novelty": "Existing"
+ },
+ {
+  "verificationDate": "2026-12-16",
+  "reportingWeek": "2026-R09",
+  "sourceType": "Website Resmi",
+  "recommendedAction": "",
+  "id": "LOC-JP-MILL",
+  "competitorId": "javapacific",
+  "name": "Pabrik PT Java Pacific — Krian",
+  "locationType": "Pabrik",
+  "address": "Jl. Raya Surabaya–Krian Km 24–25, Desa Keboharan, Krian, Sidoarjo, Jawa Timur",
+  "city": "Sidoarjo",
+  "regions": [
+   "jatim"
+  ],
+  "category": "Channel & Distribution",
+  "eventDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "description": "HRC, CRC, Javazinc, Javalum. Tel. 031-8981666.",
+  "sourceName": "Java Pacific — Kontak",
+  "sourceUrl": "https://www.javapacific.co.id/contact-us/",
+  "evidenceStatus": "Verified",
+  "confidence": "Tinggi",
+  "businessImpact": "Medium",
+  "novelty": "Existing"
+ },
+ {
+  "verificationDate": "2026-12-16",
+  "reportingWeek": "2026-R09",
+  "sourceType": "Website Resmi",
+  "recommendedAction": "",
+  "id": "LOC-NAI-MILL",
+  "competitorId": "newasia",
+  "name": "Pabrik PT New Asia International — Jabon",
+  "locationType": "Pabrik",
+  "address": "Jl. Raya Tambak Kalisogo Industri No. 1, Tambak Kalisogo, Kec. Jabon, Sidoarjo, Jawa Timur 61272",
+  "city": "Sidoarjo",
+  "regions": [
+   "jatim"
+  ],
+  "category": "Channel & Distribution",
+  "eventDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "description": "HRC, CRC, Galvalume, Galvanized. Office +62 343-845-3317; marketing +62 811-3115-5999.",
+  "sourceName": "PT New Asia International — Contact",
+  "sourceUrl": "https://ptnai.co.id/contact.html",
+  "evidenceStatus": "Verified",
+  "confidence": "Tinggi",
+  "businessImpact": "Medium",
+  "novelty": "Existing"
  }
 ]

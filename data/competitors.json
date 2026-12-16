@@ -194,5 +194,143 @@
   "productFocus": [
    "Multi-kategori"
   ]
+ },
+ {
+  "id": "sarana",
+  "name": "Sarana Steel / Saranacentral Bajatama (BAJA)",
+  "brands": [
+   "SARANALUME®",
+   "SARANACOLOR®",
+   "XTRACOLOR®",
+   "Galvanized"
+  ],
+  "type": "Direct Competitor",
+  "classificationStatus": "Verified",
+  "productFocus": [
+   "Coated Steel Coil (Substrat)"
+  ],
+  "website": "https://www.saranacentral.com/",
+  "overview": "PT Saranacentral Bajatama Tbk (IDX: BAJA), berdiri 1996, anggota Sarana Steel Group (1970). Produsen baja lapis galvanized, AlZn 55% (SARANALUME®, sejak 2010) dan prepainted (SARANACOLOR®) dengan teknologi NOF; ISO 9001. Kantor pusat Jakarta Pusat.",
+  "positioning": "Mengklaim sebagai 'satu-satunya produsen lokal' yang membuat ketiga jenis baja lapis (galvanized, AlZn, painted). Ini klaim perusahaan; NS BlueScope Indonesia juga memproduksi baja AlZn & prepainted di dalam negeri.",
+  "geographicPresence": "Kantor pusat Jl. P. Jayakarta 55, Jakarta Pusat. Lokasi pabrik tidak dicantumkan di situs (perlu verifikasi). Mengklaim ekspor ke Asia Tenggara, Australia, Timur Tengah, Amerika.",
+  "distributionModel": "B2B langsung: RFQ via form/email (sales@), MOQ mulai 25 t (1 kontainer), term EXW/FOB Jakarta (CIF/DDP bisa), lead time standar 2–4 minggu, custom 6–8 minggu (FAQ situs).",
+  "pricingPositioning": "Tidak ada harga publik (Insufficient Verified Data). Laporan Q1 2026: penjualan Rp250,11 miliar (naik dari Rp180,39 miliar), laba kotor hanya Rp5,01 miliar (sekitar 2% dari penjualan), indikasi tekanan margin / harga agresif.",
+  "innovationStrategy": "XTRACOLOR® (Super Durable Polyester) untuk iklim tropis dengan tabel umur pakai AS100–AS200; custom color matching (RAL/colorimeter).",
+  "strengths": [
+   "Portofolio lengkap GI/AlZn/PPGL",
+   "Emiten publik (transparansi data)",
+   "Klaim SNI, JIS G3321, ASTM A792"
+  ],
+  "weaknesses": [
+   "Margin kotor tipis (Q1 2026 sekitar 2%)",
+   "Masih rugi periode Rp10,52 miliar (Q1 2026)",
+   "Bahan baku CRC dibeli dari luar"
+  ],
+  "threats": [
+   "Narasi 'satu-satunya produsen lokal 3 jenis coating' bisa mengaburkan posisi BlueScope",
+   "Substrat murah untuk roll former pesaing"
+  ]
+ },
+ {
+  "id": "alexindo",
+  "name": "Alexindo Steel (PT Aluminium Extrusion Indonesia)",
+  "brands": [
+   "ALEXINDO GAL / GALVALEX",
+   "ALEXINDO GAL COLOR",
+   "ALEXINDO Galvanized",
+   "ALEXINDO CRC"
+  ],
+  "type": "Direct Competitor",
+  "classificationStatus": "Verified",
+  "productFocus": [
+   "Coated Steel Coil (Substrat)"
+  ],
+  "website": "https://pt-alexindo.com/",
+  "overview": "PT Aluminium Extrusion Indonesia (ALEXINDO), produsen aluminium ekstrusi sejak 1972, membuka lini ALEXINDO STEEL di Plant 2 Dawuan, Cikampek (beroperasi sejak 2019 menurut perusahaan): pickling, 6-HI rolling mill, CGL Galvalume (teknologi Nippon Sumikin/NOF), color coating, galvanizing, slitting.",
+  "positioning": "Produsen flat steel terintegrasi CRC → AlZn → prepainted; visi 'Superior Flat Steel Product Brand'.",
+  "geographicPresence": "Plant 2 (steel): Kawasan Industri Mandala Pratama Permai, Dawuan, Cikampek, Jawa Barat. Plant 1 (aluminium): Jl. Raya Bekasi Km 28,7. Klaim pasar domestik & ekspor.",
+  "distributionModel": "B2B langsung (marketing.steel@ / steel@alexindo.com); form inquiry & unduh katalog.",
+  "pricingPositioning": "Tidak ada harga publik (Insufficient Verified Data).",
+  "innovationStrategy": "CGL NOF dengan in-line skinpass, anti-fingerprint, klaim zero-T bending; cat PE/PU/HDP/PVDF; galvanized SNI 2053:2024.",
+  "strengths": [
+   "Integrasi CRC sendiri (360 kt/thn, klaim)",
+   "Teknologi CGL Jepang",
+   "Coating hingga AZ200 & PVDF"
+  ],
+  "weaknesses": [
+   "Brand steel relatif baru vs aluminium",
+   "Data spesifikasi tidak konsisten antar halaman (AZ50–150 vs AZ70–200)"
+  ],
+  "threats": [
+   "Pemasok substrat AZ/PPGL ke roll former Jabar",
+   "Kapasitas AlZn 170 kt + PPGL 100 kt (klaim)"
+  ]
+ },
+ {
+  "id": "javapacific",
+  "name": "Java Pacific (Javalum / Javazinc)",
+  "brands": [
+   "Java Pacific (HRC/CRC)",
+   "Javalum",
+   "Javazinc"
+  ],
+  "type": "Direct Competitor",
+  "classificationStatus": "Verified",
+  "productFocus": [
+   "Coated Steel Coil (Substrat)"
+  ],
+  "website": "https://www.javapacific.co.id/",
+  "overview": "PT Java Pacific, Krian–Sidoarjo, Jawa Timur. Mulai produksi HRC awal 2012 (600.000 t/thn); sejak semester II/2015 juga CRC, zinc coated (Javazinc) dan AlZn coated (Javalum). ISO 9001:2015 (BSI), SNI per produk, TKDN Sucofindo.",
+  "positioning": "Produsen coil lebar sempit (lebar maks 550 mm) dengan coating AlZn ringan (AS50–AS100).",
+  "geographicPresence": "Pabrik Jl. Raya Surabaya–Krian Km 24–25, Desa Keboharan, Krian, Sidoarjo.",
+  "distributionModel": "B2B langsung (tel./email info@); tidak ada katalog distributor di situs.",
+  "pricingPositioning": "Tidak ada harga publik (Insufficient Verified Data). Coating AS50/AS70 menyasar segmen biaya rendah (analisis, bukan data harga).",
+  "innovationStrategy": "Ekspansi kapasitas coated coil: rencana 2 line baru akhir 2018, total 500.000 t/thn (klaim 2018; realisasi belum terverifikasi).",
+  "strengths": [
+   "Integrasi HRC → CRC → coating",
+   "Lokasi dekat basis roll former Jatim",
+   "TKDN"
+  ],
+  "weaknesses": [
+   "Lebar maks 550 mm membatasi aplikasi atap lebar penuh",
+   "Konten situs lama (berita terakhir 2018)"
+  ],
+  "threats": [
+   "Substrat murah AS50–AS70 untuk kanal/reng dan spandek ekonomis di Jatim (indikasi, perlu verifikasi pembeli)"
+  ]
+ },
+ {
+  "id": "newasia",
+  "name": "New Asia International (NAI)",
+  "brands": [
+   "NAI HRC",
+   "NAI CRC",
+   "NAI Galvalume",
+   "NAI Galvanized"
+  ],
+  "type": "Direct Competitor",
+  "classificationStatus": "Verified",
+  "productFocus": [
+   "Coated Steel Coil (Substrat)"
+  ],
+  "website": "https://ptnai.co.id/",
+  "overview": "PT New Asia International, Jabon–Sidoarjo, Jawa Timur. Berdiri 2017; grup asal Tiongkok (Bazhou Xinya Metal Products, Xinli Iron & Steel, Bazhou Xinguan). Produk HRC, CRC, Galvalume, Galvanized, black & bright annealed.",
+  "positioning": "Produsen strip skala besar (klaim): HRC 1,5 juta t/thn, CRC 850 kt, Galvalume 300 kt, Galvanized 300 kt; lebar 600–940 mm.",
+  "geographicPresence": "Pabrik Jl. Raya Tambak Kalisogo Industri No. 1, Kec. Jabon, Sidoarjo 61272.",
+  "distributionModel": "B2B langsung; kontak marketing via telepon/WhatsApp dan alamat Gmail (sales.nai.indo@gmail.com).",
+  "pricingPositioning": "Tidak ada harga publik (Insufficient Verified Data).",
+  "innovationStrategy": "Klaim 'energy-saving and environment protection steel enterprise'; tidak ada detail produk berlabel merek.",
+  "strengths": [
+   "Skala kapasitas besar (klaim)",
+   "Integrasi HRC sendiri",
+   "Dukungan grup baja Tiongkok"
+  ],
+  "weaknesses": [
+   "Tidak ada spesifikasi coating/grade di situs",
+   "Kanal sales memakai email Gmail; peringatan penipuan loker di situs"
+  ],
+  "threats": [
+   "Volume Galvalume 300 kt/thn (klaim) di Jatim dapat menekan harga substrat lokal"
+  ]
  }
 ]

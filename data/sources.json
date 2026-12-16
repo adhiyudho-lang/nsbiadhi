@@ -93,5 +93,53 @@
   "sourceType": "Distributor",
   "accessedDate": "2026-12-16",
   "note": "Termasuk PPN, loco Surabaya."
+ },
+ {
+  "id": "SRC-SAR",
+  "name": "Saranacentral Bajatama — profil, spesifikasi, kontak",
+  "url": "https://saranacentral.com/profile/",
+  "sourceType": "Website Resmi",
+  "accessedDate": "2026-12-16",
+  "note": "Juga /products/saranalume/specification/, /products/saranacolor/specifications/, /products/xtracolor/, /contact/."
+ },
+ {
+  "id": "SRC-BCAS-BAJA",
+  "name": "BCA Sekuritas (IQPlus) — Penjualan bersih BAJA Q1 2026",
+  "url": "https://bcasekuritas.co.id/latest-news/news/penjualan-bersih-saranacentral-bajatama-rp25011-miliar-hingga-maret-2026",
+  "sourceType": "Publikasi Industri",
+  "accessedDate": "2026-12-16",
+  "note": "Terbit 11 Jun 2026."
+ },
+ {
+  "id": "SRC-ALX",
+  "name": "Alexindo — Steel Product & Steel Contact",
+  "url": "https://pt-alexindo.com/steel-product/",
+  "sourceType": "Website Resmi",
+  "accessedDate": "2026-12-16",
+  "note": "Juga /steel-contact/ dan artikel /alexindo-steel-coil/ (25 Nov 2025)."
+ },
+ {
+  "id": "SRC-SO-ALX",
+  "name": "SteelOrbis — NSE supplies new galvanizing line to Indonesia",
+  "url": "https://www.steelorbis.com/steel-news/latest-news/nippon-steel-engineering-supplies-new-galvanizing-line-to-indonesia-1251368.htm",
+  "sourceType": "Publikasi Industri",
+  "accessedDate": "2026-12-16",
+  "note": "6 Jul 2022; historis."
+ },
+ {
+  "id": "SRC-JP",
+  "name": "Java Pacific — Produk & Kapasitas, Kontak, Berita",
+  "url": "https://www.javapacific.co.id/products/",
+  "sourceType": "Website Resmi",
+  "accessedDate": "2026-12-16",
+  "note": ""
+ },
+ {
+  "id": "SRC-NAI",
+  "name": "PT New Asia International — Website, Contact, About",
+  "url": "https://ptnai.co.id/",
+  "sourceType": "Website Resmi",
+  "accessedDate": "2026-12-16",
+  "note": ""
  }
 ]

@@ -1,5 +1,27 @@
 [
-  { "id": "2026-10", "label": "Oktober 2026 — Baseline", "periodStart": "2026-10-01", "periodEnd": "2026-10-31", "type": "Baseline", "status": "Menunggu Upload" },
-  { "id": "2026-11", "label": "November 2026", "periodStart": "2026-11-01", "periodEnd": "2026-11-30", "type": "Bulanan Historis", "status": "Menunggu Upload" },
-  { "id": "2026-12", "label": "Desember 2026", "periodStart": "2026-12-01", "periodEnd": "2026-12-31", "type": "Bulanan Historis", "status": "Diimpor – Perlu Revalidasi", "summary": "Seed awal dari brief: inovasi produk Kencana (ZIGMA, aplikasi desain, AZ100) dan kapabilitas digital Tatalogam (AI omnichannel, e-catalog REI)." }
+ {
+  "id": "2026-10",
+  "label": "Oktober 2026 — Baseline",
+  "periodStart": "2026-10-01",
+  "periodEnd": "2026-10-31",
+  "type": "Baseline",
+  "status": "Menunggu Upload"
+ },
+ {
+  "id": "2026-11",
+  "label": "November 2026",
+  "periodStart": "2026-11-01",
+  "periodEnd": "2026-11-30",
+  "type": "Bulanan Historis",
+  "status": "Menunggu Upload"
+ },
+ {
+  "id": "2026-12",
+  "label": "Desember 2026",
+  "periodStart": "2026-12-01",
+  "periodEnd": "2026-12-31",
+  "type": "Bulanan Historis",
+  "status": "Diimpor – Riset Web 16 Des",
+  "summary": "KENCANA: ZIGMA terverifikasi (diumumkan 19 Nov, target nasional 2027); direktori 83 titik termasuk 18 Kencana Store baru di Jatim/Jateng; pelatihan aplikator bersama HAPI di 6 kota. Tatalogam: 28 Roofmart + 58 + reseller resmi nasional, ekosistem aplikasi (MetalMen, Roof Calculator, e-warranty), Domus Fastrack LGSF untuk segmen perumahan. Temuan brand: KENCANA memakai label 'Colorbond Tropis' dan Tatalogam menyebut 'zincalume' (merek BlueScope)."
+ }
 ]

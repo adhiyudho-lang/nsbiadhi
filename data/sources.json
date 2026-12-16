@@ -1,3 +1,124 @@
 [
-  { "id": "SRC-BRIEF-2026-12", "name": "Brief requirement dashboard (rangkuman laporan intelijen Okt–Des 2026)", "url": "", "sourceType": "Laporan Internal", "accessedDate": "2026-12-16", "note": "Referensi input, bukan source-of-truth. Setiap butir wajib direvalidasi ke sumber primer (URL bertanggal) sebelum ditandai Verified." }
+ {
+  "id": "SRC-BRIEF-2026-12",
+  "name": "Brief requirement dashboard (rangkuman laporan intelijen Okt–Des 2026)",
+  "url": "",
+  "sourceType": "Laporan Internal",
+  "accessedDate": "2026-12-16",
+  "note": "Referensi input, bukan source-of-truth. Setiap butir wajib direvalidasi ke sumber primer (URL bertanggal) sebelum ditandai Verified."
+ },
+ {
+  "id": "SRC-KEN-WEB",
+  "name": "KENCANA — situs resmi (produk, berita, direktori cabang)",
+  "url": "https://kencanaindonesia.co.id/",
+  "sourceType": "Website Resmi",
+  "accessedDate": "2026-12-16",
+  "note": "Data diambil dari API publik yang dipakai situs (/api/v1/public/branches, /products, /articles)."
+ },
+ {
+  "id": "SRC-TAT-WEB",
+  "name": "Tatalogam Lestari — situs resmi (produk, Roofmart, reseller resmi, blog)",
+  "url": "https://tatalogam.com/",
+  "sourceType": "Website Resmi",
+  "accessedDate": "2026-12-16",
+  "note": "Halaman Roofmart & reseller tidak bertanggal; verifikasi = keberadaan per tanggal akses."
+ },
+ {
+  "id": "SRC-RMID-DOMUS",
+  "name": "RM.id — Tatalogam Lestari Hadirkan Domus Fastrack di Danantara Housing Expo 2026",
+  "url": "https://rm.id/baca-berita/ekonomi-bisnis/323680/tatalogam-lestari-hadirkan-domus-fastrack-di-danantara-housing-expo-2026",
+  "sourceType": "Publikasi Industri",
+  "accessedDate": "2026-12-16",
+  "note": "Dari hasil pencarian; halaman belum dibuka langsung."
+ },
+ {
+  "id": "SRC-APLUS",
+  "name": "Aplus Pacific — About",
+  "url": "https://www.aplus.co.id/en/?p=207",
+  "sourceType": "Website Resmi",
+  "accessedDate": "2026-12-16"
+ },
+ {
+  "id": "SRC-INDUSTRY-APLUS",
+  "name": "Industry.co.id — 25 tahun PT Aplus Pacific",
+  "url": "https://www.industry.co.id/read/145880/rayakan-25-tahun-pt-aplus-pacific-bangun-rumah-layak-huni-bersama-habitat-for-humanity-indonesia",
+  "sourceType": "Publikasi Industri",
+  "accessedDate": "2026-12-16"
+ },
+ {
+  "id": "SRC-KEN-WEB",
+  "name": "KENCANA — situs resmi (produk, berita, direktori cabang)",
+  "url": "https://kencanaindonesia.co.id/",
+  "sourceType": "Website Resmi",
+  "accessedDate": "2026-12-16",
+  "note": "Data diambil dari API publik yang dipakai situs (/api/v1/public/branches, /products, /articles)."
+ },
+ {
+  "id": "SRC-TAT-WEB",
+  "name": "Tatalogam Lestari — situs resmi (produk, Roofmart, reseller resmi, blog)",
+  "url": "https://tatalogam.com/",
+  "sourceType": "Website Resmi",
+  "accessedDate": "2026-12-16",
+  "note": "Halaman Roofmart & reseller tidak bertanggal; verifikasi = keberadaan per tanggal akses."
+ },
+ {
+  "id": "SRC-RMID-DOMUS",
+  "name": "RM.id — Tatalogam Lestari Hadirkan Domus Fastrack di Danantara Housing Expo 2026",
+  "url": "https://rm.id/baca-berita/ekonomi-bisnis/323680/tatalogam-lestari-hadirkan-domus-fastrack-di-danantara-housing-expo-2026",
+  "sourceType": "Publikasi Industri",
+  "accessedDate": "2026-12-16",
+  "note": "Dari hasil pencarian; halaman belum dibuka langsung."
+ },
+ {
+  "id": "SRC-APLUS",
+  "name": "Aplus Pacific — About",
+  "url": "https://www.aplus.co.id/en/?p=207",
+  "sourceType": "Website Resmi",
+  "accessedDate": "2026-12-16"
+ },
+ {
+  "id": "SRC-INDUSTRY-APLUS",
+  "name": "Industry.co.id — 25 tahun PT Aplus Pacific",
+  "url": "https://www.industry.co.id/read/145880/rayakan-25-tahun-pt-aplus-pacific-bangun-rumah-layak-huni-bersama-habitat-for-humanity-indonesia",
+  "sourceType": "Publikasi Industri",
+  "accessedDate": "2026-12-16"
+ },
+ {
+  "id": "SRC-KEN-WEB",
+  "name": "KENCANA — situs resmi (produk, berita, direktori cabang)",
+  "url": "https://kencanaindonesia.co.id/",
+  "sourceType": "Website Resmi",
+  "accessedDate": "2026-12-16",
+  "note": "Data diambil dari API publik yang dipakai situs (/api/v1/public/branches, /products, /articles)."
+ },
+ {
+  "id": "SRC-TAT-WEB",
+  "name": "Tatalogam Lestari — situs resmi (produk, Roofmart, reseller resmi, blog)",
+  "url": "https://tatalogam.com/",
+  "sourceType": "Website Resmi",
+  "accessedDate": "2026-12-16",
+  "note": "Halaman Roofmart & reseller tidak bertanggal; verifikasi = keberadaan per tanggal akses."
+ },
+ {
+  "id": "SRC-RMID-DOMUS",
+  "name": "RM.id — Tatalogam Lestari Hadirkan Domus Fastrack di Danantara Housing Expo 2026",
+  "url": "https://rm.id/baca-berita/ekonomi-bisnis/323680/tatalogam-lestari-hadirkan-domus-fastrack-di-danantara-housing-expo-2026",
+  "sourceType": "Publikasi Industri",
+  "accessedDate": "2026-12-16",
+  "note": "Dari hasil pencarian; halaman belum dibuka langsung."
+ },
+ {
+  "id": "SRC-APLUS",
+  "name": "Aplus Pacific — About",
+  "url": "https://www.aplus.co.id/en/?p=207",
+  "sourceType": "Website Resmi",
+  "accessedDate": "2026-12-16"
+ },
+ {
+  "id": "SRC-INDUSTRY-APLUS",
+  "name": "Industry.co.id — 25 tahun PT Aplus Pacific",
+  "url": "https://www.industry.co.id/read/145880/rayakan-25-tahun-pt-aplus-pacific-bangun-rumah-layak-huni-bersama-habitat-for-humanity-indonesia",
+  "sourceType": "Publikasi Industri",
+  "accessedDate": "2026-12-16"
+ }
 ]

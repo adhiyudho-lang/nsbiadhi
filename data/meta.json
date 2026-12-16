@@ -1,6 +1,6 @@
 {
-  "lastSuccessfulUpdate": "2026-12-16",
-  "updateNote": "Seed awal dari brief intelijen (contoh di dokumen requirement). Belum ada impor laporan mingguan. Semua record perlu revalidasi sumber.",
-  "nextScheduledUpdate": "2026-12-21 08:00 WIB (proses manual / impor)",
-  "currentReportingWeek": "2026-12"
+ "lastSuccessfulUpdate": "2026-12-16",
+ "updateNote": "Riset web manual 16 Des 2026: situs resmi KENCANA & Tatalogam (produk, direktori cabang, Roofmart, reseller, kanal digital) + media. Harga belum diisi (di luar scope). Item >30 hari ditandai Historical Benchmark. Butir brief lama tanpa URL tetap perlu revalidasi.",
+ "nextScheduledUpdate": "2026-12-21 08:00 WIB (proses manual / impor)",
+ "currentReportingWeek": "2026-12"
 }

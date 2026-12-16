@@ -1,7 +1,393 @@
 [
-  { "id": "DG-TAT-AI", "competitorId": "tatalogam", "feature": "AI Chatbot / Omnichannel", "status": "Documented", "detail": "AI-powered omnichannel messaging terdokumentasi; belum diuji independen.", "evidenceStatus": "Company Claim", "sourceName": "Brief intelijen internal (Desember 2026)", "sourceUrl": "" },
-  { "id": "DG-TAT-REI", "competitorId": "tatalogam", "feature": "B2B Marketplace / e-Catalog", "status": "Documented", "detail": "Hadir di e-catalog REI.", "evidenceStatus": "Company Claim", "sourceName": "Brief intelijen internal (Desember 2026)", "sourceUrl": "" },
-  { "id": "DG-KEN-SEO", "competitorId": "kencana", "feature": "SEO Content", "status": "Documented", "detail": "Konten edukasi untuk aplikator dan pemilik rumah.", "evidenceStatus": "Company Claim", "sourceName": "Brief intelijen internal (Desember 2026)", "sourceUrl": "" },
-  { "id": "DG-KEN-CALC", "competitorId": "kencana", "feature": "Kalkulator Material", "status": "Documented", "detail": "Panduan estimasi material (format panduan; belum dipastikan berupa kalkulator interaktif).", "evidenceStatus": "Company Claim", "sourceName": "Brief intelijen internal (Desember 2026)", "sourceUrl": "" },
-  { "id": "DG-REG-QUOTE", "competitorId": "regional", "feature": "Digital Quotation", "status": "Documented", "detail": "Quotation digital dan visibilitas stok oleh distributor regional (nama belum dicatat).", "evidenceStatus": "Market Indication", "sourceName": "Brief intelijen internal (Desember 2026)", "sourceUrl": "" }
+ {
+  "id": "DG-KEN-WEBSITERES",
+  "competitorId": "kencana",
+  "feature": "Website Resmi",
+  "status": "Documented",
+  "detail": "Situs berbasis aplikasi web dengan API publik (produk, artikel, cabang); data produk diperbarui 2026-10-01.",
+  "evidenceStatus": "Verified",
+  "confidence": "Tinggi",
+  "sourceUrl": "https://kencanaindonesia.co.id/",
+  "sourceName": "KENCANA — Website resmi",
+  "sourceType": "Website Resmi",
+  "verificationDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "category": "Digital & E-Commerce",
+  "reportingWeek": "2026-12",
+  "regions": [
+   "nasional"
+  ]
+ },
+ {
+  "id": "DG-KEN-SEOCONTENT",
+  "competitorId": "kencana",
+  "feature": "SEO Content",
+  "status": "Documented",
+  "detail": "303 artikel di /berita; konten Tips/Edukasi rutin (mis. BMT vs TCT, SNI material vs profil).",
+  "evidenceStatus": "Verified",
+  "confidence": "Tinggi",
+  "sourceUrl": "https://kencanaindonesia.co.id/berita",
+  "sourceName": "KENCANA — Website resmi",
+  "sourceType": "Website Resmi",
+  "verificationDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "category": "Digital & E-Commerce",
+  "reportingWeek": "2026-12",
+  "regions": [
+   "nasional"
+  ]
+ },
+ {
+  "id": "DG-KEN-KALKULATOR",
+  "competitorId": "kencana",
+  "feature": "Kalkulator Material",
+  "status": "Documented",
+  "detail": "Kalkulator/Estimasi Biaya atap dengan riwayat estimasi untuk akun member. Belum diuji end-to-end.",
+  "evidenceStatus": "Verified",
+  "confidence": "Tinggi",
+  "sourceUrl": "https://kencanaindonesia.co.id/kalkulator-kencana",
+  "sourceName": "KENCANA — Website resmi",
+  "sourceType": "Website Resmi",
+  "verificationDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "category": "Digital & E-Commerce",
+  "reportingWeek": "2026-12",
+  "regions": [
+   "nasional"
+  ]
+ },
+ {
+  "id": "DG-KEN-AICHATBOTO",
+  "competitorId": "kencana",
+  "feature": "AI Chatbot / Omnichannel",
+  "status": "Documented",
+  "detail": "'Tanya MiCan!' (asisten) + WhatsApp Halo KENCANA 0811-3115-8000; WhatsApp per cabang di direktori. Belum diuji (mystery shopping).",
+  "evidenceStatus": "Verified",
+  "confidence": "Tinggi",
+  "sourceUrl": "https://kencanaindonesia.co.id/",
+  "sourceName": "KENCANA — Website resmi",
+  "sourceType": "Website Resmi",
+  "verificationDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "category": "Digital & E-Commerce",
+  "reportingWeek": "2026-12",
+  "regions": [
+   "nasional"
+  ]
+ },
+ {
+  "id": "DG-KEN-WHATSAPPCO",
+  "competitorId": "kencana",
+  "feature": "WhatsApp Commerce",
+  "status": "Documented",
+  "detail": "Tautan wa.me pusat dan per cabang KMB; tidak ditemukan katalog/checkout WhatsApp.",
+  "evidenceStatus": "Verified",
+  "confidence": "Tinggi",
+  "sourceUrl": "https://kencanaindonesia.co.id/distributor-kencana",
+  "sourceName": "KENCANA — Website resmi",
+  "sourceType": "Website Resmi",
+  "verificationDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "category": "Digital & E-Commerce",
+  "reportingWeek": "2026-12",
+  "regions": [
+   "nasional"
+  ]
+ },
+ {
+  "id": "DG-KEN-REGISTRASI",
+  "competitorId": "kencana",
+  "feature": "Registrasi Pelanggan",
+  "status": "Documented",
+  "detail": "Registrasi/login akun member di situs.",
+  "evidenceStatus": "Verified",
+  "confidence": "Tinggi",
+  "sourceUrl": "https://kencanaindonesia.co.id/",
+  "sourceName": "KENCANA — Website resmi",
+  "sourceType": "Website Resmi",
+  "verificationDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "category": "Digital & E-Commerce",
+  "reportingWeek": "2026-12",
+  "regions": [
+   "nasional"
+  ]
+ },
+ {
+  "id": "DG-KEN-KATALOGPRO",
+  "competitorId": "kencana",
+  "feature": "Katalog Produk Online",
+  "status": "Documented",
+  "detail": "Katalog 51 produk dengan spesifikasi (grade, TCT, lebar efektif).",
+  "evidenceStatus": "Verified",
+  "confidence": "Tinggi",
+  "sourceUrl": "https://kencanaindonesia.co.id/produk-roofing-wailling-atap",
+  "sourceName": "KENCANA — Website resmi",
+  "sourceType": "Website Resmi",
+  "verificationDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "category": "Digital & E-Commerce",
+  "reportingWeek": "2026-12",
+  "regions": [
+   "nasional"
+  ]
+ },
+ {
+  "id": "DG-KEN-METAADS",
+  "competitorId": "kencana",
+  "feature": "Meta Ads",
+  "status": "Documented",
+  "detail": "Meta Pixel terpasang di situs (indikasi kemampuan retargeting). Tidak membuktikan belanja iklan.",
+  "evidenceStatus": "Market Indication",
+  "confidence": "Sedang",
+  "sourceUrl": "https://kencanaindonesia.co.id/",
+  "sourceName": "KENCANA — Website resmi",
+  "sourceType": "Website Resmi",
+  "verificationDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "category": "Digital & E-Commerce",
+  "reportingWeek": "2026-12",
+  "regions": [
+   "nasional"
+  ]
+ },
+ {
+  "id": "DG-KEN-GOOGLEADS",
+  "competitorId": "kencana",
+  "feature": "Google Ads",
+  "status": "Not Assessed",
+  "detail": "Google Tag Manager terpasang; tag iklan spesifik tidak dapat dipastikan dari HTML.",
+  "evidenceStatus": "Market Indication",
+  "confidence": "Sedang",
+  "sourceUrl": "https://kencanaindonesia.co.id/",
+  "sourceName": "KENCANA — Website resmi",
+  "sourceType": "Website Resmi",
+  "verificationDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "category": "Digital & E-Commerce",
+  "reportingWeek": "2026-12",
+  "regions": [
+   "nasional"
+  ]
+ },
+ {
+  "id": "DG-KEN-SHOPEE",
+  "competitorId": "kencana",
+  "feature": "Shopee",
+  "status": "Not Found",
+  "detail": "Tidak ada tautan marketplace di situs resmi; pencarian web tidak menemukan official store KENCANA (16 Des 2026).",
+  "evidenceStatus": "Market Indication",
+  "confidence": "Sedang",
+  "sourceUrl": "https://kencanaindonesia.co.id/",
+  "sourceName": "KENCANA — Website resmi",
+  "sourceType": "Website Resmi",
+  "verificationDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "category": "Digital & E-Commerce",
+  "reportingWeek": "2026-12",
+  "regions": [
+   "nasional"
+  ]
+ },
+ {
+  "id": "DG-KEN-TOKOPEDIA",
+  "competitorId": "kencana",
+  "feature": "Tokopedia",
+  "status": "Not Found",
+  "detail": "Tidak ada tautan marketplace di situs resmi; hasil pencarian hanya penjual pihak ketiga.",
+  "evidenceStatus": "Market Indication",
+  "confidence": "Sedang",
+  "sourceUrl": "https://kencanaindonesia.co.id/",
+  "sourceName": "KENCANA — Website resmi",
+  "sourceType": "Website Resmi",
+  "verificationDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "category": "Digital & E-Commerce",
+  "reportingWeek": "2026-12",
+  "regions": [
+   "nasional"
+  ]
+ },
+ {
+  "id": "DG-TAT-WEBSITERES",
+  "competitorId": "tatalogam",
+  "feature": "Website Resmi",
+  "status": "Documented",
+  "detail": "Situs WordPress; halaman produk, Roofmart, reseller resmi, blog (38 halaman; posting terbaru 15 Des 2026).",
+  "evidenceStatus": "Verified",
+  "confidence": "Tinggi",
+  "sourceUrl": "https://tatalogam.com/",
+  "sourceName": "Tatalogam — Website resmi",
+  "sourceType": "Website Resmi",
+  "verificationDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "category": "Digital & E-Commerce",
+  "reportingWeek": "2026-12",
+  "regions": [
+   "nasional"
+  ]
+ },
+ {
+  "id": "DG-TAT-SEOCONTENT",
+  "competitorId": "tatalogam",
+  "feature": "SEO Content",
+  "status": "Documented",
+  "detail": "Blog aktif dengan cadence beberapa artikel per minggu (Des 2026), topik LGSF, atap, genteng.",
+  "evidenceStatus": "Verified",
+  "confidence": "Tinggi",
+  "sourceUrl": "https://tatalogam.com/blog/",
+  "sourceName": "Tatalogam — Website resmi",
+  "sourceType": "Website Resmi",
+  "verificationDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "category": "Digital & E-Commerce",
+  "reportingWeek": "2026-12",
+  "regions": [
+   "nasional"
+  ]
+ },
+ {
+  "id": "DG-TAT-KALKULATOR",
+  "competitorId": "tatalogam",
+  "feature": "Kalkulator Material",
+  "status": "Documented",
+  "detail": "Aplikasi Android Roof Calculator (com.tatalogam.roofcalc).",
+  "evidenceStatus": "Verified",
+  "confidence": "Tinggi",
+  "sourceUrl": "https://play.google.com/store/apps/details?id=com.tatalogam.roofcalc",
+  "sourceName": "Tatalogam — Website resmi",
+  "sourceType": "Website Resmi",
+  "verificationDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "category": "Digital & E-Commerce",
+  "reportingWeek": "2026-12",
+  "regions": [
+   "nasional"
+  ]
+ },
+ {
+  "id": "DG-TAT-KATALOGPRO",
+  "competitorId": "tatalogam",
+  "feature": "Katalog Produk Online",
+  "status": "Documented",
+  "detail": "Aplikasi MetalMen (com.tatalogam.metalmen) untuk lihat & pesan produk online. Belum diuji pemesanan.",
+  "evidenceStatus": "Verified",
+  "confidence": "Tinggi",
+  "sourceUrl": "https://play.google.com/store/apps/details?id=com.tatalogam.metalmen",
+  "sourceName": "Tatalogam — Website resmi",
+  "sourceType": "Website Resmi",
+  "verificationDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "category": "Digital & E-Commerce",
+  "reportingWeek": "2026-12",
+  "regions": [
+   "nasional"
+  ]
+ },
+ {
+  "id": "DG-TAT-REGISTRASI",
+  "competitorId": "tatalogam",
+  "feature": "Registrasi Garansi",
+  "status": "Documented",
+  "detail": "SiMantapp Warranty Service (warranty.tatalogam.com) untuk Multi Roof, Multi Sirap, Sakura Roof, Fancy, TASO.",
+  "evidenceStatus": "Verified",
+  "confidence": "Tinggi",
+  "sourceUrl": "https://tatalogam.com/",
+  "sourceName": "Tatalogam — Website resmi",
+  "sourceType": "Website Resmi",
+  "verificationDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "category": "Digital & E-Commerce",
+  "reportingWeek": "2026-12",
+  "regions": [
+   "nasional"
+  ]
+ },
+ {
+  "id": "DG-TAT-WHATSAPPCO",
+  "competitorId": "tatalogam",
+  "feature": "WhatsApp Commerce",
+  "status": "Documented",
+  "detail": "Click-to-chat WhatsApp 08111 920 770 di situs.",
+  "evidenceStatus": "Verified",
+  "confidence": "Tinggi",
+  "sourceUrl": "https://tatalogam.com/contact/",
+  "sourceName": "Tatalogam — Website resmi",
+  "sourceType": "Website Resmi",
+  "verificationDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "category": "Digital & E-Commerce",
+  "reportingWeek": "2026-12",
+  "regions": [
+   "nasional"
+  ]
+ },
+ {
+  "id": "DG-TAT-TIKTOK",
+  "competitorId": "tatalogam",
+  "feature": "TikTok",
+  "status": "Documented",
+  "detail": "Akun TikTok @tatalogam_group ditautkan di situs. Aktivitas/engagement belum diukur.",
+  "evidenceStatus": "Verified",
+  "confidence": "Tinggi",
+  "sourceUrl": "https://www.tiktok.com/@tatalogam_group",
+  "sourceName": "Tatalogam — Website resmi",
+  "sourceType": "Website Resmi",
+  "verificationDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "category": "Digital & E-Commerce",
+  "reportingWeek": "2026-12",
+  "regions": [
+   "nasional"
+  ]
+ },
+ {
+  "id": "DG-TAT-GOOGLEADS",
+  "competitorId": "tatalogam",
+  "feature": "Google Ads",
+  "status": "Not Assessed",
+  "detail": "Google Tag Manager terpasang; tag iklan spesifik tidak dapat dipastikan.",
+  "evidenceStatus": "Market Indication",
+  "confidence": "Sedang",
+  "sourceUrl": "https://tatalogam.com/",
+  "sourceName": "Tatalogam — Website resmi",
+  "sourceType": "Website Resmi",
+  "verificationDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "category": "Digital & E-Commerce",
+  "reportingWeek": "2026-12",
+  "regions": [
+   "nasional"
+  ]
+ },
+ {
+  "id": "DG-TAT-AI",
+  "competitorId": "tatalogam",
+  "feature": "AI Chatbot / Omnichannel",
+  "status": "Documented",
+  "detail": "AI-powered omnichannel messaging terdokumentasi; belum diuji independen.",
+  "evidenceStatus": "Company Claim",
+  "sourceName": "Brief intelijen internal (Desember 2026)",
+  "sourceUrl": ""
+ },
+ {
+  "id": "DG-TAT-REI",
+  "competitorId": "tatalogam",
+  "feature": "B2B Marketplace / e-Catalog",
+  "status": "Documented",
+  "detail": "Hadir di e-catalog REI.",
+  "evidenceStatus": "Company Claim",
+  "sourceName": "Brief intelijen internal (Desember 2026)",
+  "sourceUrl": ""
+ },
+ {
+  "id": "DG-REG-QUOTE",
+  "competitorId": "regional",
+  "feature": "Digital Quotation",
+  "status": "Documented",
+  "detail": "Quotation digital dan visibilitas stok oleh distributor regional (nama belum dicatat).",
+  "evidenceStatus": "Market Indication",
+  "sourceName": "Brief intelijen internal (Desember 2026)",
+  "sourceUrl": ""
+ }
 ]

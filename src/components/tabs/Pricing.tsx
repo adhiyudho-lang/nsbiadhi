@@ -83,13 +83,21 @@ export function PricingTab() {
         .map((p) => ({ ...p, n: normalizePrice(p) })),
     [data.prices, channel, region],
   );
-  const specs = [...new Set(rows.map((r) => r.n.specKey))];
+  // Default group: complete specs first, then most Verified listings, then most rows.
+  const specs = [...new Set(rows.map((r) => r.n.specKey))].sort((a, b) => {
+    const st = (k: string) => {
+      const xs = rows.filter((r) => r.n.specKey === k);
+      return [xs.some((r) => r.n.specComplete) ? 1 : 0, xs.filter((r) => String(r.evidenceStatus).startsWith("Verified")).length, xs.length];
+    };
+    const [x, y] = [st(a), st(b)];
+    return y[0] - x[0] || y[1] - x[1] || y[2] - x[2];
+  });
   const specRows = rows.filter((r) => r.n.specKey === (spec || specs[0]));
   const val = (r: (typeof rows)[number]) => (metric === "raw" ? r.priceIdr : r.n[metric]);
   const benchRow = specRows.find((r) => r.id === bench);
   const incomplete = rows.filter((r) => !r.n.specComplete).length;
 
-  const compData = specRows.filter((r) => val(r)).map((r) => ({ label: `${name(r.competitorId)} · ${r.distributor} · ${fmtDate(r.publicationDate)}`, v: Math.round(val(r)!), id: r.id }));
+  const compData = specRows.filter((r) => val(r)).map((r) => ({ label: `${name(r.competitorId).split(" /")[0]} · ${r.distributor.replace(/ \(laporan #\d+\)/, "")} · ${shortDate(r.publicationDate)}${r.channel === "Wholesale" ? " · grosir" : ""}`, v: Math.round(val(r)!), id: r.id }));
   const channelData = ["Retail", "Wholesale", "Project"].map((c) => {
     const xs = specRows.filter((r) => r.channel === c && val(r));
     return { channel: c, median: xs.length ? Math.round(median(xs.map((x) => val(x)!))) : null, n: xs.length };
@@ -173,11 +181,11 @@ export function PricingTab() {
           {!compData.length ? (
             <Empty hint={noData ? emptyHint : "Tidak ada harga yang dapat dinormalisasi untuk grup spesifikasi ini."} />
           ) : (
-            <ResponsiveContainer width="100%" height={Math.max(220, compData.length * 34)}>
+            <ResponsiveContainer width="100%" height={Math.max(220, compData.length * 30 + 40)}>
               <BarChart data={compData} layout="vertical" margin={{ left: 8, right: 24 }}>
                 <CartesianGrid horizontal={false} stroke="#1C3766" />
                 <XAxis type="number" tick={{ fill: "#9DA2B3", fontSize: 11 }} tickFormatter={(v) => (v / 1000).toFixed(0) + "k"} />
-                <YAxis type="category" dataKey="label" width={170} tick={{ fill: "#E7E8EC", fontSize: 11 }} />
+                <YAxis type="category" dataKey="label" width={250} interval={0} tick={{ fill: "#E7E8EC", fontSize: 11 }} />
                 <Tooltip {...TT} formatter={(v) => [idr(v as number), METRIC_LABEL[metric]]} />
                 <Bar dataKey="v" fill={SERIES[0]} radius={[0, 4, 4, 0]} barSize={16} />
               </BarChart>
@@ -192,7 +200,7 @@ export function PricingTab() {
               <LineChart data={trend} margin={{ right: 16 }}>
                 <CartesianGrid vertical={false} stroke="#1C3766" />
                 <XAxis dataKey="date" tick={{ fill: "#9DA2B3", fontSize: 11 }} tickFormatter={fmtDate} />
-                <YAxis tick={{ fill: "#9DA2B3", fontSize: 11 }} tickFormatter={(v) => (v / 1000).toFixed(0) + "k"} />
+                <YAxis domain={[0, (m: number) => Math.ceil((m * 1.15) / 1000) * 1000]} tick={{ fill: "#9DA2B3", fontSize: 11 }} tickFormatter={(v) => (v / 1000).toFixed(0) + "k"} />
                 <Tooltip {...TT} formatter={(v, n) => [idr(v as number), seriesLabel(String(n))]} labelFormatter={(l) => fmtDate(String(l))} />
                 <Legend formatter={(v) => <span className="text-xs text-ink">{seriesLabel(String(v))}</span>} />
                 {seriesKeys.map((k, i) => (
@@ -309,4 +317,11 @@ function median(xs: number[]) {
 }
 function avgOrNull(xs: number[]) {
   return xs.length ? Math.round(xs.reduce((a, b) => a + b, 0) / xs.length) : null;
+}
+
+const MON_SHORT = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+function shortDate(d?: string) {
+  if (!d) return "tgl ?";
+  const [y, m, dd] = d.split("-");
+  return `${dd ? Number(dd) + " " : ""}${MON_SHORT[Number(m) - 1] ?? ""} ${y.slice(2)}`.trim();
 }

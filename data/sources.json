@@ -77,5 +77,21 @@
   "url": "https://kencanaindonesia.co.id/penawaran",
   "sourceType": "Website Resmi",
   "note": "Promo situs; masa berlaku perlu cek ulang."
+ },
+ {
+  "id": "SRC-MATERIALKU",
+  "name": "MATERIALKU — kategori Baja Ringan & Atap",
+  "url": "https://www.materialku.com/kategori/baja-ringan-rangka-atap",
+  "sourceType": "Distributor",
+  "accessedDate": "2026-12-16",
+  "note": "Harga tidak bertanggal di halaman → tanggal observasi = tanggal akses. Belum termasuk PPN & ongkir."
+ },
+ {
+  "id": "SRC-SMS-KANAL",
+  "name": "SMS Perkasa — daftar harga Kanal C & Reng (per 29 Sep 2026)",
+  "url": "https://www.smsperkasa.com/produk/kanal-c-galvalum",
+  "sourceType": "Distributor",
+  "accessedDate": "2026-12-16",
+  "note": "Termasuk PPN, loco Surabaya."
  }
 ]

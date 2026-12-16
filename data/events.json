@@ -674,5 +674,82 @@
   "description": "Data Sep 2026: pemasangan rangka atap Kencana C75 nominal 0,75 mm Rp195.000/m² (jarak kuda-kuda 100 cm) dan Rp220.000/m² (80 cm). Bukan proposal aktual.",
   "priority": "P2",
   "reportingWeek": "2026-R08"
+ },
+ {
+  "verificationDate": "2026-12-16",
+  "reportingWeek": "2026-R09",
+  "sourceType": "Distributor",
+  "evidenceStatus": "Verified",
+  "confidence": "Tinggi",
+  "novelty": "Existing",
+  "eventDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "id": "EV-2026-12-028",
+  "competitorId": "regional",
+  "title": "Harga C75 di MATERIALKU tidak berubah sejak 23 Nov (TASO Rp108rb, Kencana Rp111rb)",
+  "eventType": "Price Change",
+  "category": "Pricing",
+  "productCategory": "Light Gauge Steel C75 & Reng",
+  "regions": [
+   "jabodetabek"
+  ],
+  "description": "Cek ulang 16 Des: TASO C75 0,75 TCT G550 AZ100 Rp108.000 dan Kencana Truss C75x35 0,75 TCT Rp111.000 per batang (belum PPN), sama dengan observasi #05. Tier grosir ≥150 batang juga sama. Tidak ada bukti perubahan harga pada SKU + penjual + kanal yang sama.",
+  "sourceName": "MATERIALKU — listing publik",
+  "sourceUrl": "https://www.materialku.com/produk/baja-ringan-kanal-c75-0-75-mm-taso",
+  "businessImpact": "Medium",
+  "priority": "P2",
+  "recommendedAction": "Gunakan TASO Rp108rb / Kencana Rp111rb (Jabodetabek, belum PPN) sebagai anchor harga ritel C75 0,75 TCT; lengkapi grade/coating Kencana."
+ },
+ {
+  "verificationDate": "2026-12-16",
+  "reportingWeek": "2026-R09",
+  "sourceType": "Distributor",
+  "evidenceStatus": "Verified",
+  "confidence": "Tinggi",
+  "novelty": "New",
+  "eventDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "id": "EV-2026-12-029",
+  "competitorId": "regional",
+  "title": "Prima Supreme metal tile dijual dengan klaim 'Baja BlueScope' sebagai material dasar",
+  "eventType": "Product Promotion",
+  "category": "Product & Innovation",
+  "productCategory": "Stone-Coated Metal Roofing",
+  "regions": [
+   "jabodetabek"
+  ],
+  "description": "MATERIALKU menjual Atap Metal Prima Supreme Minimalis 2×2 Rp69.000/lembar (≥100 lembar Rp66.000), tebal 0,20–0,40 mm BMT, dengan keterangan material dasar 'Baja BlueScope lapis aluminium-seng'.",
+  "sourceName": "MATERIALKU — listing publik",
+  "sourceUrl": "https://www.materialku.com/produk/atap-metal-prima-supreme-minimalis-2x2-hitam",
+  "businessImpact": "Medium",
+  "priority": "P2",
+  "recommendedAction": "Konfirmasi ke tim channel apakah Prima Supreme memakai baja BlueScope resmi; bila ya, jadikan bukti co-branding; bila tidak, eskalasi ke brand/legal."
+ },
+ {
+  "verificationDate": "2026-12-16",
+  "reportingWeek": "2026-R09",
+  "sourceType": "Distributor",
+  "evidenceStatus": "Verified",
+  "confidence": "Tinggi",
+  "novelty": "New",
+  "eventDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "id": "EV-2026-12-030",
+  "competitorId": "regional",
+  "title": "Nama merek/profil BlueScope dipakai di listing distributor: 'Zincalume' AZ70 & 'Trimdek'",
+  "eventType": "Other",
+  "category": "Product & Innovation",
+  "productCategory": "Metal Roofing / Spandek / Trimdek",
+  "regions": [
+   "jabodetabek",
+   "jatim"
+  ],
+  "description": "MATERIALKU menjual 'Atap Spandek Zincalume 0,30 mm' dengan lapisan AZ70 tanpa merek produsen (Rp62.000/m). SMS Perkasa menjual 'Trimdek' merek PERKASA DECK (ECO & AZ70). Zincalume dan Trimdek adalah merek/profil BlueScope–Lysaght; coating AZ70 di bawah standar Zincalume BlueScope.",
+  "sourceName": "MATERIALKU & SMS Perkasa — listing publik",
+  "sourceUrl": "https://www.materialku.com/produk/atap-spandek-zincalume-0-30-mm",
+  "businessImpact": "High",
+  "priority": "P1",
+  "notes": "SMS Perkasa: https://www.smsperkasa.com/produk/atap-galvalum",
+  "recommendedAction": "Eskalasi ke brand/legal; siapkan komunikasi 'cara mengenali Zincalume asli' (AZ150, marking) untuk aplikator dan toko."
  }
 ]

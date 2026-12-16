@@ -111,10 +111,11 @@
   "periodEnd": "2026-12-21",
   "type": "Mingguan",
   "status": "Diimpor – Perlu Revalidasi",
-  "summary": "Riset web 16 Des: direktori 83 titik KENCANA (18 Kencana Store), 28 Roofmart + 58 reseller Tatalogam, ekosistem aplikasi Tatalogam, spesifikasi katalog resmi.",
+  "summary": "Riset web 16 Des: direktori 83 titik KENCANA (18 Kencana Store), 28 Roofmart + 58 reseller Tatalogam, ekosistem aplikasi Tatalogam, spesifikasi katalog resmi. Harga: C75 0,75 TCT di MATERIALKU tetap (TASO Rp108rb, Kencana Rp111rb, belum PPN) sejak 23 Nov; SMS Perkasa Trimdek/Spandek ECO vs AZ70 per 16 Nov. Temuan brand: 'Zincalume' AZ70, 'Trimdek', dan Prima Supreme berklaim baja BlueScope.",
   "themes": [
-   "Distribusi",
    "Digital",
+   "Distribusi",
+   "Pricing",
    "Spesifikasi"
   ]
  }

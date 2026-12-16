@@ -234,6 +234,31 @@ export interface DigitalCapability extends Partial<EvidenceFields> {
   detail?: string;
 }
 
+export type SocialPlatform = "Website" | "Instagram" | "Facebook" | "TikTok" | "YouTube" | "LinkedIn" | "WhatsApp" | "Aplikasi";
+export type PresenceStatus = "Ada – resmi" | "Ada – indikasi" | "Tidak ditemukan" | "Belum dicek";
+/** One account/channel snapshot. Metrics are only filled when read from a public page or imported from an analytics export. */
+export interface SocialSnapshot extends Partial<EvidenceFields> {
+  id: string;
+  competitorId: string;
+  platform: SocialPlatform;
+  account?: string;
+  url?: string;
+  presence: PresenceStatus;
+  snapshotDate: string;
+  metricsAccess?: "Publik" | "Login wall" | "Manual" | "Tidak dicek";
+  followers?: number;
+  posts?: number;
+  totalViews?: number;
+  totalLikes?: number;
+  recentMedianViews?: number;
+  recentSample?: number;
+  lastPostAge?: string;
+  engagementRatePct?: number;
+  downloads?: string;
+  rating?: number;
+  reviews?: number;
+}
+
 export interface Recommendation {
   id: string;
   title: string;
@@ -298,6 +323,7 @@ export interface Dataset {
   promotions: Promotion[];
   locations: DistributionLocation[];
   digital: DigitalCapability[];
+  social: SocialSnapshot[];
   recommendations: Recommendation[];
   reports: WeeklyReport[];
   sources: Source[];

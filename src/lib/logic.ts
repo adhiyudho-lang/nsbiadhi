@@ -83,6 +83,7 @@ export function filterDataset(d: Dataset, f: Filters): Dataset {
     promotions: applyFilters(d.promotions as unknown as AnyRecord[], f) as unknown as Dataset["promotions"],
     locations: applyFilters(d.locations as unknown as AnyRecord[], f) as unknown as Dataset["locations"],
     digital: applyFilters(d.digital as unknown as AnyRecord[], f) as unknown as Dataset["digital"],
+    social: d.social.filter((r) => !f.competitors.length || f.competitors.includes(r.competitorId)),
     recommendations: d.recommendations.filter(
       (r) => (!f.priority.length || f.priority.includes(r.priority)) && (!f.impact.length || f.impact.includes(r.impact)),
     ),

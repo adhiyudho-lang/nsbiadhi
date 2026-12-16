@@ -95,6 +95,7 @@ export function prepareImport(key: DatasetKey, rows: Record<string, unknown>[]) 
     locations: ["competitorId", "name", "address", "city", "evidenceStatus"],
     products: ["competitorId", "name", "productCategory"],
     digital: ["competitorId", "feature", "status"],
+    social: ["competitorId", "platform", "presence", "snapshotDate"],
     competitors: ["id", "name"],
     recommendations: ["id", "title", "priority"],
     reports: ["id", "label"],

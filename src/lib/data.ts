@@ -7,6 +7,7 @@ import prices from "../../data/prices.json";
 import promotions from "../../data/promotions.json";
 import locations from "../../data/locations.json";
 import digital from "../../data/digital.json";
+import social from "../../data/social.json";
 import recommendations from "../../data/recommendations.json";
 import reports from "../../data/reports.json";
 import sources from "../../data/sources.json";
@@ -21,6 +22,7 @@ export const BASE: Dataset = {
   promotions,
   locations,
   digital,
+  social,
   recommendations,
   reports,
   sources,
@@ -34,6 +36,7 @@ export const DATASET_KEYS: DatasetKey[] = [
   "promotions",
   "locations",
   "digital",
+  "social",
   "recommendations",
   "reports",
   "sources",
@@ -47,6 +50,7 @@ export const DATASET_LABEL: Record<DatasetKey, string> = {
   promotions: "Promotions",
   locations: "Distribution & Roll Former Locations",
   digital: "Digital Capabilities",
+  social: "Digital Presence & Social Metrics (snapshot)",
   recommendations: "Strategic Recommendations",
   reports: "Weekly Reports",
   sources: "Sources",
@@ -66,13 +70,14 @@ export const TEMPLATE_COLS: Record<DatasetKey, string[]> = {
   promotions: ["brand", "distributor", "promoType", "offer", "originalPriceIdr", "promoPriceIdr", "discountPct", "startDate", "endDate", "minPurchase", "geoRestriction", "launchDateVerified", ...EVIDENCE_COLS],
   locations: ["name", "locationType", "address", "city", "lat", "lng", "leadTime", "moq", "deliveryCost", "onlineOffline", "partnershipOpportunity", ...EVIDENCE_COLS],
   digital: ["id", "competitorId", "feature", "status", "detail", "evidenceStatus", "sourceName", "sourceUrl", "publicationDate", "verificationDate"],
+  social: ["id", "competitorId", "platform", "account", "url", "presence", "snapshotDate", "metricsAccess", "followers", "posts", "totalViews", "totalLikes", "recentMedianViews", "recentSample", "lastPostAge", "engagementRatePct", "downloads", "rating", "reviews", "evidenceStatus", "sourceName", "sourceUrl", "notes"],
   recommendations: ["id", "title", "trigger", "triggerEventIds", "implication", "action", "rationale", "priority", "owner", "targetDate", "status", "expectedOutcome", "opportunityArea", "impact", "probability", "urgency", "confidence"],
   reports: ["id", "label", "periodStart", "periodEnd", "type", "status", "summary", "themes"],
   sources: ["id", "name", "url", "sourceType", "publicationDate", "accessedDate", "note"],
 };
 
 export const LIST_FIELDS = new Set(["regions", "brands", "productFocus", "strengths", "weaknesses", "threats", "triggerEventIds", "themes"]);
-export const NUM_FIELDS = new Set(["priceIdr", "lengthM", "thicknessMm", "nominalWidthMm", "effectiveWidthMm", "verifiedChangePct", "originalPriceIdr", "promoPriceIdr", "discountPct", "lat", "lng"]);
+export const NUM_FIELDS = new Set(["priceIdr", "lengthM", "thicknessMm", "nominalWidthMm", "effectiveWidthMm", "verifiedChangePct", "originalPriceIdr", "promoPriceIdr", "discountPct", "lat", "lng", "followers", "posts", "totalViews", "totalLikes", "recentMedianViews", "recentSample", "engagementRatePct", "rating", "reviews"]);
 export const BOOL_FIELDS = new Set(["vatIncluded", "shippingIncluded", "launchDateVerified"]);
 
 const LS_KEY = "nsbi-mi-overlay-v1";

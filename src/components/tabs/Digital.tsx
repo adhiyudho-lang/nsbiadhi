@@ -4,6 +4,7 @@ import { DIGITAL_FEATURES } from "@/lib/constants";
 import { fmtDate } from "@/lib/logic";
 import { useCompetitorName, useStore } from "@/lib/store";
 import type { AnyRecord, DigitalFeature, DigitalStatus } from "@/lib/types";
+import { DigitalPresence } from "./DigitalPresence";
 import { Card, Empty, EvidenceBadge, ExportBtns, SectionTitle, cx } from "../ui";
 
 const JOURNEY: { stage: string; f: DigitalFeature[] }[] = [
@@ -12,7 +13,6 @@ const JOURNEY: { stage: string; f: DigitalFeature[] }[] = [
   { stage: "Purchase", f: ["Shopee", "Tokopedia", "B2B Marketplace / e-Catalog", "WhatsApp Commerce", "AI Chatbot / Omnichannel", "Digital Quotation"] },
   { stage: "Post-purchase", f: ["Registrasi Pelanggan", "Registrasi Garansi"] },
 ];
-const ST_W: Record<DigitalStatus, number | null> = { Tested: 1, Documented: 0.7, "Not Found": 0, "Not Assessed": null };
 
 function StatusCell({ s }: { s: DigitalStatus }) {
   const m = {
@@ -34,39 +34,14 @@ export function DigitalTab() {
   const comps = all.competitors.filter((c) => c.isSelf || data.digital.some((d) => d.competitorId === c.id) || !c.isSelf);
   const status = (cid: string, f: DigitalFeature): DigitalStatus => data.digital.find((d) => d.competitorId === cid && d.feature === f)?.status ?? "Not Assessed";
   const rec = (cid: string, f: DigitalFeature) => data.digital.find((d) => d.competitorId === cid && d.feature === f);
-  const score = (cid: string) => {
-    const w = DIGITAL_FEATURES.map((f) => ST_W[status(cid, f)]).filter((x) => x != null) as number[];
-    return { assessed: w.length, score: w.length >= 5 ? Math.round((w.reduce((a, b) => a + b, 0) / w.length) * 100) : null };
-  };
   const digitalEvents = data.events.filter((e) => e.category === "Digital & E-Commerce");
   const content = digitalEvents.filter((e) => e.eventType === "Content & Community");
 
   return (
     <div className="space-y-5">
-      <SectionTitle sub="Fitur 'Documented' (terdokumentasi oleh perusahaan/pihak ketiga) dibedakan dari 'Tested' (diuji independen). Traffic, ad spend, conversion, dan ranking SEO tidak ditampilkan tanpa data terukur.">Digital Marketing & E-Commerce</SectionTitle>
+      <SectionTitle sub="Fitur 'Documented' (terdokumentasi oleh perusahaan/pihak ketiga) dibedakan dari 'Tested' (diuji independen). Followers dan views diambil dari halaman publik per tanggal snapshot; metrik di balik login diisi manual. Traffic, ad spend, conversion, dan ranking SEO tidak ditampilkan tanpa data terukur.">Digital Marketing & E-Commerce</SectionTitle>
 
-      <Card eyebrow="Scorecard" title="Digital Maturity Scorecard">
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-6">
-          {comps.map((c) => {
-            const s = score(c.id);
-            return (
-              <div key={c.id} className={cx("rounded-md border p-3", c.isSelf ? "border-cyan/50 bg-cyan/5" : "border-line bg-card/50")}>
-                <div className="truncate text-xs font-semibold text-ink" title={c.name}>
-                  {c.name}
-                </div>
-                <div className="num mt-1 text-2xl font-bold text-cyan">{s.score ?? "—"}</div>
-                <div className="text-[11px] text-dim">
-                  {s.score == null ? "Insufficient data" : "skor 0–100"} · dinilai {s.assessed}/{DIGITAL_FEATURES.length}
-                </div>
-                <div className="mt-2 h-1.5 rounded-sm bg-bg">
-                  <div className="h-1.5 rounded-sm bg-cyan/60" style={{ width: `${(s.assessed / DIGITAL_FEATURES.length) * 100}%` }} />
-                </div>
-              </div>
-            );
-          })}
-        </div>
-        <p className="mt-3 text-[11px] text-dim">Skor = rata-rata (Tested 1 · Documented 0,7 · Not Found 0) atas fitur yang sudah dinilai; ditampilkan hanya jika ≥ 5 dari 15 fitur dinilai. Bar = cakupan penilaian.</p>
-      </Card>
+      <DigitalPresence />
 
       <Card eyebrow="Matrix" title="Digital Feature Comparison Matrix" action={<ExportBtns rows={data.digital as unknown as Record<string, unknown>[]} name="digital-capabilities" />}>
         <div className="scroll-thin overflow-x-auto">

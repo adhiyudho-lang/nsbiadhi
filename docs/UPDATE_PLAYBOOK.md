@@ -28,6 +28,7 @@ Dashboard tidak live; data hanya berubah ketika run ini (atau impor manual) mela
 | Tatalogam/TASO | https://tatalogam.com/ (berita, Roofmart, reseller) |
 | Aplus | https://www.aplus.co.id/ |
 | Coil lapis | https://saranacentral.com/ (news, investor) · https://pt-alexindo.com/steel-product/ · https://www.javapacific.co.id/news/ · https://ptnai.co.id/ |
+| Sosial media | YouTube & TikTok (publik), Google Play; tautan akun dari situs resmi masing-masing |
 | Media | jawapos, bisnis.com, kontan, sindonews, konstruksimedia, steelorbis, bcasekuritas (berita emiten BAJA) |
 
 ## Langkah
@@ -39,10 +40,14 @@ Dashboard tidak live; data hanya berubah ketika run ini (atau impor manual) mela
    - event ke `events.json` (id `EV-YYYY-MM-NNN`, lanjutkan nomor terakhir)
    - promo, lokasi, produk, dan digital ke file masing-masing; sumber baru ke `sources.json`
    - turunkan status record yang sudah >30 hari sesuai aturan.
-4. Perbarui `meta.json`: `lastSuccessfulUpdate` (tanggal run), `updateNote` (ringkas apa yang dicek dan yang gagal diakses),
+4. Snapshot digital presence (`data/social.json`): tambahkan baris baru (jangan menimpa) per akun dengan `snapshotDate` hari ini.
+   Ambil subscriber/views dari halaman channel YouTube (`/about`, `/videos`: median views 10 video terbaru) dan followers/likes/video dari profil TikTok publik,
+   serta unduhan/rating Google Play. Instagram/Facebook memasang login wall: jangan ditembus; biarkan kosong (diisi manual).
+   Akun hanya `Ada – resmi` bila ditautkan di situs resmi; akun cocok yang tidak ditautkan = `Ada – indikasi`.
+5. Perbarui `meta.json`: `lastSuccessfulUpdate` (tanggal run), `updateNote` (ringkas apa yang dicek dan yang gagal diakses),
    `nextScheduledUpdate` (Senin berikutnya 08:00 WIB).
-5. Jaga format JSON: `indent=1`, `ensure_ascii=False`, newline di akhir file.
-6. `npm run build` harus lolos. Jika gagal, perbaiki atau batalkan perubahan; jangan push build rusak.
-7. Commit (`Weekly update YYYY-MM-DD`) dan push. Jika tidak ada temuan baru, tetap perbarui `meta`
+6. Jaga format JSON: `indent=1`, `ensure_ascii=False`, newline di akhir file.
+7. `npm run build` harus lolos. Jika gagal, perbaiki atau batalkan perubahan; jangan push build rusak.
+8. Commit (`Weekly update YYYY-MM-DD`) dan push. Jika tidak ada temuan baru, tetap perbarui `meta`
    dan ringkasan laporan dengan "tidak ada perubahan terverifikasi".
-8. Ringkas hasilnya untuk Adhi dalam Bahasa Indonesia: top movements, harga yang berubah (SKU sama), sumber yang gagal diakses.
+9. Ringkas hasilnya untuk Adhi dalam Bahasa Indonesia: top movements, harga yang berubah (SKU sama), sumber yang gagal diakses.

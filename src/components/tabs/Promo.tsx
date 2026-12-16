@@ -63,34 +63,6 @@ export function PromoTab() {
     <div className="space-y-5">
       <SectionTitle sub="Pertanyaan #6: strategi promosi apa yang digunakan kompetitor? Promosi tidak diberi label 'baru' kecuali tanggal peluncurannya terverifikasi.">Promotion & Commercial Activities</SectionTitle>
 
-      <Card eyebrow={`${active.length} aktif · ${promos.length} tercatat`} title="Active Promotions Tracker" action={<ExportBtns rows={promos as unknown as Record<string, unknown>[]} name="promotions" />}>
-        <DataTable
-          rows={active as unknown as Record<string, unknown>[]}
-          dense
-          empty={<Empty hint={hint} onAction={() => goTab("data")} />}
-          onRow={(r) => open({ kind: "record", title: String(r.offer), record: r as AnyRecord, dataset: "promotions" })}
-          cols={[
-            { key: "brand", label: "Brand" },
-            { key: "distributor", label: "Distributor" },
-            { key: "promoType", label: "Tipe" },
-            { key: "offer", label: "Penawaran", render: (r) => <span className="font-semibold text-ink">{String(r.offer)}</span> },
-            { key: "originalPriceIdr", label: "Harga asli", render: (r) => <span className="num">{idr(r.originalPriceIdr as number)}</span> },
-            { key: "promoPriceIdr", label: "Harga promo", render: (r) => <span className="num">{idr(r.promoPriceIdr as number)}</span> },
-            { key: "discountPct", label: "Diskon", render: (r) => (r.discountPct != null ? <span className="num">{String(r.discountPct)}%</span> : "—") },
-            { key: "startDate", label: "Mulai", render: (r) => fmtDate(r.startDate as string) },
-            { key: "endDate", label: "Berakhir", render: (r) => fmtDate(r.endDate as string) },
-            { key: "minPurchase", label: "Min. beli" },
-            { key: "geoRestriction", label: "Wilayah" },
-            { key: "sourceUrl", label: "Sumber", render: (r) => <SourceLink url={r.sourceUrl as string} /> },
-            { key: "evidenceStatus", label: "Verifikasi", render: (r) => <EvidenceBadge s={r.evidenceStatus as string} /> },
-          ]}
-        />
-      </Card>
-
-      <Card eyebrow="Kalender" title="Promotion Calendar">
-        {promos.length ? <Calendar promos={promos} /> : <Empty hint={hint} />}
-      </Card>
-
       <div className="grid gap-5 xl:grid-cols-[1.4fr_1fr]">
         <Card eyebrow="Perbandingan" title="Competitor Promotion Comparison">
           {!comps.length ? (
@@ -151,6 +123,34 @@ export function PromoTab() {
           {!threat.length ? <Empty /> : <BarList items={threat} color="#E76624" unit="skor" />}
         </Card>
       </div>
+
+      <Card eyebrow={`${active.length} aktif · ${promos.length} tercatat`} title="Active Promotions Tracker" action={<ExportBtns rows={promos as unknown as Record<string, unknown>[]} name="promotions" />}>
+        <DataTable
+          rows={active as unknown as Record<string, unknown>[]}
+          dense
+          empty={<Empty hint={hint} onAction={() => goTab("data")} />}
+          onRow={(r) => open({ kind: "record", title: String(r.offer), record: r as AnyRecord, dataset: "promotions" })}
+          cols={[
+            { key: "brand", label: "Brand" },
+            { key: "distributor", label: "Distributor" },
+            { key: "promoType", label: "Tipe" },
+            { key: "offer", label: "Penawaran", render: (r) => <span className="font-semibold text-ink">{String(r.offer)}</span> },
+            { key: "originalPriceIdr", label: "Harga asli", render: (r) => <span className="num">{idr(r.originalPriceIdr as number)}</span> },
+            { key: "promoPriceIdr", label: "Harga promo", render: (r) => <span className="num">{idr(r.promoPriceIdr as number)}</span> },
+            { key: "discountPct", label: "Diskon", render: (r) => (r.discountPct != null ? <span className="num">{String(r.discountPct)}%</span> : "—") },
+            { key: "startDate", label: "Mulai", render: (r) => fmtDate(r.startDate as string) },
+            { key: "endDate", label: "Berakhir", render: (r) => fmtDate(r.endDate as string) },
+            { key: "minPurchase", label: "Min. beli" },
+            { key: "geoRestriction", label: "Wilayah" },
+            { key: "sourceUrl", label: "Sumber", render: (r) => <SourceLink url={r.sourceUrl as string} /> },
+            { key: "evidenceStatus", label: "Verifikasi", render: (r) => <EvidenceBadge s={r.evidenceStatus as string} /> },
+          ]}
+        />
+      </Card>
+
+      <Card eyebrow="Kalender" title="Promotion Calendar">
+        {promos.length ? <Calendar promos={promos} /> : <Empty hint={hint} />}
+      </Card>
     </div>
   );
 }

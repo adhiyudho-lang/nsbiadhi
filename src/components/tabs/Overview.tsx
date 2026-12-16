@@ -281,8 +281,6 @@ export function Overview() {
         <PeriodSelect />
       </div>
 
-      <WhatNext events={ev} />
-
       <div className="grid gap-5 xl:grid-cols-[1.05fr_1fr]">
         <Card glow eyebrow="Indeks tekanan kompetitif · indikatif">
           <div className="grid items-center gap-4 sm:grid-cols-[260px_1fr]">
@@ -411,6 +409,8 @@ export function Overview() {
           Lihat Recommended Action Tracker <ArrowRight className="h-3 w-3" />
         </button>
       </Card>
+
+      <WhatNext events={ev} />
     </div>
   );
 }

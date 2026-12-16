@@ -20,7 +20,6 @@ export function ChannelTab() {
   const comps = [...new Set(data.locations.map((l) => l.competitorId))];
   const colorOf = (cid: string) => SERIES[Math.max(0, comps.indexOf(cid)) % SERIES.length];
   const distEvents = data.events.filter((e) => e.category === "Channel & Distribution" || ["Distribution Expansion", "Roll Former Development", "Capacity Expansion"].includes(e.eventType));
-  const rollFormers = data.locations.filter((l) => l.locationType === "Roll Former");
   const matrixMax = Math.max(1, ...comps.flatMap((c) => MAP_REGIONS.map((r) => data.locations.filter((l) => l.competitorId === c && l.regions.includes(r.id)).length)));
   const opps = [...data.locations.filter((l) => l.partnershipOpportunity), ...distEvents.filter((e) => /mitra|partner/i.test(e.recommendedAction))];
 
@@ -109,22 +108,7 @@ export function ChannelTab() {
         )}
       </Card>
 
-      <div className="grid gap-5 xl:grid-cols-2">
-        <Card eyebrow="Ekosistem" title="Roll Former Ecosystem Map">
-          <DataTable
-            rows={rollFormers as unknown as Record<string, unknown>[]}
-            dense
-            onRow={(r) => open({ kind: "record", title: String(r.name), record: r as AnyRecord, dataset: "locations" })}
-            empty={<Empty hint="Belum ada fasilitas roll former terverifikasi." />}
-            cols={[
-              { key: "name", label: "Roll former" },
-              { key: "competitorId", label: "Afiliasi", render: (r) => name(r.competitorId as string) },
-              { key: "city", label: "Kota" },
-              { key: "evidenceStatus", label: "Bukti", render: (r) => <EvidenceBadge s={r.evidenceStatus as string} /> },
-            ]}
-          />
-        </Card>
-        <Card eyebrow="Kronologi" title="Distribution Expansion Timeline">
+      <Card eyebrow="Kronologi" title="Distribution Expansion Timeline">
           {!distEvents.length ? (
             <Empty />
           ) : (
@@ -144,8 +128,7 @@ export function ChannelTab() {
               ))}
             </ul>
           )}
-        </Card>
-      </div>
+      </Card>
 
       <Card eyebrow="Fulfillment" title="Fulfillment Capability Comparison">
         <DataTable

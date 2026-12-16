@@ -71,6 +71,7 @@ export function PricingTab() {
   const name = useCompetitorName();
   const [metric, setMetric] = useState<Metric>("perMeter");
   const [spec, setSpec] = useState("");
+  const [group, setGroup] = useState<PriceGroup | "">("");
   const [channel, setChannel] = useState("");
   const [bench, setBench] = useState("");
   const [region, setRegion] = useState<RegionId | "">("");
@@ -83,16 +84,20 @@ export function PricingTab() {
         .map((p) => ({ ...p, n: normalizePrice(p) })),
     [data.prices, channel, region],
   );
-  // Default group: complete specs first, then most Verified listings, then most rows.
-  const specs = [...new Set(rows.map((r) => r.n.specKey))].sort((a, b) => {
+  const groupCounts = PRICE_GROUPS.map((g) => ({ g, n: rows.filter((r) => priceGroup(r) === g).length }));
+  const activeGroup: PriceGroup = group || groupCounts.find((x) => x.n)?.g || PRICE_GROUPS[0];
+  const groupRows = rows.filter((r) => priceGroup(r) === activeGroup);
+  // Default spec: complete specs first, then most Verified listings, then most rows.
+  const specs = [...new Set(groupRows.map((r) => r.n.specKey))].sort((a, b) => {
     const st = (k: string) => {
-      const xs = rows.filter((r) => r.n.specKey === k);
+      const xs = groupRows.filter((r) => r.n.specKey === k);
       return [xs.some((r) => r.n.specComplete) ? 1 : 0, xs.filter((r) => String(r.evidenceStatus).startsWith("Verified")).length, xs.length];
     };
     const [x, y] = [st(a), st(b)];
     return y[0] - x[0] || y[1] - x[1] || y[2] - x[2];
   });
-  const specRows = rows.filter((r) => r.n.specKey === (spec || specs[0]));
+  const curSpec = spec && specs.includes(spec) ? spec : specs[0];
+  const specRows = groupRows.filter((r) => r.n.specKey === curSpec);
   const val = (r: (typeof rows)[number]) => (metric === "raw" ? r.priceIdr : r.n[metric]);
   const benchRow = specRows.find((r) => r.id === bench);
   const incomplete = rows.filter((r) => !r.n.specComplete).length;
@@ -119,7 +124,7 @@ export function PricingTab() {
   const dates = [...new Set(trendRows.filter((r) => seriesKeys.includes(skuKey(r))).map((r) => r.publicationDate))].sort();
   const trend = dates.map((d) => Object.fromEntries([["date", d], ...seriesKeys.map((k) => [k, avgOrNull(trendRows.filter((r) => r.publicationDate === d && skuKey(r) === k).map((r) => val(r)!))])]));
   const premiumBySpec = specs.map((s) => {
-    const xs = rows.filter((r) => r.n.specKey === s && r.n.perMeter);
+    const xs = groupRows.filter((r) => r.n.specKey === s && r.n.perMeter);
     return { spec: s, min: xs.length ? Math.min(...xs.map((x) => x.n.perMeter!)) : 0, max: xs.length ? Math.max(...xs.map((x) => x.n.perMeter!)) : 0, n: xs.length };
   });
 
@@ -131,6 +136,41 @@ export function PricingTab() {
       <SectionTitle sub="Pertanyaan #3: bagaimana harga kompetitor berubah untuk spesifikasi setara? Perbandingan hanya dilakukan di dalam satu grup spesifikasi (kategori · tebal · BMT/TCT · grade · coating mass). Listing distributor yang berbeda tidak dianggap pergerakan harga mingguan.">
         Pricing Intelligence
       </SectionTitle>
+
+      <div className="no-print rounded-md border border-line bg-card/40 px-4 py-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs font-semibold text-muted">Produk:</span>
+          {groupCounts.map(({ g, n }) => (
+            <Btn key={g} active={activeGroup === g} onClick={() => { setGroup(g); setSpec(""); setBench(""); }}>
+              {g} <span className="num text-dim">({n})</span>
+            </Btn>
+          ))}
+        </div>
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          <span className="text-xs font-semibold text-muted">Spesifikasi:</span>
+          {specs.length > 0 ? (
+            <select value={curSpec} onChange={(e) => { setSpec(e.target.value); setBench(""); }} className="h-8 max-w-[460px] rounded-sm border border-line bg-card px-2 text-xs text-ink">
+              {specs.map((s) => (
+                <option key={s} value={s}>
+                  {specLabel(s)} ({groupRows.filter((r) => r.n.specKey === s).length} listing)
+                </option>
+              ))}
+            </select>
+          ) : (
+            <span className="text-xs text-dim">Insufficient Verified Data untuk kategori ini.</span>
+          )}
+          {specRows.length > 0 && (
+            <select value={bench} onChange={(e) => setBench(e.target.value)} className="h-8 rounded-sm border border-line bg-card px-2 text-xs text-ink">
+              <option value="">Benchmark: pilih…</option>
+              {specRows.map((r) => (
+                <option key={r.id} value={r.id}>
+                  {name(r.competitorId)} · {r.productName} · {r.distributor}
+                </option>
+              ))}
+            </select>
+          )}
+        </div>
+      </div>
 
       <div className="flex items-start gap-2 rounded-md border border-line bg-card/40 px-4 py-3 text-xs text-muted">
         <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warn" />
@@ -152,23 +192,6 @@ export function PricingTab() {
           <option>Wholesale</option>
           <option>Project</option>
         </select>
-        {specs.length > 0 && (
-          <select value={spec || specs[0]} onChange={(e) => setSpec(e.target.value)} className="h-8 max-w-[420px] rounded-sm border border-line bg-card px-2 text-xs text-ink">
-            {specs.map((s) => (
-              <option key={s}>{s}</option>
-            ))}
-          </select>
-        )}
-        {specRows.length > 0 && (
-          <select value={bench} onChange={(e) => setBench(e.target.value)} className="h-8 rounded-sm border border-line bg-card px-2 text-xs text-ink">
-            <option value="">Benchmark: pilih…</option>
-            {specRows.map((r) => (
-              <option key={r.id} value={r.id}>
-                {name(r.competitorId)} · {r.productName} · {r.distributor}
-              </option>
-            ))}
-          </select>
-        )}
         {region && (
           <Btn onClick={() => setRegion("")} active>
             Wilayah: {regionLabel(region)} ✕
@@ -252,7 +275,7 @@ export function PricingTab() {
           <div className="space-y-2">
             {premiumBySpec.map((p) => (
               <div key={p.spec} className="grid grid-cols-[1fr_auto] gap-3 text-xs">
-                <span className="truncate text-ink">{p.spec}</span>
+                <span className="truncate text-ink">{specLabel(p.spec)}</span>
                 <span className="num text-muted">
                   {idr(p.min)} – {idr(p.max)} <span className="text-dim">(n={p.n}, spread {p.min ? (((p.max - p.min) / p.min) * 100).toFixed(1) : "—"}%)</span>
                 </span>
@@ -324,4 +347,23 @@ function shortDate(d?: string) {
   if (!d) return "tgl ?";
   const [y, m, dd] = d.split("-");
   return `${dd ? Number(dd) + " " : ""}${MON_SHORT[Number(m) - 1] ?? ""} ${y.slice(2)}`.trim();
+}
+
+export const PRICE_GROUPS = ["Baja Ringan", "Atap Metal Spandek/Trimdek", "Genteng Metal Berpasir", "Genteng Metal Polos", "Lainnya"] as const;
+export type PriceGroup = (typeof PRICE_GROUPS)[number];
+/** Display grouping for the spec picker (derived from category + product name; does not change the spec key). */
+export function priceGroup(p: Pick<PriceObservation, "productCategory" | "productName">): PriceGroup {
+  const nm = (p.productName || "").toLowerCase();
+  if (/pemasangan|jasa/.test(nm)) return "Lainnya";
+  if (/(genteng|tile)/.test(nm) && /polos/.test(nm)) return "Genteng Metal Polos";
+  if (p.productCategory === "Light Gauge Steel C75 & Reng") return "Baja Ringan";
+  if (p.productCategory === "Metal Roofing / Spandek / Trimdek") return "Atap Metal Spandek/Trimdek";
+  if (p.productCategory === "Stone-Coated Metal Roofing") return "Genteng Metal Berpasir";
+  return "Lainnya";
+}
+/** "Cat | 0.25 | ? | ? | AZ70" -> "Tebal 0,25 mm · BMT/TCT n/a · grade n/a · AZ70" */
+function specLabel(k: string) {
+  const [, th, basis, grade, coat] = k.split(" | ");
+  const na = (v: string | undefined, l: string) => (!v || v === "?" ? `${l} n/a` : v);
+  return [th && th !== "?" ? `Tebal ${th.replace(".", ",")} mm` : "Tebal n/a", na(basis, "BMT/TCT"), na(grade, "grade"), na(coat, "coating")].join(" · ");
 }

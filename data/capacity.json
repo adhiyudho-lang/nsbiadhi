@@ -1,0 +1,431 @@
+{
+ "source": "IZZASI (Indonesian Zinc & Zinc-Aluminium Steel Industries), slide kapasitas anggota & non-anggota, www.izzasi.or.id",
+ "sourceNote": "Slide diberikan oleh tim NSBI (Adhi), diinput 18 Des 2026. Belum diverifikasi silang ke masing-masing perusahaan.",
+ "evidenceStatus": "Market Indication",
+ "unit": "ton/tahun (satuan tidak tertulis di slide; lazimnya kapasitas terpasang per tahun)",
+ "importedDate": "2026-12-18",
+ "projectionFrom": 2026,
+ "products": {
+  "bjlas": {
+   "label": "BJLAS (Galvalume / Zincalume)",
+   "desc": "Baja lapis aluminium-seng",
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027,
+    2028,
+    2029,
+    2030
+   ],
+   "rows": [
+    {
+     "company": "NS BlueScope",
+     "competitorId": "bluescope",
+     "izzasiMember": true,
+     "values": {
+      "2015": 300000,
+      "2016": 300000,
+      "2017": 300000,
+      "2018": 300000,
+      "2019": 300000,
+      "2020": 300000,
+      "2021": 300000,
+      "2022": 300000,
+      "2023": 300000,
+      "2024": 300000,
+      "2025": 300000,
+      "2026": 300000,
+      "2027": 300000,
+      "2028": 300000,
+      "2029": 300000,
+      "2030": 300000
+     }
+    },
+    {
+     "company": "Saranacentral Bajatama",
+     "competitorId": "sarana",
+     "izzasiMember": true,
+     "values": {
+      "2015": 150000,
+      "2016": 150000,
+      "2017": 150000,
+      "2018": 150000,
+      "2019": 150000,
+      "2020": 150000,
+      "2021": 150000,
+      "2022": 150000,
+      "2023": 150000,
+      "2024": 150000,
+      "2025": 150000,
+      "2026": 150000,
+      "2027": 150000,
+      "2028": 150000,
+      "2029": 150000,
+      "2030": 150000
+     }
+    },
+    {
+     "company": "Sunrise",
+     "competitorId": "sunrise",
+     "izzasiMember": true,
+     "values": {
+      "2015": 120000,
+      "2016": 120000,
+      "2017": 120000,
+      "2018": 260000,
+      "2019": 400000,
+      "2020": 400000,
+      "2021": 400000,
+      "2022": 400000,
+      "2023": 400000,
+      "2024": 400000,
+      "2025": 400000,
+      "2026": 400000,
+      "2027": 400000,
+      "2028": 400000,
+      "2029": 400000,
+      "2030": 400000
+     }
+    },
+    {
+     "company": "Java Pacific",
+     "competitorId": "javapacific",
+     "izzasiMember": true,
+     "values": {
+      "2016": 250000,
+      "2017": 250000,
+      "2018": 250000,
+      "2019": 300000,
+      "2020": 300000,
+      "2021": 300000,
+      "2022": 300000,
+      "2023": 300000,
+      "2024": 300000,
+      "2025": 300000,
+      "2026": 300000,
+      "2027": 300000,
+      "2028": 300000,
+      "2029": 300000,
+      "2030": 300000
+     }
+    },
+    {
+     "company": "Tata Metal Lestari",
+     "competitorId": "tatalogam",
+     "izzasiMember": true,
+     "values": {
+      "2019": 90000,
+      "2020": 144000,
+      "2021": 180000,
+      "2022": 180000,
+      "2023": 180000,
+      "2024": 180000,
+      "2025": 180000,
+      "2026": 380000,
+      "2027": 380000,
+      "2028": 380000,
+      "2029": 380000,
+      "2030": 380000
+     }
+    },
+    {
+     "company": "Alexindo",
+     "competitorId": "alexindo",
+     "izzasiMember": false,
+     "values": {
+      "2023": 170000,
+      "2024": 170000,
+      "2025": 170000,
+      "2026": 170000,
+      "2027": 170000,
+      "2028": 170000,
+      "2029": 170000,
+      "2030": 170000
+     }
+    },
+    {
+     "company": "New Asia",
+     "competitorId": "newasia",
+     "izzasiMember": false,
+     "values": {
+      "2025": 300000,
+      "2026": 300000,
+      "2027": 300000,
+      "2028": 300000,
+      "2029": 300000,
+      "2030": 300000
+     }
+    }
+   ]
+  },
+  "bjlasWarna": {
+   "label": "BJLAS Warna (Pre-painted Galvalume)",
+   "desc": "Baja lapis aluminium-seng berwarna",
+   "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027,
+    2028,
+    2029,
+    2030
+   ],
+   "rows": [
+    {
+     "company": "NS BlueScope",
+     "competitorId": "bluescope",
+     "izzasiMember": true,
+     "values": {
+      "2015": 78000,
+      "2016": 78000,
+      "2017": 78000,
+      "2018": 78000,
+      "2019": 78000,
+      "2020": 78000,
+      "2021": 78000,
+      "2022": 78000,
+      "2023": 78000,
+      "2024": 78000,
+      "2025": 78000,
+      "2026": 78000,
+      "2027": 78000,
+      "2028": 78000,
+      "2029": 78000,
+      "2030": 78000
+     }
+    },
+    {
+     "company": "Saranacentral Bajatama",
+     "competitorId": "sarana",
+     "izzasiMember": true,
+     "values": {
+      "2015": 60000,
+      "2016": 60000,
+      "2017": 60000,
+      "2018": 60000,
+      "2019": 60000,
+      "2020": 60000,
+      "2021": 60000,
+      "2022": 60000,
+      "2023": 60000,
+      "2024": 60000,
+      "2025": 60000,
+      "2026": 60000,
+      "2027": 60000,
+      "2028": 60000,
+      "2029": 60000,
+      "2030": 60000
+     }
+    },
+    {
+     "company": "Tata Metal Lestari",
+     "competitorId": "tatalogam",
+     "izzasiMember": true,
+     "values": {
+      "2023": 23750,
+      "2024": 38000,
+      "2025": 76000,
+      "2026": 76000,
+      "2027": 76000,
+      "2028": 76000,
+      "2029": 76000,
+      "2030": 76000
+     }
+    },
+    {
+     "company": "Alexindo",
+     "competitorId": "alexindo",
+     "izzasiMember": false,
+     "values": {
+      "2023": 45000,
+      "2024": 72000,
+      "2025": 90000,
+      "2026": 90000,
+      "2027": 90000,
+      "2028": 90000,
+      "2029": 90000,
+      "2030": 90000
+     }
+    }
+   ]
+  },
+  "bjls": {
+   "label": "BJLS (Galvanis)",
+   "desc": "Baja lapis seng",
+   "years": [
+    2023,
+    2024,
+    2025
+   ],
+   "rows": [
+    {
+     "company": "ArcelorMittal Nippon Steel",
+     "competitorId": "",
+     "izzasiMember": true,
+     "values": {
+      "2023": 150000,
+      "2024": 150000,
+      "2025": 150000
+     }
+    },
+    {
+     "company": "Catur Mitra Sukses Makmur",
+     "competitorId": "",
+     "izzasiMember": true,
+     "values": {
+      "2023": 70000,
+      "2024": 70000,
+      "2025": 70000
+     }
+    },
+    {
+     "company": "Fumira",
+     "competitorId": "",
+     "izzasiMember": true,
+     "values": {
+      "2023": 210000,
+      "2024": 210000,
+      "2025": 210000
+     },
+     "warna": 72000
+    },
+    {
+     "company": "Tata Metal Lestari",
+     "competitorId": "tatalogam",
+     "izzasiMember": true,
+     "values": {
+      "2023": 45000,
+      "2024": 45000,
+      "2025": 45000
+     },
+     "warna": 95000
+    },
+    {
+     "company": "Tumbakmas Inti Jaya",
+     "competitorId": "",
+     "izzasiMember": true,
+     "values": {
+      "2023": 155000,
+      "2024": 155000,
+      "2025": 155000
+     }
+    },
+    {
+     "company": "Kerismas Witikco Makmur",
+     "competitorId": "",
+     "izzasiMember": true,
+     "values": {
+      "2023": 61000,
+      "2024": 61000,
+      "2025": 61000
+     },
+     "warna": 48000
+    },
+    {
+     "company": "Saranacentral Bajatama",
+     "competitorId": "sarana",
+     "izzasiMember": true,
+     "values": {
+      "2023": 100000,
+      "2024": 100000,
+      "2025": 100000
+     }
+    },
+    {
+     "company": "New Asia",
+     "competitorId": "newasia",
+     "izzasiMember": false,
+     "values": {
+      "2025": 300000
+     },
+     "note": "Bertanda # di slide sumber (keterangan # tidak tercantum)."
+    },
+    {
+     "company": "Intan Nasional Industri",
+     "competitorId": "",
+     "izzasiMember": true,
+     "values": {
+      "2023": 75000,
+      "2024": 75000,
+      "2025": 75000
+     }
+    },
+    {
+     "company": "Java Pacific",
+     "competitorId": "javapacific",
+     "izzasiMember": true,
+     "values": {
+      "2023": 100000,
+      "2024": 100000,
+      "2025": 100000
+     }
+    },
+    {
+     "company": "Kalimantan Steelco",
+     "competitorId": "",
+     "izzasiMember": false,
+     "values": {
+      "2023": 98000,
+      "2024": 98000,
+      "2025": 98000
+     }
+    },
+    {
+     "company": "Semarang Makmur",
+     "competitorId": "",
+     "izzasiMember": false,
+     "values": {
+      "2023": 45000,
+      "2024": 45000,
+      "2025": 45000
+     }
+    },
+    {
+     "company": "Sermani Steel",
+     "competitorId": "",
+     "izzasiMember": false,
+     "values": {
+      "2023": 50000,
+      "2024": 50000,
+      "2025": 50000
+     }
+    },
+    {
+     "company": "Surya Buana Mandiri",
+     "competitorId": "",
+     "izzasiMember": false,
+     "values": {
+      "2023": 48000,
+      "2024": 48000,
+      "2025": 48000
+     },
+     "warna": 11000
+    }
+   ]
+  }
+ },
+ "notes": [
+  "* = non-anggota IZZASI (ditandai izzasiMember=false).",
+  "Tahun 2026–2030 adalah proyeksi rencana kapasitas per slide IZZASI, bukan realisasi.",
+  "BJLS Warna hanya tersedia sebagai satu angka per perusahaan (total 226.000)."
+ ]
+}

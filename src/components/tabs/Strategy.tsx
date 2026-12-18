@@ -2,6 +2,7 @@
 import { fmtDate, scoreRecommendations } from "@/lib/logic";
 import { useStore } from "@/lib/store";
 import type { AnyRecord, Impact, Recommendation } from "@/lib/types";
+import { CapacityBenchmark } from "./CapacityBenchmark";
 import { Card, DataTable, Empty, ExportBtns, Pill, SectionTitle, cx } from "../ui";
 
 const LV: Impact[] = ["High", "Medium", "Low"];
@@ -75,6 +76,8 @@ export function StrategyTab() {
           </div>
         </Card>
       </div>
+
+      <CapacityBenchmark />
 
       <Card eyebrow={`${recs.length} aksi`} title="Recommended Action Tracker" action={<ExportBtns rows={recs as unknown as Record<string, unknown>[]} name="action-tracker" />}>
         <DataTable

@@ -1,0 +1,770 @@
+{
+ "source": "Digital Marketing nsbi.xlsx (Google Drive, tim digital NSBI)",
+ "fileModified": "2026-12-17T13:32:32Z",
+ "auditDate": "2026-12-17",
+ "period": "10–16 Desember 2026 WIB. Ukuran akun dibaca 17 Desember. Data yang belum tersedia ditandai n.a.",
+ "accountSizes": [
+  {
+   "competitorId": "bluescope",
+   "company": "BlueScope",
+   "facebook": 24000,
+   "instagram": null,
+   "tiktok": null,
+   "ytSubs": 1530,
+   "ytVideos": 161,
+   "ytViews": 10292097,
+   "scope": "Facebook memakai Steel Solution. YouTube memakai NSBI."
+  },
+  {
+   "competitorId": "tatalogam",
+   "company": "Tatalogam Group",
+   "facebook": 71000,
+   "instagram": null,
+   "tiktok": 105600,
+   "ytSubs": 23200,
+   "ytVideos": 1026,
+   "ytViews": 6385479,
+   "scope": "Facebook memakai Genteng Metal Si Mantap."
+  },
+  {
+   "competitorId": "sunrise",
+   "company": "Sunrise Steel",
+   "facebook": 813,
+   "instagram": null,
+   "tiktok": null,
+   "ytSubs": 583,
+   "ytVideos": 77,
+   "ytViews": 216542,
+   "scope": "Lingkup Sunrise Steel dan Zinium."
+  },
+  {
+   "competitorId": "sarana",
+   "company": "Saranacentral",
+   "facebook": null,
+   "instagram": null,
+   "tiktok": null,
+   "ytSubs": 9,
+   "ytVideos": 5,
+   "ytViews": null,
+   "scope": "Akun Saranacentral Bajatama."
+  },
+  {
+   "competitorId": "alexindo",
+   "company": "Alexindo",
+   "facebook": null,
+   "instagram": null,
+   "tiktok": null,
+   "ytSubs": 245,
+   "ytVideos": 2,
+   "ytViews": null,
+   "scope": "Aluminium dan baja dalam satu kanal."
+  },
+  {
+   "competitorId": "javapacific",
+   "company": "Java Pacific",
+   "facebook": null,
+   "instagram": null,
+   "tiktok": null,
+   "ytSubs": null,
+   "ytVideos": null,
+   "ytViews": null,
+   "scope": "Identitas akun lokal belum terverifikasi."
+  },
+  {
+   "competitorId": "newasia",
+   "company": "New Asia (NAI)",
+   "facebook": null,
+   "instagram": null,
+   "tiktok": null,
+   "ytSubs": null,
+   "ytVideos": null,
+   "ytViews": null,
+   "scope": "Facebook tertaut berupa profil individu."
+  }
+ ],
+ "videoSample": [
+  {
+   "competitorId": "bluescope",
+   "company": "BlueScope",
+   "platform": "YouTube",
+   "videos": 1,
+   "views": 22,
+   "medianViews": 22,
+   "interactions": 1,
+   "erViews": 0.045454545454545456,
+   "note": "Tutorial 6 menit 5 detik, satu hari sejak unggah."
+  },
+  {
+   "competitorId": "tatalogam",
+   "company": "Tatalogam Group",
+   "platform": "YouTube",
+   "videos": 6,
+   "views": 20170,
+   "medianViews": 1450,
+   "interactions": 286,
+   "erViews": 0.014179474467030244,
+   "note": "Shorts dengan usia dan durasi berbeda."
+  },
+  {
+   "competitorId": "tatalogam",
+   "company": "Tatalogam Group",
+   "platform": "TikTok",
+   "videos": 6,
+   "views": 37900,
+   "medianViews": 685,
+   "interactions": null,
+   "erViews": null,
+   "note": "Tanggal indikatif. Suka dan komentar per video tidak terbaca."
+  }
+ ],
+ "insights": [
+  {
+   "label": "Porsi views Shorts",
+   "share": 0.6941001487357461,
+   "text": "Satu video mendominasi tayangan. Median membantu menggambarkan performa video lainnya."
+  },
+  {
+   "label": "Porsi views TikTok",
+   "share": 0.8575197889182058,
+   "text": "Topik yang sama juga menarik perhatian di TikTok. Kedua platform dapat menjangkau orang yang sama."
+  },
+  {
+   "label": "Porsi interaksi Shorts",
+   "share": 0.7657342657342657,
+   "text": "Uji contoh proyek yang menjawab persoalan pembeli, lalu arahkan penonton ke tutorial belanja."
+  }
+ ],
+ "lessonTitle": "Apa yang dapat dipelajari NSBI dari video Tatalogam tentang lantai dua tanpa semen?",
+ "conclusion": "Kesimpulan per 17 Desember. Sampel ini belum cukup untuk menentukan peringkat engagement tujuh perusahaan.",
+ "strategy": [
+  {
+   "competitorId": "bluescope",
+   "company": "BlueScope",
+   "basis": "10–16 Des 2026",
+   "observed": "Tutorial belanja menunjukkan cara memakai platform dari pendaftaran hingga pemesanan.",
+   "audience": "Calon pembeli dan kontraktor",
+   "message": "Kemudahan memperoleh material BlueScope. Konten membantu orang yang sudah berniat membeli.",
+   "response": "Hubungkan video masalah atap dengan bagian tutorial yang tepat. Ukur permintaan penawaran dan pembelian pertama."
+  },
+  {
+   "competitorId": "tatalogam",
+   "company": "Tatalogam Group",
+   "basis": "10–16 Des 2026",
+   "observed": "Shorts dan TikTok mengulang tema lantai dua, korosi, instalasi, acara lokal dan humor.",
+   "audience": "Aplikator dan pemilik rumah",
+   "message": "Tunjukkan manfaat kerja yang konkret. Video konstruksi praktis paling banyak dilihat dalam sampel.",
+   "response": "Uji pertanyaan pelanggan sebagai pembuka. Bandingkan hasil setelah usia unggahan sama."
+  },
+  {
+   "competitorId": "sunrise",
+   "company": "Sunrise Steel",
+   "basis": "Arsip dan profil",
+   "observed": "Video sebelumnya memperkenalkan Zinium AZ100, AZ150 dan AZ200, proyek GOR serta kunjungan pabrik.",
+   "audience": "Tim proyek dan pembeli teknis",
+   "message": "Konten menekankan ketahanan serta perbedaan lapisan. Kunjungan pabrik memperlihatkan proses produksi.",
+   "response": "Buat panduan memilih lapisan sesuai lokasi dengan tautan ke spesifikasi dan syarat garansi."
+  },
+  {
+   "competitorId": "sarana",
+   "company": "Saranacentral",
+   "basis": "Arsip dan profil",
+   "observed": "Kanal memuat penanganan coil bersama Indomaxi dan karakter Neng Sara. Situs memuat SARANACOLOR.",
+   "audience": "Distributor dan pengolah coil",
+   "message": "Edukasi penanganan produk berdampingan dengan pesan estetika dan ketahanan lapisan warna.",
+   "response": "Padukan tutorial penyimpanan dengan contoh warna atap pada proyek nyata."
+  },
+  {
+   "competitorId": "alexindo",
+   "company": "Alexindo",
+   "basis": "Arsip dan profil",
+   "observed": "Dua video profil menampilkan manufaktur aluminium dan baja, termasuk cold rolled coil.",
+   "audience": "Pembeli industri dan arsitek",
+   "message": "Perusahaan menekankan keluasan kemampuan pabrik. Performa kanal mencakup beberapa material.",
+   "response": "Tampilkan referensi proyek dengan profil atap, warna dan alasan memilih material."
+  },
+  {
+   "competitorId": "javapacific",
+   "company": "Java Pacific",
+   "basis": "Situs perusahaan",
+   "observed": "Situs memerinci produk coil dan kapasitas produksi. Kanal sosial belum terverifikasi.",
+   "audience": "Pengadaan industri",
+   "message": "Situs mengutamakan kemampuan pasokan dan spesifikasi. Pesan media sosial minggu ini belum diketahui.",
+   "response": "Jadikan lokasi pasokan, spesifikasi dan estimasi pengiriman mudah ditemukan di halaman produk."
+  },
+  {
+   "competitorId": "newasia",
+   "company": "New Asia (NAI)",
+   "basis": "Situs perusahaan",
+   "observed": "Situs memperkenalkan pabrik Sidoarjo, teknologi dan efisiensi energi. Facebook tertaut berupa profil individu.",
+   "audience": "Pembeli industri dan mitra lokal",
+   "message": "Perusahaan mengaitkan produksi dengan efisiensi energi. Bukti kampanye sosial mingguan masih terbatas.",
+   "response": "Gunakan bukti terukur untuk setiap klaim lingkungan dan tampilkan tautan dokumen teknis."
+  }
+ ],
+ "content": [
+  {
+   "competitorId": "bluescope",
+   "company": "BlueScope",
+   "date": "2026-12-16",
+   "format": "Tutorial 6:05",
+   "topic": "Cara belanja di Steel Solutions",
+   "views": 22,
+   "likes": 1,
+   "comments": 0,
+   "interactions": 1,
+   "erViews": 0.045454545454545456,
+   "message": "Jelaskan registrasi, pilihan produk, promo dan pemesanan. Arahkan calon pembeli menggunakan platform.",
+   "dateEvidence": "YouTube",
+   "platform": "YouTube"
+  },
+  {
+   "competitorId": "tatalogam",
+   "company": "Tatalogam Group",
+   "date": "2026-12-12",
+   "format": "Shorts",
+   "topic": "Cor dak tanpa bongkar bekisting",
+   "views": 2200,
+   "likes": 19,
+   "comments": 2,
+   "interactions": 21,
+   "erViews": 0.009545454545454546,
+   "message": "Tunjukkan cara menyederhanakan pekerjaan cor. Ajak berbagi tips.",
+   "dateEvidence": "YouTube",
+   "platform": "YouTube"
+  },
+  {
+   "competitorId": "tatalogam",
+   "company": "Tatalogam Group",
+   "date": "2026-12-12",
+   "format": "Shorts",
+   "topic": "DOMUS FastTrack dan instalasi MEP",
+   "views": 1700,
+   "likes": 24,
+   "comments": 1,
+   "interactions": 25,
+   "erViews": 0.014705882352941176,
+   "message": "Rencanakan jalur instalasi sejak awal agar dinding tidak perlu dibobok.",
+   "dateEvidence": "YouTube",
+   "platform": "YouTube"
+  },
+  {
+   "competitorId": "tatalogam",
+   "company": "Tatalogam Group",
+   "date": "2026-12-13",
+   "format": "Shorts",
+   "topic": "Purlin untuk wilayah pesisir",
+   "views": 1200,
+   "likes": 13,
+   "comments": 2,
+   "interactions": 15,
+   "erViews": 0.0125,
+   "message": "Sampaikan klaim ketahanan korosi dengan contoh aplikasi Purlin Hi-Ten dan NEXIUM.",
+   "dateEvidence": "YouTube",
+   "platform": "YouTube"
+  },
+  {
+   "competitorId": "tatalogam",
+   "company": "Tatalogam Group",
+   "date": "2026-12-14",
+   "format": "Shorts",
+   "topic": "Lantai dua tanpa semen",
+   "views": 14000,
+   "likes": 197,
+   "comments": 22,
+   "interactions": 219,
+   "erViews": 0.015642857142857142,
+   "message": "Buka dengan hasil konstruksi yang menarik perhatian. Dorong orang berbagi cara pengerjaan.",
+   "dateEvidence": "YouTube",
+   "platform": "YouTube"
+  },
+  {
+   "competitorId": "tatalogam",
+   "company": "Tatalogam Group",
+   "date": "2026-12-16",
+   "format": "Shorts",
+   "topic": "SPARK Palembang",
+   "views": 70,
+   "likes": 2,
+   "comments": 1,
+   "interactions": 3,
+   "erViews": 0.04285714285714286,
+   "message": "Perlihatkan diskusi inovasi bersama peserta acara 15 Desember di Palembang.",
+   "dateEvidence": "YouTube",
+   "platform": "YouTube"
+  },
+  {
+   "competitorId": "tatalogam",
+   "company": "Tatalogam Group",
+   "date": "2026-12-16",
+   "format": "Shorts",
+   "topic": "Humor mengusir kantuk",
+   "views": 1000,
+   "likes": 3,
+   "comments": 0,
+   "interactions": 3,
+   "erViews": 0.003,
+   "message": "Gunakan humor sehari-hari untuk mendorong suka dan berbagi.",
+   "dateEvidence": "YouTube",
+   "platform": "YouTube"
+  },
+  {
+   "competitorId": "tatalogam",
+   "company": "Tatalogam Group",
+   "date": "2026-12-11",
+   "format": "TikTok",
+   "topic": "Lantai dua tanpa semen",
+   "views": 32500,
+   "likes": null,
+   "comments": null,
+   "interactions": null,
+   "erViews": null,
+   "message": "Hasil praktis menjadi daya tarik utama.",
+   "dateEvidence": "Estimasi ID",
+   "platform": "TikTok"
+  },
+  {
+   "competitorId": "tatalogam",
+   "company": "Tatalogam Group",
+   "date": "2026-12-13",
+   "format": "TikTok",
+   "topic": "Purlin untuk wilayah pesisir",
+   "views": 649,
+   "likes": null,
+   "comments": null,
+   "interactions": null,
+   "erViews": null,
+   "message": "Jawab kekhawatiran korosi di lingkungan pesisir.",
+   "dateEvidence": "Estimasi ID",
+   "platform": "TikTok"
+  },
+  {
+   "competitorId": "tatalogam",
+   "company": "Tatalogam Group",
+   "date": "2026-12-13",
+   "format": "TikTok",
+   "topic": "DOMUS FastTrack dan instalasi MEP",
+   "views": 721,
+   "likes": null,
+   "comments": null,
+   "interactions": null,
+   "erViews": null,
+   "message": "Soroti biaya dan kerepotan membobok dinding.",
+   "dateEvidence": "Estimasi ID",
+   "platform": "TikTok"
+  },
+  {
+   "competitorId": "tatalogam",
+   "company": "Tatalogam Group",
+   "date": "2026-12-14",
+   "format": "TikTok",
+   "topic": "Humor mengusir kantuk",
+   "views": 3017,
+   "likes": null,
+   "comments": null,
+   "interactions": null,
+   "erViews": null,
+   "message": "Dorong suka dan bagikan lewat humor.",
+   "dateEvidence": "Estimasi ID",
+   "platform": "TikTok"
+  },
+  {
+   "competitorId": "tatalogam",
+   "company": "Tatalogam Group",
+   "date": "2026-12-15",
+   "format": "TikTok",
+   "topic": "POV jam pulang",
+   "views": 579,
+   "likes": null,
+   "comments": null,
+   "interactions": null,
+   "erViews": null,
+   "message": "Humor tentang membuat konten setelah jam kerja.",
+   "dateEvidence": "Estimasi ID",
+   "platform": "TikTok"
+  },
+  {
+   "competitorId": "tatalogam",
+   "company": "Tatalogam Group",
+   "date": "2026-12-16",
+   "format": "TikTok",
+   "topic": "SPARK Palembang",
+   "views": 434,
+   "likes": null,
+   "comments": null,
+   "interactions": null,
+   "erViews": null,
+   "message": "Tampilkan kegiatan regional sebagai ruang diskusi produk.",
+   "dateEvidence": "Estimasi ID",
+   "platform": "TikTok"
+  }
+ ],
+ "accounts": [
+  {
+   "competitorId": "bluescope",
+   "platform": "YouTube",
+   "profile": "@nsbluescopeindonesia7209",
+   "followers": 1530,
+   "videos": 161,
+   "views": 10292097,
+   "likes": null,
+   "note": "Tutorial belanja masuk sampel.",
+   "basis": "Rujukan"
+  },
+  {
+   "competitorId": "bluescope",
+   "platform": "Facebook",
+   "profile": "SSBBIndonesia",
+   "followers": 24000,
+   "videos": null,
+   "views": null,
+   "likes": null,
+   "note": "Unggahan terlihat 17 Desember, di luar periode. Riwayat publik terbatas.",
+   "basis": "Rujukan"
+  },
+  {
+   "competitorId": "bluescope",
+   "platform": "Instagram",
+   "profile": "ssbb.id",
+   "followers": null,
+   "videos": null,
+   "views": null,
+   "likes": null,
+   "note": "Profil dirujuk oleh perusahaan. Angka dan riwayat belum dapat diverifikasi.",
+   "basis": "Rujukan"
+  },
+  {
+   "competitorId": "bluescope",
+   "platform": "TikTok",
+   "profile": null,
+   "followers": null,
+   "videos": null,
+   "views": null,
+   "likes": null,
+   "note": "Akun resmi Indonesia belum teridentifikasi dengan cukup bukti.",
+   "basis": "Identitas"
+  },
+  {
+   "competitorId": "tatalogam",
+   "platform": "YouTube",
+   "profile": "@TatalogamLestari",
+   "followers": 23200,
+   "videos": 1026,
+   "views": 6385479,
+   "likes": null,
+   "note": "Enam Shorts memiliki tanggal dan interaksi yang dapat dibaca.",
+   "basis": "Rujukan"
+  },
+  {
+   "competitorId": "tatalogam",
+   "platform": "Facebook",
+   "profile": "tatalogam",
+   "followers": 71000,
+   "videos": null,
+   "views": null,
+   "likes": null,
+   "note": "Unggahan terlihat 17 Desember, di luar periode. Riwayat publik terbatas.",
+   "basis": "Rujukan"
+  },
+  {
+   "competitorId": "tatalogam",
+   "platform": "Instagram",
+   "profile": "simantap",
+   "followers": null,
+   "videos": null,
+   "views": null,
+   "likes": null,
+   "note": "Profil dirujuk oleh perusahaan. Angka dan riwayat belum dapat diverifikasi.",
+   "basis": "Rujukan"
+  },
+  {
+   "competitorId": "tatalogam",
+   "platform": "TikTok",
+   "profile": "@tatalogam_group",
+   "followers": 105600,
+   "videos": null,
+   "views": null,
+   "likes": 348500,
+   "note": "Suka seumur akun. Tanggal video diperkirakan dari ID.",
+   "basis": "Rujukan"
+  },
+  {
+   "competitorId": "sunrise",
+   "platform": "YouTube",
+   "profile": "@sunrisesteel-zinium8876",
+   "followers": 583,
+   "videos": 77,
+   "views": 216542,
+   "likes": null,
+   "note": "Video reguler terbaru yang terlihat berusia sekitar satu tahun.",
+   "basis": "Rujukan"
+  },
+  {
+   "competitorId": "sunrise",
+   "platform": "Facebook",
+   "profile": "SunriseSteelSurabaya",
+   "followers": 813,
+   "videos": null,
+   "views": null,
+   "likes": null,
+   "note": "Unggahan terlihat 18 November tentang fungsi lapisan.",
+   "basis": "Rujukan"
+  },
+  {
+   "competitorId": "sunrise",
+   "platform": "Instagram",
+   "profile": "sunrise.steel",
+   "followers": null,
+   "videos": null,
+   "views": null,
+   "likes": null,
+   "note": "Profil dirujuk oleh perusahaan. Angka dan riwayat belum dapat diverifikasi.",
+   "basis": "Rujukan"
+  },
+  {
+   "competitorId": "sunrise",
+   "platform": "TikTok",
+   "profile": null,
+   "followers": null,
+   "videos": null,
+   "views": null,
+   "likes": null,
+   "note": "Akun resmi Indonesia belum teridentifikasi dengan cukup bukti.",
+   "basis": "Identitas"
+  },
+  {
+   "competitorId": "sarana",
+   "platform": "YouTube",
+   "profile": "@SaranacentralBajatama",
+   "followers": 9,
+   "videos": 5,
+   "views": null,
+   "likes": null,
+   "note": "Video reguler terbaru yang terlihat berusia sekitar enam bulan.",
+   "basis": "Rujukan"
+  },
+  {
+   "competitorId": "sarana",
+   "platform": "Facebook",
+   "profile": null,
+   "followers": null,
+   "videos": null,
+   "views": null,
+   "likes": null,
+   "note": "Akun resmi Indonesia belum teridentifikasi dengan cukup bukti.",
+   "basis": "Identitas"
+  },
+  {
+   "competitorId": "sarana",
+   "platform": "Instagram",
+   "profile": "saranalume",
+   "followers": null,
+   "videos": null,
+   "views": null,
+   "likes": null,
+   "note": "Profil dirujuk oleh perusahaan. Angka dan riwayat belum dapat diverifikasi.",
+   "basis": "Rujukan"
+  },
+  {
+   "competitorId": "sarana",
+   "platform": "TikTok",
+   "profile": null,
+   "followers": null,
+   "videos": null,
+   "views": null,
+   "likes": null,
+   "note": "Akun resmi Indonesia belum teridentifikasi dengan cukup bukti.",
+   "basis": "Identitas"
+  },
+  {
+   "competitorId": "alexindo",
+   "platform": "YouTube",
+   "profile": "@ptalexindo1972",
+   "followers": 245,
+   "videos": 2,
+   "views": null,
+   "likes": null,
+   "note": "Kanal gabungan aluminium dan baja. Video terakhir terlihat berusia tiga bulan.",
+   "basis": "Rujukan"
+  },
+  {
+   "competitorId": "alexindo",
+   "platform": "Facebook",
+   "profile": null,
+   "followers": null,
+   "videos": null,
+   "views": null,
+   "likes": null,
+   "note": "Akun resmi Indonesia belum teridentifikasi dengan cukup bukti.",
+   "basis": "Identitas"
+  },
+  {
+   "competitorId": "alexindo",
+   "platform": "Instagram",
+   "profile": "pt.alexindo",
+   "followers": null,
+   "videos": null,
+   "views": null,
+   "likes": null,
+   "note": "Akun dari katalog lama. Status terkini belum pasti.",
+   "basis": "Rujukan"
+  },
+  {
+   "competitorId": "alexindo",
+   "platform": "TikTok",
+   "profile": null,
+   "followers": null,
+   "videos": null,
+   "views": null,
+   "likes": null,
+   "note": "Akun resmi Indonesia belum teridentifikasi dengan cukup bukti.",
+   "basis": "Identitas"
+  },
+  {
+   "competitorId": "javapacific",
+   "platform": "YouTube",
+   "profile": null,
+   "followers": null,
+   "videos": null,
+   "views": null,
+   "likes": null,
+   "note": "Akun resmi Indonesia belum teridentifikasi dengan cukup bukti.",
+   "basis": "Identitas"
+  },
+  {
+   "competitorId": "javapacific",
+   "platform": "Facebook",
+   "profile": null,
+   "followers": null,
+   "videos": null,
+   "views": null,
+   "likes": null,
+   "note": "Akun resmi Indonesia belum teridentifikasi dengan cukup bukti.",
+   "basis": "Identitas"
+  },
+  {
+   "competitorId": "javapacific",
+   "platform": "Instagram",
+   "profile": null,
+   "followers": null,
+   "videos": null,
+   "views": null,
+   "likes": null,
+   "note": "Akun resmi Indonesia belum teridentifikasi dengan cukup bukti.",
+   "basis": "Identitas"
+  },
+  {
+   "competitorId": "javapacific",
+   "platform": "TikTok",
+   "profile": null,
+   "followers": null,
+   "videos": null,
+   "views": null,
+   "likes": null,
+   "note": "Akun resmi Indonesia belum teridentifikasi dengan cukup bukti.",
+   "basis": "Identitas"
+  },
+  {
+   "competitorId": "newasia",
+   "platform": "YouTube",
+   "profile": null,
+   "followers": null,
+   "videos": null,
+   "views": null,
+   "likes": null,
+   "note": "Akun resmi Indonesia belum teridentifikasi dengan cukup bukti.",
+   "basis": "Identitas"
+  },
+  {
+   "competitorId": "newasia",
+   "platform": "Facebook",
+   "profile": "Newasiainternational Nai",
+   "followers": null,
+   "videos": null,
+   "views": null,
+   "likes": null,
+   "note": "Profil individu tertaut dari situs perusahaan. Dikecualikan dari KPI halaman.",
+   "basis": "Rujukan"
+  },
+  {
+   "competitorId": "newasia",
+   "platform": "Instagram",
+   "profile": "newasiainternational",
+   "followers": null,
+   "videos": null,
+   "views": null,
+   "likes": null,
+   "note": "Profil dirujuk oleh perusahaan. Angka dan riwayat belum dapat diverifikasi.",
+   "basis": "Rujukan"
+  },
+  {
+   "competitorId": "newasia",
+   "platform": "TikTok",
+   "profile": null,
+   "followers": null,
+   "videos": null,
+   "views": null,
+   "likes": null,
+   "note": "Akun resmi Indonesia belum teridentifikasi dengan cukup bukti.",
+   "basis": "Identitas"
+  },
+  {
+   "competitorId": "bluescope",
+   "platform": "Instagram",
+   "profile": "bluescopezacsid",
+   "followers": null,
+   "videos": null,
+   "views": null,
+   "likes": null,
+   "note": "Akun merek tambahan. Pengikut tidak dijumlahkan.",
+   "basis": "Deskripsi video"
+  },
+  {
+   "competitorId": "bluescope",
+   "platform": "Instagram",
+   "profile": "colorbond.id",
+   "followers": null,
+   "videos": null,
+   "views": null,
+   "likes": null,
+   "note": "Akun merek tambahan. Pengikut tidak dijumlahkan.",
+   "basis": "Deskripsi video"
+  }
+ ],
+ "method": [
+  {
+   "measure": "Lingkup grup",
+   "how": "Satu akun per kanal sebagai pembanding, dengan akun merek tambahan pada tab Akun. Sunrise memakai PT Sunrise Steel dan Zinium. NAI memakai PT New Asia International.",
+   "limit": "Jangan menjumlahkan pengikut antarplatform atau menganggap satu akun mewakili seluruh grup. Alexindo mencakup aluminium."
+  },
+  {
+   "measure": "Ketersediaan",
+   "how": "n.a. berarti belum ada data yang dapat diverifikasi. Angka nol hanya diberikan ketika platform menampilkan nol.",
+   "limit": "Instagram meminta login. Riwayat Facebook publik terbatas. Konten 17 Desember dikeluarkan. Tidak ada bukti memadai untuk menyatakan akun lain tidak mengunggah."
+  },
+  {
+   "measure": "Pengikut dan video",
+   "how": "Facebook, Instagram dan TikTok memakai pengikut. YouTube memakai subscriber serta jumlah video dan views sepanjang umur kanal jika tersedia.",
+   "limit": "Sebagian angka tampil dibulatkan dalam ribuan. Pertumbuhan memerlukan posisi awal dan akhir periode."
+  },
+  {
+   "measure": "Tanggal publikasi",
+   "how": "YouTube mengikuti tanggal yang ditampilkan halaman. Untuk TikTok, estimasi waktu pembuatan diperoleh dari 32 bit teratas ID video sebagai detik Unix, dikonversi ke WIB.",
+   "limit": "Waktu pembuatan dan publikasi bisa berbeda. Enam tanggal TikTok harus dikonfirmasi. Profil menampilkan views, tetapi halaman detail mengembalikan HTTP 403."
+  },
+  {
+   "measure": "Views dan median",
+   "how": "Sampel mencakup unggahan yang berhasil diidentifikasi. Median adalah nilai tengah tayangan per unggahan. Tampilan 14K dan 32,5K diterjemahkan menjadi 14.000 dan 32.500.",
+   "limit": "Tayangan video hingga waktu audit dapat mencakup 17 Desember. Total tayangan yang diperoleh semua konten selama tujuh hari memerlukan laporan analitik."
+  },
+  {
+   "measure": "Interaksi dan ER",
+   "how": "Interaksi = suka + komentar. ER berbasis views = jumlah interaksi dibagi jumlah views. Tab Konten menghitung per video dan Ringkasan menggabungkan per sampel.",
+   "limit": "Tidak mencakup bagikan atau simpan. Satu suka pada sampel kecil membuat rasio mudah berubah. Jangan membandingkan langsung tutorial dan Shorts."
+  },
+  {
+   "measure": "Data lanjutan",
+   "how": "Untuk NSBI gunakan ekspor Meta Business Suite, TikTok Studio dan YouTube Studio dengan tanggal, ID konten, reach, views, like, komentar, bagikan, simpan dan biaya.",
+   "limit": "Untuk pesaing gunakan profil publik dan rekaman metrik di dua tanggal yang konsisten. Data privat pesaing tetap tidak tersedia tanpa akses dari pemilik akun."
+  }
+ ]
+}

@@ -4,8 +4,14 @@ import { DIGITAL_FEATURES } from "@/lib/constants";
 import { fmtDate } from "@/lib/logic";
 import { useCompetitorName, useStore } from "@/lib/store";
 import type { AnyRecord, DigitalFeature, DigitalStatus } from "@/lib/types";
-import { DigitalPresence } from "./DigitalPresence";
-import { Card, Empty, EvidenceBadge, ExportBtns, SectionTitle, cx } from "../ui";
+import { useState } from "react";
+import { DigitalPresence, SocialMetricsAndKpi, compact, latest } from "./DigitalPresence";
+import { ContentStrategySection, SocialSection } from "./SocialMedia";
+import { Btn, Card, DataTable, Empty, EvidenceBadge, ExportBtns, SectionTitle, cx } from "../ui";
+
+const SUBTABS = ["Digital Presence", "Social Media", "E-Commerce", "Contents Strategy"] as const;
+type SubTab = (typeof SUBTABS)[number];
+const ECOM_FEATURES: DigitalFeature[] = ["Shopee", "Tokopedia", "B2B Marketplace / e-Catalog", "WhatsApp Commerce", "Digital Quotation", "Kalkulator Material", "Katalog Produk Online", "AI Chatbot / Omnichannel", "Registrasi Pelanggan", "Registrasi Garansi"];
 
 const JOURNEY: { stage: string; f: DigitalFeature[] }[] = [
   { stage: "Awareness", f: ["SEO Content", "Google Ads", "Meta Ads", "TikTok"] },
@@ -36,13 +42,23 @@ export function DigitalTab() {
   const rec = (cid: string, f: DigitalFeature) => data.digital.find((d) => d.competitorId === cid && d.feature === f);
   const digitalEvents = data.events.filter((e) => e.category === "Digital & E-Commerce");
   const content = digitalEvents.filter((e) => e.eventType === "Content & Community");
+  const [sub, setSub] = useState<SubTab>("Digital Presence");
 
   return (
     <div className="space-y-5">
-      <SectionTitle sub="Fitur 'Documented' (terdokumentasi oleh perusahaan/pihak ketiga) dibedakan dari 'Tested' (diuji independen). Followers dan views diambil dari halaman publik per tanggal snapshot; metrik di balik login diisi manual. Traffic, ad spend, conversion, dan ranking SEO tidak ditampilkan tanpa data terukur.">Digital Marketing & E-Commerce</SectionTitle>
+      <SectionTitle sub="Fitur 'Documented' (terdokumentasi oleh perusahaan/pihak ketiga) dibedakan dari 'Tested' (diuji independen). Followers dan views diambil dari halaman publik per tanggal snapshot dan dari file tim digital 'Digital Marketing nsbi.xlsx' (Google Drive); metrik di balik login diisi manual. Traffic, ad spend, conversion, dan ranking SEO tidak ditampilkan tanpa data terukur.">Digital Marketing & E-Commerce</SectionTitle>
 
-      <DigitalPresence />
+      <div className="no-print flex flex-wrap gap-2 border-b border-line pb-3">
+        {SUBTABS.map((t) => (
+          <Btn key={t} active={sub === t} onClick={() => setSub(t)}>
+            {t}
+          </Btn>
+        ))}
+      </div>
 
+      {sub === "Digital Presence" && (
+        <>
+          <DigitalPresence />
       <Card eyebrow="Matrix" title="Digital Feature Comparison Matrix" action={<ExportBtns rows={data.digital as unknown as Record<string, unknown>[]} name="digital-capabilities" />}>
         <div className="scroll-thin overflow-x-auto">
           <table className="w-full min-w-[900px] border-separate border-spacing-[2px] text-xs">
@@ -84,6 +100,59 @@ export function DigitalTab() {
         <p className="mt-2 text-[11px] text-warn">Kapabilitas Steel Solution by BlueScope belum diinput — isi baris BlueScope agar perbandingan bermakna.</p>
       </Card>
 
+        </>
+      )}
+
+      {sub === "Social Media" && (
+        <SocialSection>
+          <SocialMetricsAndKpi />
+        </SocialSection>
+      )}
+
+      {sub === "E-Commerce" && (
+        <>
+      <Card eyebrow="Marketplace · WhatsApp · quotation · registrasi" title="E-Commerce Capability Matrix" action={<ExportBtns rows={data.digital as unknown as Record<string, unknown>[]} name="ecommerce-capabilities" />}>
+        <div className="scroll-thin overflow-x-auto">
+          <table className="w-full min-w-[900px] border-separate border-spacing-[2px] text-xs">
+            <thead>
+              <tr>
+                <th />
+                {ECOM_FEATURES.map((f) => (
+                  <th key={f} className="h-24 w-12 align-bottom">
+                    <span className="inline-block origin-bottom-left translate-x-5 -rotate-45 whitespace-nowrap text-[10px] font-semibold text-muted">{f}</span>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {comps.map((c) => (
+                <tr key={c.id} className={c.isSelf ? "bg-cyan/5" : ""}>
+                  <th className={cx("whitespace-nowrap pr-3 text-left font-semibold", c.isSelf ? "text-cyan" : "text-ink")}>{c.name}</th>
+                  {ECOM_FEATURES.map((f) => {
+                    const r = rec(c.id, f);
+                    return (
+                      <td key={f} className="text-center">
+                        <button disabled={!r} onClick={() => r && open({ kind: "record", title: `${c.name} · ${f}`, record: r as unknown as AnyRecord, dataset: "digital" })}>
+                          <StatusCell s={status(c.id, f)} />
+                        </button>
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="mt-3 flex flex-wrap gap-4 text-[11px] text-muted">
+          <span className="flex items-center gap-1.5"><StatusCell s="Tested" /> Tested (diuji independen)</span>
+          <span className="flex items-center gap-1.5"><StatusCell s="Documented" /> Documented</span>
+          <span className="flex items-center gap-1.5"><StatusCell s="Not Found" /> Tidak ditemukan</span>
+          <span className="flex items-center gap-1.5"><StatusCell s="Not Assessed" /> Belum dinilai</span>
+        </div>
+        <p className="mt-2 text-[11px] text-warn">Kapabilitas Steel Solution by BlueScope belum diinput — isi baris BlueScope agar perbandingan bermakna.</p>
+      </Card>
+
+          <AppsCard />
       <Card eyebrow="Customer journey" title="Customer Journey Benchmark">
         <div className="scroll-thin overflow-x-auto">
           <table className="w-full min-w-[640px] text-xs">
@@ -123,6 +192,12 @@ export function DigitalTab() {
         </div>
       </Card>
 
+        </>
+      )}
+
+      {sub === "Contents Strategy" && (
+        <>
+          <ContentStrategySection />
       <div className="grid gap-5 xl:grid-cols-2">
         <Card eyebrow="Kampanye" title="Digital Campaign Timeline">
           {!digitalEvents.length ? (
@@ -163,6 +238,33 @@ export function DigitalTab() {
           )}
         </Card>
       </div>
+        </>
+      )}
     </div>
+  );
+}
+
+function AppsCard() {
+  const { data, open } = useStore();
+  const name = useCompetitorName();
+  const apps = latest(data.social).filter((r) => r.platform === "Aplikasi");
+  return (
+    <Card eyebrow="Google Play · snapshot publik" title="Aplikasi Pelanggan & Aplikator">
+      <DataTable
+        rows={apps as unknown as Record<string, unknown>[]}
+        dense
+        onRow={(r) => open({ kind: "record", title: `${name(String(r.competitorId))} · ${String(r.account ?? "Aplikasi")}`, record: r as unknown as AnyRecord, dataset: "social" })}
+        empty={<Empty hint="Belum ada aplikasi yang tercatat." />}
+        cols={[
+          { key: "competitorId", label: "Perusahaan", render: (r) => <span className="font-semibold text-ink">{name(String(r.competitorId))}</span> },
+          { key: "account", label: "Aplikasi", render: (r) => String(r.account ?? "—") },
+          { key: "presence", label: "Status" },
+          { key: "downloads", label: "Unduhan", render: (r) => <span className="num">{r.downloads == null ? "n.a." : String(r.downloads)}</span> },
+          { key: "rating", label: "Rating", render: (r) => <span className="num">{r.rating == null ? "n.a." : String(r.rating).replace(".", ",")}</span> },
+          { key: "snapshotDate", label: "Snapshot", render: (r) => <span className="num">{fmtDate(String(r.snapshotDate))}</span> },
+        ]}
+      />
+      <p className="mt-2 text-[11px] text-dim">Unduhan = rentang yang ditampilkan Google Play (mis. 10K+), bukan pengguna aktif. Transaksi dan GMV tidak tersedia secara publik.</p>
+    </Card>
   );
 }

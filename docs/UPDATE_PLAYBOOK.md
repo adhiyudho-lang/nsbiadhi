@@ -44,6 +44,13 @@ Dashboard tidak live; data hanya berubah ketika run ini (atau impor manual) mela
    Ambil subscriber/views dari halaman channel YouTube (`/about`, `/videos`: median views 10 video terbaru) dan followers/likes/video dari profil TikTok publik,
    serta unduhan/rating Google Play. Instagram/Facebook memasang login wall: jangan ditembus; biarkan kosong (diisi manual).
    Akun hanya `Ada – resmi` bila ditautkan di situs resmi; akun cocok yang tidak ditautkan = `Ada – indikasi`.
+4b. Data tim digital dari Google Drive (sumber utama untuk metrik sosial): unduh file "Digital Marketing nsbi.xlsx"
+   (fileId `1uQuOnJ2coKsimPYD_n_jWqzGG0OWC88P`) lewat konektor Google Drive ke folder scratch kosong, cek `modifiedTime`, lalu jalankan
+   `python3 -I scripts/import_drive_dm.py <xlsx> <repo> <modifiedTime>`. Script ini memperbarui `data/digital_drive.json`
+   dan menambah snapshot akun ke `data/social.json` (idempoten per tanggal audit). Sheet "Uji NSBI" adalah rencana uji internal:
+   JANGAN diekspor atau dipublikasikan (situs publik). Bila angka Drive berbeda dengan snapshot web, angka Drive dipakai dan
+   selisihnya dicatat di `notes`. Bila file tidak berubah sejak run sebelumnya, catat "Drive: tidak ada pembaruan" di `updateNote`.
+   Bila konektor Drive tidak tersedia, lanjutkan riset web dan catat di `updateNote`.
 5. Perbarui `meta.json`: `lastSuccessfulUpdate` (tanggal run), `updateNote` (ringkas apa yang dicek dan yang gagal diakses),
    `nextScheduledUpdate` (Senin berikutnya 08:00 WIB).
 6. Jaga format JSON: `indent=1`, `ensure_ascii=False`, newline di akhir file.

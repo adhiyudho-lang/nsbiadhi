@@ -299,5 +299,19 @@
   "threats": [
    "Status kerja sama 2022 belum direvalidasi; risiko beralih ke substrat lain"
   ]
+ },
+ {
+  "id": "sunrise",
+  "name": "Sunrise Steel (Zinium)",
+  "brands": [
+   "Zinium"
+  ],
+  "type": "Direct Competitor",
+  "classificationStatus": "Market Indication",
+  "productFocus": [
+   "Coated Steel Coil (Substrat)"
+  ],
+  "overview": "PT Sunrise Steel (merek Zinium). Ditambahkan dari file 'Digital Marketing nsbi.xlsx' (audit publik 17 Des 2026): konten arsip memperkenalkan Zinium AZ100, AZ150 dan AZ200, proyek GOR dan kunjungan pabrik. Profil perusahaan belum diriset dari situs resmi.",
+  "geographicPresence": "Insufficient Verified Data (halaman Facebook bernama SunriseSteelSurabaya)."
  }
 ]

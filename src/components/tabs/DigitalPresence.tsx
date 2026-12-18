@@ -7,7 +7,7 @@ import type { AnyRecord, PresenceStatus, SocialPlatform, SocialSnapshot } from "
 import { BarList } from "../charts";
 import { Btn, Card, DataTable, EvidenceBadge, ExportBtns, cx } from "../ui";
 
-export const PRESENCE_SET = ["bluescope", "tatalogam", "kencana", "aplus", "sarana", "alexindo", "javapacific", "newasia"];
+export const PRESENCE_SET = ["bluescope", "tatalogam", "kencana", "sunrise", "aplus", "sarana", "alexindo", "javapacific", "newasia"];
 const PLATFORMS: SocialPlatform[] = ["Website", "Instagram", "Facebook", "TikTok", "YouTube", "LinkedIn", "WhatsApp", "Aplikasi"];
 const PLAT_LABEL: Partial<Record<SocialPlatform, string>> = { Aplikasi: "Aplikasi / fitur beli", WhatsApp: "WhatsApp" };
 
@@ -18,13 +18,31 @@ export function compact(n?: number | null) {
   if (n >= 1e3) return `${nf.format(n / 1e3)} rb`;
   return nf.format(n);
 }
-const SHORT: Record<string, string> = { tatalogam: "Tatalogam", kencana: "Kencana", aplus: "Aplus", sarana: "Sarana", alexindo: "Alexindo", javapacific: "Java Pacific", newasia: "NAI" };
+const SHORT: Record<string, string> = { sunrise: "Sunrise", tatalogam: "Tatalogam", kencana: "Kencana", aplus: "Aplus", sarana: "Sarana", alexindo: "Alexindo", javapacific: "Java Pacific", newasia: "NAI" };
 const pct = (n?: number | null) => (n == null || !Number.isFinite(n) ? "—" : `${nf.format(n)}%`);
 
-/** Latest snapshot per competitor+platform (several app rows are kept). */
-function latest(rows: SocialSnapshot[]) {
-  const maxDate = (cid: string, p: SocialPlatform) => rows.filter((r) => r.competitorId === cid && r.platform === p).reduce((m, r) => (r.snapshotDate > m ? r.snapshotDate : m), "");
-  return rows.filter((r) => r.snapshotDate === maxDate(r.competitorId, r.platform));
+const METRIC_KEYS = ["followers", "posts", "totalViews", "totalLikes", "recentMedianViews", "recentSample", "lastPostAge", "engagementRatePct", "downloads", "rating", "reviews", "url"] as const;
+const acctKey = (r: SocialSnapshot) => `${r.competitorId}|${r.platform}|${(r.account || "").replace(/^@/, "").toLowerCase()}`;
+/**
+ * Latest snapshot per competitor+platform+account. Fields missing in the newest snapshot are taken from the most recent
+ * older snapshot of the same account; the dates used are listed in `filledFrom` (shown in the record drawer).
+ */
+export function latest(rows: SocialSnapshot[]): (SocialSnapshot & { filledFrom?: string })[] {
+  const groups = new Map<string, SocialSnapshot[]>();
+  rows.forEach((r) => groups.set(acctKey(r), [...(groups.get(acctKey(r)) ?? []), r]));
+  return [...groups.values()].map((g) => {
+    const xs = [...g].sort((a, b) => b.snapshotDate.localeCompare(a.snapshotDate));
+    const out: Record<string, unknown> = { ...xs[0] };
+    const used = new Set<string>();
+    METRIC_KEYS.forEach((k) => {
+      if (out[k] == null) {
+        const older = xs.find((x) => x[k] != null);
+        if (older) { out[k] = older[k]; used.add(`${k} dari ${older.snapshotDate}`); }
+      }
+    });
+    if (used.size) out.filledFrom = [...used].join("; ");
+    return out as unknown as SocialSnapshot & { filledFrom?: string };
+  });
 }
 
 function PresenceIcon({ s }: { s: PresenceStatus | undefined }) {
@@ -113,6 +131,17 @@ export function DigitalPresence() {
         <p className="mt-2 text-[11px] text-dim">Angka di bawah ikon = followers/subscribers dari halaman publik pada tanggal snapshot. Fitur beli = aplikasi pemesanan/marketplace resmi.</p>
       </Card>
 
+    </>
+  );
+}
+
+/** Per-platform metric table + KPI framework (Social Media sub-tab). */
+export function SocialMetricsAndKpi() {
+  const { data, all } = useStore();
+  const rows = latest(data.social);
+  const nm = (id: string) => (id === "bluescope" ? "NS BlueScope / Steel Solution" : all.competitors.find((c) => c.id === id)?.name.split(" (")[0] ?? id);
+  return (
+    <>
       <SocialMetrics rows={rows} nm={nm} />
       <KpiSuggestions rows={rows} />
     </>

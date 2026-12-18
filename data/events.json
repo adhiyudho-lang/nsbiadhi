@@ -960,5 +960,59 @@
   "novelty": "Existing",
   "reportingWeek": "2026-R09",
   "recommendedAction": "Revalidasi status co-branding CBM dan jadikan model untuk Prometama, WKD dan Milono Truss."
+ },
+ {
+  "competitorId": "kencana",
+  "regions": [
+   "jatim"
+  ],
+  "verificationDate": "2026-12-18",
+  "sourceType": "Laporan Internal",
+  "evidenceStatus": "Company Claim",
+  "confidence": "Tinggi",
+  "reportingWeek": "2026-R10",
+  "id": "EV-2026-12-038",
+  "title": "KENCANA: instalasi artistik baja ringan '35 Tahun KENCANA' bersama Iron Weld",
+  "eventType": "Content & Community",
+  "category": "Corporate",
+  "productCategory": "Light Gauge Steel C75 & Reng",
+  "eventDate": "2026-12-16",
+  "publicationDate": "2026-12-16",
+  "description": "Berita resmi (kategori Branding, 16 Des 2026): KENCANA berkolaborasi dengan Iron Weld menghadirkan instalasi artistik dari baja ringan yang menggambarkan perjalanan 35 tahun perusahaan; foto berita bertajuk dokumentasi DesignHub 2026. Ringkasan dari cuplikan halaman daftar berita; isi lengkap artikel tidak dapat dibaca otomatis (dimuat lewat API situs yang tidak diizinkan jaringan sesi ini).",
+  "sourceName": "KENCANA — Berita: Merangkai Perjalanan 35 Tahun KENCANA dalam Sebuah Instalasi Artistik",
+  "sourceUrl": "https://kencanaindonesia.co.id/berita/35-tahun-kencana-instalasi-artistik-baja-ringan",
+  "businessImpact": "Low",
+  "priority": "P3",
+  "novelty": "New",
+  "recommendedAction": "Pantau apakah positioning 'baja ringan untuk desain/seni' berlanjut ke kampanye arsitek; bandingkan dengan konten desain BlueScope.",
+  "imageUrl": "https://kencanaindonesia.co.id/uploads/media/2026/12/dokumentasi-designhub-2026-2-1797406450-vAkj.jpg",
+  "imageCaption": "Foto dari berita KENCANA (dokumentasi DesignHub 2026)."
+ },
+ {
+  "competitorId": "kencana",
+  "regions": [
+   "jatim"
+  ],
+  "verificationDate": "2026-12-18",
+  "sourceType": "Laporan Internal",
+  "evidenceStatus": "Company Claim",
+  "confidence": "Tinggi",
+  "reportingWeek": "2026-R10",
+  "id": "EV-2026-12-039",
+  "title": "KENCANA raih penghargaan 'Apresiasi Lokal Mengglobal' di HUT ke-25 JTV",
+  "eventType": "Other",
+  "category": "Corporate",
+  "productCategory": "Multi-kategori",
+  "eventDate": "2026-12-14",
+  "publicationDate": "2026-12-14",
+  "description": "Berita resmi (kategori Branding, 14 Des 2026): KENCANA menerima penghargaan Apresiasi Lokal Mengglobal dari Jawa Pos Media Televisi (JTV) pada HUT ke-25 JTV. Melengkapi penghargaan Jawa Pos 'The Best Company & Institution in Innovation' (EV sebelumnya). Penghargaan media = klaim reputasi, bukan indikator pangsa pasar.",
+  "sourceName": "KENCANA — Berita: KENCANA Raih Apresiasi Lokal Mengglobal di Hut ke-25 JTV",
+  "sourceUrl": "https://kencanaindonesia.co.id/berita/kencana-apresiasi-lokal-mengglobal-hut-ke-25-jtv",
+  "businessImpact": "Low",
+  "priority": "P3",
+  "novelty": "New",
+  "recommendedAction": "Catat sebagai pola PR akhir tahun Kencana (2 penghargaan media Jawa Pos group dalam Desember); tidak perlu respons langsung.",
+  "imageUrl": "https://kencanaindonesia.co.id/uploads/media/2026/12/kencana-raih-apresiasi-lokal-dari-jtv-1797060974-HyU6.jpg",
+  "imageCaption": "Foto dari berita KENCANA tentang penghargaan JTV."
  }
 ]

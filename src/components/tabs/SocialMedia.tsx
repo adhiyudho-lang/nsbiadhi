@@ -78,8 +78,9 @@ function CompetitorHeatmap({ rows }: { rows: Row[] }) {
   const grid = comps.map((c) => METRICS.map((m) => m.get(rows, c)));
   const max = METRICS.map((_, j) => Math.max(0, ...grid.map((g) => g[j].v ?? 0)));
   const leader = METRICS.map((_, j) => grid.reduce((best, g, i) => ((g[j].v ?? -1) > (grid[best][j].v ?? -1) ? i : best), 0));
+  const snap = rows.reduce((d, r) => (r.snapshotDate && r.snapshotDate > d ? r.snapshotDate : d), drive.auditDate);
   return (
-    <Card eyebrow={`Snapshot akun ${fmtDate(drive.auditDate)} · sampel konten ${drive.period.split(".")[0]}`} title="Competitor Social Media Heatmap">
+    <Card eyebrow={`Snapshot akun terbaru ${fmtDate(snap)} (nilai kosong diisi dari snapshot sebelumnya) · sampel konten ${drive.period.split(".")[0]}`} title="Competitor Social Media Heatmap">
       <div className="scroll-thin overflow-x-auto">
         <table className="w-full min-w-[980px] border-separate border-spacing-[2px] text-xs">
           <thead>

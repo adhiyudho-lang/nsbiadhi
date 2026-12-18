@@ -4,8 +4,10 @@ Usage:  python3 -I scripts/import_drive_dm.py <path-to-xlsx> <repo-root> [file-m
 
 Writes:
   data/digital_drive.json  - summary, video sample, content posts, strategy, method (sheet 'Uji NSBI' is internal and NOT exported)
-  data/social.json         - adds one snapshot row per account read in sheet 'Akun' (dated with the audit date);
-                             existing web snapshots are kept; conflicts are recorded in notes.
+  data/social.json         - adds one snapshot row per account read in sheet 'Akun' (archive, dated with the audit date),
+                             one row per brand/platform/date in sheet 'Log' (the team's running KPI log), and applies the
+                             account map in sheet 'Peta' (confirmed accounts upgrade 'Ada – indikasi' to 'Ada – resmi';
+                             'Belum diketahui' is recorded as a note). Existing web snapshots are kept; conflicts go to notes.
 """
 import datetime as dt
 import json
@@ -19,6 +21,27 @@ SRC_NAME = "Digital Marketing nsbi.xlsx (Google Drive, tim digital NSBI)"
 CO = {"bluescope": "bluescope", "tatalogam group": "tatalogam", "sunrise steel": "sunrise", "saranacentral": "sarana",
       "alexindo": "alexindo", "java pacific": "javapacific", "new asia (nai)": "newasia", "kencana": "kencana", "aplus": "aplus"}
 SKIP_SHEETS = {"uji nsbi"}
+LOGCO = {"ssbb": "bluescope", "tatalogam": "tatalogam", "kencana": "kencana", "sunrise steel": "sunrise", "saranacentral": "sarana",
+         "alexindo": "alexindo", "new asia": "newasia", "java pacific": "javapacific", "aplus": "aplus"}
+PLATS = ("YouTube", "Facebook", "Instagram", "TikTok")
+
+
+def hdr_table(rs, first):
+    """Rows after the header row whose first cell == first, as dicts; skips blank rows."""
+    out, hdr = [], None
+    for r in rs:
+        if hdr is None:
+            if r and r[0] == first:
+                hdr = [str(h).strip() if h is not None else "" for h in r]
+            continue
+        if not r or all(c is None for c in r):
+            continue
+        out.append(dict(zip(hdr, r)))
+    return out
+
+
+def norm_handle(h):
+    return str(h or "").strip().lstrip("@").lower()
 
 
 def cid(name):
@@ -154,7 +177,71 @@ def main(path, root, modified=None):
         })
         # drop None metrics
         social[-1] = {k: v for k, v in social[-1].items() if v is not None}
+    # --- sheet 'Log': running KPI log (one row per date x brand x platform x frequency)
+    nlog = 0
+    if "log" in sh:
+        social = [s for s in social if not s["id"].startswith("SOC-LOG-")]  # idempotent
+        for r in hdr_table(sh["log"], "Tanggal WIB"):
+            c = LOGCO.get(str(r.get("Merek") or "").strip().lower())
+            p = str(r.get("Platform") or "").strip()
+            d = iso(r.get("Tanggal WIB"))
+            fol = num(r.get("Pengikut akhir"))
+            if not c or p not in PLATS or not d:
+                continue
+            period = {k: num(r.get(k)) for k in ("Unggahan", "Views periode", "Suka", "Komentar", "Bagikan", "Simpan", "Klik", "Prospek")}
+            period_txt = ", ".join(f"{k.lower()} {int(v) if float(v).is_integer() else v}" for k, v in period.items() if v is not None)
+            same = [s for s in social if s.get("sourceName") == SRC_NAME and s["competitorId"] == c and s["platform"] == p and s["snapshotDate"] == d and "tambahan" not in (s.get("notes") or "")]
+            if same:  # Log is the team's primary record: it overrides the archive value for the same day
+                if fol is not None:
+                    same[0]["followers"] = fol
+                if period_txt and period_txt not in (same[0].get("notes") or ""):
+                    same[0]["notes"] = ((same[0].get("notes") or "") + f" Log {r.get('Frekuensi') or ''}: {period_txt}.").strip()
+                continue
+            prev = last(c, p)
+            nlog += 1
+            row = {
+                "id": f"SOC-LOG-{d.replace('-', '')}-{nlog:03d}", "competitorId": c, "platform": p, "account": (prev or {}).get("account", ""),
+                "url": (prev or {}).get("url", ""), "presence": (prev or {}).get("presence", "Ada – resmi"), "snapshotDate": d, "metricsAccess": "Manual",
+                "followers": fol, "evidenceStatus": "Verified" if fol is not None else "Company Claim", "confidence": "Tinggi",
+                "sourceName": SRC_NAME, "sourceUrl": "", "sourceType": "Laporan Internal", "category": "Digital & E-Commerce", "regions": ["nasional"],
+                "publicationDate": d, "verificationDate": d, "reportingWeek": week,
+                "notes": (f"Log {r.get('Frekuensi') or ''}: {period_txt}. " if period_txt else "") + str(na(r.get("Sumber atau catatan")) or ""),
+            }
+            social.append({k: v for k, v in row.items() if v not in (None, "")})
+
+    # --- sheet 'Peta': account map confirmed by the digital team
+    npeta = 0
+    if "peta" in sh:
+        stamp = (modified or audit)[:10]
+        for r in hdr_table(sh["peta"], "Grup analisis"):
+            c = LOGCO.get(str(r.get("Merek di Log") or "").strip().lower())
+            p = str(r.get("Platform") or "").strip()
+            acct = str(r.get("Nama akun") or "").strip()
+            ref = str(na(r.get("Rujukan dan batas pengukuran")) or "").strip()
+            if not c or p not in PLATS:
+                continue
+            xs = [s for s in social if s["competitorId"] == c and s["platform"] == p and "tambahan" not in (s.get("notes") or "")]
+            if acct.lower().startswith("belum"):
+                note = f"Peta Drive ({stamp}): akun belum terkonfirmasi tim digital; jangan dipakai sebagai KPI sampai ada rujukan resmi."
+                targets = [max(xs, key=lambda s: s["snapshotDate"])] if xs and xs[-1]["presence"].startswith("Ada") else []
+            else:
+                h = norm_handle(acct)
+                xs = [s for s in xs if norm_handle(s.get("account")) == h or h in (s.get("url") or "").lower()] or ([] if p == "YouTube" else xs[:0])
+                personal = "individu" in ref.lower()
+                note = f"Peta Drive ({stamp}): {acct} dikonfirmasi tim digital NSBI. {ref}".strip()
+                for s in xs:
+                    if s["presence"] == "Ada – indikasi" and not personal:
+                        s["presence"] = "Ada – resmi"
+                        npeta += 1
+                targets = xs
+                if p == "YouTube" and "kanal" in ref.lower():  # e.g. SSBB counted from a playlist, channel subscribers excluded
+                    note = f"Peta Drive ({stamp}): {acct}. {ref}"
+                    targets = [s for s in social if s["competitorId"] == c and s["platform"] == p]
+            for s in targets:
+                if note not in (s.get("notes") or ""):
+                    s["notes"] = ((s.get("notes") or "") + " " + note).strip()
     open(sp, "w").write(json.dumps(social, ensure_ascii=False, indent=1) + "\n")
+    print(f"Log: {nlog} baris baru · Peta: {npeta} akun naik ke 'Ada – resmi'")
     print(f"audit {audit}: {len(size)} perusahaan, {len(content)} konten, {len(strategy)} strategi, {n} snapshot akun ditambahkan")
 
 

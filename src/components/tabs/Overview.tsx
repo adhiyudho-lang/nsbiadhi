@@ -1,15 +1,14 @@
 "use client";
 import { AlertTriangle, ArrowRight, ShieldAlert, Target } from "lucide-react";
 import { useMemo } from "react";
-import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { INTEL_CATEGORIES, regionLabel } from "@/lib/constants";
-import { fmtDate, pressureIndex, pressureLabel, rankEvents, recordScore, scoreRecommendations } from "@/lib/logic";
+import { fmtDate, rankEvents, recordScore, scoreRecommendations } from "@/lib/logic";
 import { useCompetitorName, useStore } from "@/lib/store";
 import type { AnyRecord, CompetitorEvent, RegionId } from "@/lib/types";
-import { BarList, Gauge, IndonesiaMap, regionCounts, seqColor } from "../charts";
+import { CategoryPressure } from "./CategoryPressure";
+import { BarList, IndonesiaMap, regionCounts, seqColor } from "../charts";
 import { Card, DataTable, Empty, EvidenceBadge, ExportBtns, KPI, Pill, SourceLink, cx } from "../ui";
 
-const TONE_COLOR = { good: "#0AC84E", warning: "#D0A400", serious: "#EE8700", critical: "#F05252", muted: "#9DA2B3" };
 
 export function PeriodSelect() {
   const { all, week, setWeek } = useStore();
@@ -237,10 +236,7 @@ export function Overview() {
   const { data, all, week, open, summaryMode, goTab } = useStore();
   const ev = useEventsInPeriod();
   const name = useCompetitorName();
-  const idx = pressureIndex(ev);
-  const pl = pressureLabel(idx);
   const today = new Date().toISOString().slice(0, 10);
-  const periodLabel = week === "all" ? "semua periode" : all.reports.find((r) => r.id === week)?.label ?? week;
   const inPeriod = <T extends { reportingWeek?: string }>(xs: T[]) => (week === "all" ? xs : xs.filter((x) => x.reportingWeek === week));
 
   const k = {
@@ -252,21 +248,6 @@ export function Overview() {
     threats: ev.filter((e) => e.businessImpact === "High" && e.priority === "P1"),
   };
   const L = (title: string, records: unknown[], dataset: "events" | "prices" | "promotions" | "locations" = "events") => () => open({ kind: "list", title, records: records as AnyRecord[], dataset });
-
-  const trend = all.reports.map((r) => {
-    const rows = data.events.filter((e) => e.reportingWeek === r.id);
-    return { period: r.label.split(" —")[0].replace(" 2026", ""), index: pressureIndex(rows), n: rows.length };
-  });
-  const prevIdx = (() => {
-    const i = all.reports.findIndex((r) => r.id === week);
-    return i > 0 ? trend[i - 1] : null;
-  })();
-  const verified = ev.filter((e) => e.evidenceStatus === "Verified").length;
-
-  const byComp = Object.entries(
-    ev.reduce<Record<string, number>>((a, e) => ((a[e.competitorId] = (a[e.competitorId] ?? 0) + recordScore(e)), a), {}),
-  ).sort((a, b) => b[1] - a[1]);
-  const lead = byComp.slice(0, 2).map(([c]) => name(c));
 
   const catItems = INTEL_CATEGORIES.map((c) => ({ label: c, key: c, value: ev.filter((e) => e.category === c).length }));
   const mapVals = regionCounts([...ev, ...data.locations, ...data.promotions, ...data.prices] as { regions?: RegionId[] }[]);
@@ -281,64 +262,9 @@ export function Overview() {
         <PeriodSelect />
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-[1.05fr_1fr]">
-        <Card glow eyebrow="Indeks tekanan kompetitif · indikatif">
-          <div className="grid items-center gap-4 sm:grid-cols-[260px_1fr]">
-            <Gauge value={idx} label={pl.label} color={TONE_COLOR[pl.tone]} />
-            <div>
-              <div className="num text-6xl font-bold" style={{ color: TONE_COLOR[pl.tone] }}>
-                {idx ?? "—"}
-              </div>
-              <div className="mt-1 text-xl font-bold" style={{ color: TONE_COLOR[pl.tone] }}>
-                {pl.label}
-              </div>
-              <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
-                <span>
-                  Periode: <b className="text-ink">{periodLabel}</b>
-                </span>
-                {prevIdx && (
-                  <span>
-                    Periode lalu <b className="num text-ink">{prevIdx.index ?? "n/a"}</b>
-                  </span>
-                )}
-                <span>
-                  Record <b className="num text-ink">{ev.length}</b> · Verified <b className={cx("num", verified ? "text-good" : "text-warn")}>{verified}</b>
-                </span>
-              </div>
-            </div>
-          </div>
-          <div className="mt-4 h-[90px]">
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={trend} margin={{ top: 6, right: 8, bottom: 0, left: 8 }}>
-                <defs>
-                  <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stopColor="#00B4D4" stopOpacity={0.35} />
-                    <stop offset="1" stopColor="#00B4D4" stopOpacity={0} />
-                  </linearGradient>
-                </defs>
-                <XAxis dataKey="period" tick={{ fill: "#9DA2B3", fontSize: 11 }} axisLine={{ stroke: "#1C3766" }} tickLine={false} />
-                <YAxis hide domain={[0, 100]} />
-                <Tooltip
-                  contentStyle={{ background: "#050E1F", border: "1px solid #1C3766", fontSize: 12 }}
-                  formatter={(v, _n, p) => [v == null ? "Tidak ada data" : `${v} (${(p.payload as { n: number }).n} record)`, "Indeks"]}
-                />
-                <Area type="monotone" dataKey="index" stroke="#00B4D4" strokeWidth={2} fill="url(#g1)" connectNulls={false} dot={{ r: 4, fill: "#00B4D4", stroke: "#0A1A35", strokeWidth: 2 }} />
-              </AreaChart>
-            </ResponsiveContainer>
-          </div>
-          <div className="mt-3 rounded-md border border-line bg-card/50 p-3 text-sm leading-relaxed text-ink/90">
-            {idx == null ? (
-              "Belum ada record kompetitor pada periode/filter ini."
-            ) : (
-              <>
-                <b>{pl.label}.</b> Penggerak utama: {lead.join(" dan ") || "—"}. {verified === 0 ? `Belum ada record Verified dari ${ev.length} record — indeks bersifat indikatif dan wajib direvalidasi.` : `${verified} dari ${ev.length} record terverifikasi.`}
-              </>
-            )}
-            <div className="mt-1 text-[11px] text-dim">Rumus: Σ(impact 1–3 × confidence 0,4–1 × bobot bukti 0,2–1) ÷ (3 × jumlah record) × 100.</div>
-          </div>
-        </Card>
+      <CategoryPressure />
 
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-2">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
           <KPI label="Pergerakan baru" value={k.newMoves.length} sub={`${ev.length} total record periode ini`} onClick={L("Pergerakan kompetitif baru", k.newMoves)} />
           <KPI label="Perubahan harga verified" value={k.priceChanges.length} sub={data.prices.length ? `${data.prices.length} observasi harga` : "Belum ada data harga"} onClick={L("Perubahan harga terverifikasi", k.priceChanges, "prices")} tone="good" />
           <KPI label="Peluncuran produk baru" value={k.launches.length} sub="Hanya tanggal peluncuran baru" onClick={L("Peluncuran produk baru", k.launches)} />
@@ -346,7 +272,6 @@ export function Overview() {
           <KPI label="Promosi aktif" value={k.promos.length} sub={data.promotions.length ? `${data.promotions.length} promosi tercatat` : "Belum ada data promosi"} onClick={L("Promosi aktif", k.promos, "promotions")} tone="warn" />
           <KPI label="High-priority threats" value={k.threats.length} sub="Impact High · P1" onClick={L("Ancaman prioritas tinggi", k.threats)} tone="crit" />
         </div>
-      </div>
 
       <Card
         eyebrow="Pertanyaan #1"

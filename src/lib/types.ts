@@ -54,6 +54,9 @@ export type SourceType =
 /** Fields every intelligence record must carry (Section 5 of the brief). */
 export interface EvidenceFields {
   id: string;
+  /** Image hotlinked from the source page (og:image); never copied into the repo. */
+  imageUrl?: string;
+  imageCaption?: string;
   competitorId: string;
   category: IntelCategory;
   regions: RegionId[];

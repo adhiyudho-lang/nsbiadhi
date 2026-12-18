@@ -64,8 +64,8 @@ const EVIDENCE_COLS = [
 ];
 export const TEMPLATE_COLS: Record<DatasetKey, string[]> = {
   competitors: ["id", "name", "brands", "type", "classificationStatus", "productFocus", "website", "overview", "positioning", "geographicPresence", "distributionModel", "pricingPositioning", "innovationStrategy", "strengths", "weaknesses", "threats"],
-  events: ["title", "eventType", ...EVIDENCE_COLS],
-  products: ["id", "competitorId", "name", "productCategory", "status", "launchDate", "steelGrade", "thicknessMm", "thicknessBasis", "coatingType", "coatingMass", "profile", "nominalWidthMm", "effectiveWidthMm", "warranty", "certification", "applications", "sustainability", "differentiation", "evidenceStatus", "sourceName", "sourceUrl", "publicationDate", "verificationDate"],
+  events: ["title", "eventType", ...EVIDENCE_COLS, "imageUrl", "imageCaption"],
+  products: ["id", "competitorId", "name", "productCategory", "status", "launchDate", "steelGrade", "thicknessMm", "thicknessBasis", "coatingType", "coatingMass", "profile", "nominalWidthMm", "effectiveWidthMm", "warranty", "certification", "applications", "sustainability", "differentiation", "evidenceStatus", "sourceName", "sourceUrl", "publicationDate", "verificationDate", "imageUrl", "imageCaption"],
   prices: ["productName", "distributor", "channel", "priceIdr", "priceBasis", "lengthM", "thicknessMm", "thicknessBasis", "steelGrade", "coatingMass", "nominalWidthMm", "effectiveWidthMm", "vatIncluded", "shippingIncluded", "moq", "quotationValidity", "verifiedChangePct", ...EVIDENCE_COLS],
   promotions: ["brand", "distributor", "promoType", "offer", "originalPriceIdr", "promoPriceIdr", "discountPct", "startDate", "endDate", "minPurchase", "geoRestriction", "launchDateVerified", ...EVIDENCE_COLS],
   locations: ["name", "locationType", "address", "city", "lat", "lng", "leadTime", "moq", "deliveryCost", "onlineOffline", "partnershipOpportunity", ...EVIDENCE_COLS],

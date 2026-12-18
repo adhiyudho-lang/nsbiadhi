@@ -24,7 +24,9 @@
   "novelty": "New",
   "recommendedAction": "Siapkan technical benchmark dan positioning sistem struktural berbasis baja BlueScope sebelum peluncuran nasional 2027.",
   "reportingWeek": "2026-R06",
-  "notes": "Fakta pengumuman = Verified (situs resmi, bertanggal). Klaim performa tahan gempa = Company Claim, belum diuji."
+  "notes": "Fakta pengumuman = Verified (situs resmi, bertanggal). Klaim performa tahan gempa = Company Claim, belum diuji.",
+  "imageUrl": "https://kencanaindonesia.co.id/uploads/media/2026/11/dsc01132-1-1795481964-wEgb.jpg",
+  "imageCaption": "Foto dari berita KENCANA (19 Nov 2026); bukan close-up produk ZIGMA."
  },
  {
   "id": "EV-2026-12-002",
@@ -49,7 +51,9 @@
   "priority": "P2",
   "novelty": "Existing",
   "recommendedAction": "Petakan use-case desain arsitektural yang dapat dilayani portofolio BlueScope dan siapkan materi spesifikasi untuk arsitek.",
-  "reportingWeek": "2026-R08"
+  "reportingWeek": "2026-R08",
+  "imageUrl": "https://kencanaindonesia.co.id/uploads/media/2026/12/kunjungan-ke-gedung-kencana-1796700523-bWS1.jpg",
+  "imageCaption": "Foto dari berita KENCANA tentang inovasi baja ringan untuk desain interior."
  },
  {
   "id": "EV-2026-12-003",
@@ -723,7 +727,9 @@
   "sourceUrl": "https://www.materialku.com/produk/atap-metal-prima-supreme-minimalis-2x2-hitam",
   "businessImpact": "Medium",
   "priority": "P2",
-  "recommendedAction": "Konfirmasi ke tim channel apakah Prima Supreme memakai baja BlueScope resmi; bila ya, jadikan bukti co-branding; bila tidak, eskalasi ke brand/legal."
+  "recommendedAction": "Konfirmasi ke tim channel apakah Prima Supreme memakai baja BlueScope resmi; bila ya, jadikan bukti co-branding; bila tidak, eskalasi ke brand/legal.",
+  "imageUrl": "https://www.materialku.com/images/products/atap-metal-prima-supreme-minimalis-2x2-hitam-1.webp",
+  "imageCaption": "Foto produk dari listing MATERIALKU."
  },
  {
   "verificationDate": "2026-12-16",

@@ -1,6 +1,7 @@
 "use client";
 import { Sparkles } from "lucide-react";
 import { useState } from "react";
+import { ProductTimeline, SourceImage } from "./ProductTimeline";
 import { PRODUCT_CATEGORIES } from "@/lib/constants";
 import { fmtDate, rankEvents, recordScore } from "@/lib/logic";
 import { useCompetitorName, useStore } from "@/lib/store";
@@ -51,7 +52,7 @@ export function ProductTab() {
           ) : (
             <div className="space-y-3">
               {spotlight.map((p) => (
-                <button key={p.id} onClick={() => open({ kind: "record", title: p.name, record: p as unknown as AnyRecord, dataset: "products" })} className="flex w-full items-start gap-3 rounded-md border border-cyan/30 bg-cyan/5 p-4 text-left hover:border-cyan">
+                <div role="button" tabIndex={0} key={p.id} onClick={() => open({ kind: "record", title: p.name, record: p as unknown as AnyRecord, dataset: "products" })} className="flex w-full cursor-pointer items-start gap-3 rounded-md border border-cyan/30 bg-cyan/5 p-4 text-left hover:border-cyan">
                   <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-cyan" />
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
@@ -63,8 +64,9 @@ export function ProductTab() {
                       {name(p.competitorId)} · {p.productCategory} · Peluncuran: {p.launchDate ?? "—"}
                     </div>
                     {p.differentiation && <div className="mt-1.5 text-sm text-ink/90">{p.differentiation}</div>}
+                    {p.imageUrl && <SourceImage src={p.imageUrl} alt={p.name} caption={p.imageCaption} href={p.sourceUrl} className="mt-3 max-w-md" />}
                   </div>
-                </button>
+                </div>
               ))}
             </div>
           )}
@@ -79,23 +81,7 @@ export function ProductTab() {
         {!events.length ? (
           <Empty />
         ) : (
-          <div className="scroll-thin flex gap-3 overflow-x-auto pb-2">
-            {rankEvents(events)
-              .sort((a, b) => (b.eventDate || "").localeCompare(a.eventDate || ""))
-              .map((e) => (
-                <button key={e.id} onClick={() => open({ kind: "record", title: e.title, record: e as unknown as AnyRecord, dataset: "events" })} className="w-64 shrink-0 rounded-md border border-line bg-card/60 p-3 text-left hover:border-cyan/60">
-                  <div className="flex items-center justify-between">
-                    <span className="num text-xs text-cyan">{e.eventDate ? fmtDate(e.eventDate) : "Tanggal belum diverifikasi"}</span>
-                    <Pill v={e.novelty === "New" ? "Baru" : "Existing"} />
-                  </div>
-                  <div className="mt-1.5 text-sm font-semibold text-ink">{e.title}</div>
-                  <div className="mt-1 text-xs text-muted">{name(e.competitorId)}</div>
-                  <div className="mt-2">
-                    <EvidenceBadge s={e.evidenceStatus} />
-                  </div>
-                </button>
-              ))}
-          </div>
+          <ProductTimeline events={events} />
         )}
       </Card>
 

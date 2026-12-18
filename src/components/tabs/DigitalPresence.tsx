@@ -1,4 +1,6 @@
 "use client";
+import type { IconType } from "react-icons";
+import { FaCartShopping, FaFacebook, FaGlobe, FaInstagram, FaLinkedin, FaTiktok, FaWhatsapp, FaYoutube } from "react-icons/fa6";
 import { Check, CircleDashed, Lock, Minus, TriangleAlert } from "lucide-react";
 import { useState } from "react";
 import { fmtDate } from "@/lib/logic";
@@ -9,6 +11,20 @@ import { Btn, Card, DataTable, EvidenceBadge, ExportBtns, cx } from "../ui";
 
 export const PRESENCE_SET = ["bluescope", "tatalogam", "kencana", "sunrise", "aplus", "sarana", "alexindo", "javapacific", "newasia"];
 const PLATFORMS: SocialPlatform[] = ["Website", "Instagram", "Facebook", "TikTok", "YouTube", "LinkedIn", "WhatsApp", "Aplikasi"];
+export const PLAT_ICON: Record<SocialPlatform, { I: IconType; c: string }> = {
+  Website: { I: FaGlobe, c: "#00B4D4" },
+  Instagram: { I: FaInstagram, c: "#E4405F" },
+  Facebook: { I: FaFacebook, c: "#1877F2" },
+  TikTok: { I: FaTiktok, c: "#FFFFFF" },
+  YouTube: { I: FaYoutube, c: "#FF0000" },
+  LinkedIn: { I: FaLinkedin, c: "#0A66C2" },
+  WhatsApp: { I: FaWhatsapp, c: "#25D366" },
+  Aplikasi: { I: FaCartShopping, c: "#FFE600" },
+};
+export function PlatformLogo({ p, size = 18 }: { p: SocialPlatform; size?: number }) {
+  const { I, c } = PLAT_ICON[p];
+  return <I aria-hidden size={size} color={c} />;
+}
 const PLAT_LABEL: Partial<Record<SocialPlatform, string>> = { Aplikasi: "Aplikasi / fitur beli", WhatsApp: "WhatsApp" };
 
 const nf = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 1 });
@@ -47,8 +63,8 @@ export function latest(rows: SocialSnapshot[]): (SocialSnapshot & { filledFrom?:
 
 function PresenceIcon({ s }: { s: PresenceStatus | undefined }) {
   const m = {
-    "Ada – resmi": { i: <Check className="h-3.5 w-3.5" />, c: "bg-good/20 text-good", t: "Ada — ditautkan dari situs resmi" },
-    "Ada – indikasi": { i: <TriangleAlert className="h-3.5 w-3.5" />, c: "bg-warn/15 text-warn", t: "Ada — indikasi (akun cocok, belum ditautkan situs resmi)" },
+    "Ada – resmi": { i: <Check className="h-4 w-4" strokeWidth={3.5} />, c: "bg-[#16C45A] text-[#04210F] shadow-[0_0_10px_-2px_rgba(22,196,90,0.8)]", t: "Ada — ditautkan dari situs resmi" },
+    "Ada – indikasi": { i: <TriangleAlert className="h-3.5 w-3.5" strokeWidth={2.5} />, c: "bg-[#FFB020]/25 text-[#FFB020] ring-1 ring-[#FFB020]/70", t: "Ada — indikasi (akun cocok, belum ditautkan situs resmi)" },
     "Tidak ditemukan": { i: <Minus className="h-3.5 w-3.5" />, c: "bg-card text-muted", t: "Tidak ditemukan" },
     "Belum dicek": { i: <CircleDashed className="h-3 w-3" />, c: "text-dim/60", t: "Belum dicek" },
   }[s ?? "Belum dicek"];
@@ -90,7 +106,12 @@ export function DigitalPresence() {
                 <th className="text-left font-semibold">Brand</th>
                 {PLATFORMS.map((p) => (
                   <th key={p} className="px-1 py-1.5 font-semibold">
-                    {PLAT_LABEL[p] ?? p}
+                    <span className="flex flex-col items-center gap-1">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#050E1F] ring-1 ring-line">
+                        <PlatformLogo p={p} />
+                      </span>
+                      <span>{PLAT_LABEL[p] ?? p}</span>
+                    </span>
                   </th>
                 ))}
                 <th className="px-1 font-semibold">Kanal aktif</th>

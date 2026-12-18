@@ -1,5 +1,5 @@
 "use client";
-import { Check, CircleDashed, FileCheck2, Minus } from "lucide-react";
+import { Check, CircleDashed, Clapperboard, FileCheck2, Globe, Minus, Share2, ShoppingCart, type LucideIcon } from "lucide-react";
 import { DIGITAL_FEATURES } from "@/lib/constants";
 import { fmtDate } from "@/lib/logic";
 import { useCompetitorName, useStore } from "@/lib/store";
@@ -11,6 +11,12 @@ import { Btn, Card, DataTable, Empty, EvidenceBadge, ExportBtns, SectionTitle, c
 
 const SUBTABS = ["Digital Presence", "Social Media", "E-Commerce", "Contents Strategy"] as const;
 type SubTab = (typeof SUBTABS)[number];
+const SUB_STYLE: Record<SubTab, { I: LucideIcon; c: string; d: string }> = {
+  "Digital Presence": { I: Globe, c: "#00B4D4", d: "Kehadiran kanal & fitur" },
+  "Social Media": { I: Share2, c: "#C463D6", d: "Heatmap & perbandingan" },
+  "E-Commerce": { I: ShoppingCart, c: "#FF9500", d: "Marketplace & aplikasi" },
+  "Contents Strategy": { I: Clapperboard, c: "#16C45A", d: "Pesan & performa konten" },
+};
 const ECOM_FEATURES: DigitalFeature[] = ["Shopee", "Tokopedia", "B2B Marketplace / e-Catalog", "WhatsApp Commerce", "Digital Quotation", "Kalkulator Material", "Katalog Produk Online", "AI Chatbot / Omnichannel", "Registrasi Pelanggan", "Registrasi Garansi"];
 
 const JOURNEY: { stage: string; f: DigitalFeature[] }[] = [
@@ -49,11 +55,27 @@ export function DigitalTab() {
       <SectionTitle sub="Fitur 'Documented' (terdokumentasi oleh perusahaan/pihak ketiga) dibedakan dari 'Tested' (diuji independen). Followers dan views diambil dari halaman publik per tanggal snapshot dan dari file tim digital 'Digital Marketing nsbi.xlsx' (Google Drive); metrik di balik login diisi manual. Traffic, ad spend, conversion, dan ranking SEO tidak ditampilkan tanpa data terukur.">Digital Marketing & E-Commerce</SectionTitle>
 
       <div className="no-print flex flex-wrap gap-2 border-b border-line pb-3">
-        {SUBTABS.map((t) => (
-          <Btn key={t} active={sub === t} onClick={() => setSub(t)}>
-            {t}
-          </Btn>
-        ))}
+        {SUBTABS.map((t) => {
+          const { I, c, d } = SUB_STYLE[t];
+          const on = sub === t;
+          return (
+            <button
+              key={t}
+              onClick={() => setSub(t)}
+              aria-pressed={on}
+              className={cx("flex items-center gap-2.5 rounded-md border-2 px-3.5 py-2 text-left transition", on ? "shadow-lg" : "hover:brightness-125")}
+              style={{ borderColor: on ? c : `${c}66`, background: on ? c : `${c}1A`, boxShadow: on ? `0 0 18px -4px ${c}` : undefined }}
+            >
+              <span className="flex h-8 w-8 items-center justify-center rounded-full" style={{ background: on ? "#050E1F" : `${c}33` }}>
+                <I className="h-4 w-4" style={{ color: c }} />
+              </span>
+              <span>
+                <span className="block text-sm font-bold leading-tight" style={{ color: on ? "#050E1F" : c }}>{t}</span>
+                <span className="block text-[10px] leading-tight" style={{ color: on ? "#050E1Fcc" : "#9DA2B3" }}>{d}</span>
+              </span>
+            </button>
+          );
+        })}
       </div>
 
       {sub === "Digital Presence" && (

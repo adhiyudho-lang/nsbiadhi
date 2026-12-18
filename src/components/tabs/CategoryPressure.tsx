@@ -88,9 +88,7 @@ export function CategoryPressure() {
     return { c, rows, idx, prevIdx: prev.length ? pressureIndex(prev) : null, top: ranked[0], lead: byComp.slice(0, 2).map(([id]) => name(id)), verified: rows.filter((r) => r.evidenceStatus === "Verified").length, series, older };
   });
 
-  const MIN_N = 2;
-  const eligible = cards.filter((x) => x.idx != null && x.rows.length >= MIN_N);
-  const best = [...(eligible.length ? eligible : cards.filter((x) => x.idx != null))].sort((a, b) => (b.idx ?? 0) - (a.idx ?? 0) || (W_CONF[b.top?.confidence ?? ""] ?? 0) - (W_CONF[a.top?.confidence ?? ""] ?? 0) || b.rows.length - a.rows.length)[0];
+  const best = [...cards.filter((x) => x.idx != null)].sort((a, b) => (b.idx ?? 0) - (a.idx ?? 0) || (W_CONF[b.top?.confidence ?? ""] ?? 0) - (W_CONF[a.top?.confidence ?? ""] ?? 0) || b.rows.length - a.rows.length)[0];
   const periodLabel = week === "all" ? "semua periode" : all.reports.find((r) => r.id === week)?.label ?? week;
   const topOverall = rank(cards.flatMap((x) => x.rows)).slice(0, 3);
   const openRec = (r: Rec) => open({ kind: "record", title: titleOf(r), record: r as unknown as AnyRecord, dataset: r._ds });
@@ -218,7 +216,7 @@ export function CategoryPressure() {
               </li>
             ))}
           </ol>
-          <p className="mt-3 text-[10px] text-dim">"Dampak terbesar" = skor tertinggi di antara kategori dengan ≥2 record (tie-break: confidence temuan teratas, lalu jumlah record). Produk & Inovasi mencakup kategori Corporate (ekspansi kapasitas). Perubahan Harga hanya dari event harga terverifikasi; perbedaan listing distributor tidak dihitung sebagai pergerakan harga.</p>
+          <p className="mt-3 text-[10px] text-dim">"Dampak terbesar" = skor tertinggi (tie-break: confidence temuan teratas, lalu jumlah record). Produk & Inovasi mencakup kategori Corporate (ekspansi kapasitas). Perubahan Harga hanya dari event harga terverifikasi; perbedaan listing distributor tidak dihitung sebagai pergerakan harga.</p>
         </Card>
       </div>
     </div>

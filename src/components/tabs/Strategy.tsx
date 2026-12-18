@@ -7,15 +7,25 @@ import { Card, DataTable, Empty, ExportBtns, Pill, SectionTitle, cx } from "../u
 
 const LV: Impact[] = ["High", "Medium", "Low"];
 const AREAS: Recommendation["opportunityArea"][] = ["Product Differentiation", "Channel Expansion", "Pricing Optimization", "Digital Commerce", "Applicator Engagement", "Developer Partnerships", "Customer Experience"];
+const AREA_COLOR: Record<Recommendation["opportunityArea"], string> = {
+  "Product Differentiation": "#338CED",
+  "Channel Expansion": "#1AA88F",
+  "Pricing Optimization": "#FF9500",
+  "Digital Commerce": "#00C2E0",
+  "Applicator Engagement": "#C463D6",
+  "Developer Partnerships": "#FFE600",
+  "Customer Experience": "#FF5A8A",
+};
 const STATUSES: Recommendation["status"][] = ["Usulan", "Disetujui", "Berjalan", "Selesai", "Ditunda"];
 
 export function StrategyTab() {
   const { data, open, editor, upsert } = useStore();
   const recs = data.recommendations;
   const scored = scoreRecommendations(recs, data.events);
-  const cellBg = (i: Impact, p: Impact) => {
+  // Risk = impact × probability (1–9) → vivid heat colour.
+  const heat = (i: Impact, p: Impact) => {
     const s = (3 - LV.indexOf(i)) * (3 - LV.indexOf(p));
-    return s >= 6 ? "bg-crit/15 border-crit/40" : s >= 3 ? "bg-warn/10 border-warn/30" : "bg-card/40 border-line";
+    return s >= 9 ? "#F02D3A" : s >= 6 ? "#FF5A36" : s >= 4 ? "#FF9500" : s >= 3 ? "#FFC400" : s >= 2 ? "#8BC34A" : "#22C55E";
   };
   return (
     <div className="space-y-5">
@@ -33,12 +43,15 @@ export function StrategyTab() {
                   [...LV].reverse().map((p) => {
                     const xs = recs.filter((r) => r.impact === i && r.probability === p);
                     return (
-                      <div key={i + p} className={cx("min-h-[96px] rounded-[3px] border p-2", cellBg(i, p))}>
-                        <div className="mb-1 text-[10px] text-dim">
-                          {i} · {p}
+                      <div key={i + p} className="min-h-[96px] rounded-[3px] border-2 p-2" style={{ background: `${heat(i, p)}${xs.length ? "40" : "1F"}`, borderColor: `${heat(i, p)}${xs.length ? "CC" : "55"}` }}>
+                        <div className="mb-1 flex items-center justify-between text-[10px] font-bold uppercase tracking-wide" style={{ color: heat(i, p) }}>
+                          <span>
+                            {i} · {p}
+                          </span>
+                          {xs.length > 0 && <span className="num rounded-full px-1.5 text-[#050E1F]" style={{ background: heat(i, p) }}>{xs.length}</span>}
                         </div>
                         {xs.map((r) => (
-                          <button key={r.id} onClick={() => open({ kind: "record", title: r.title, record: r as unknown as AnyRecord, dataset: "recommendations" })} className="mb-1 block w-full rounded-sm bg-bg/70 px-1.5 py-1 text-left text-[11px] leading-snug text-ink hover:text-cyan" title={`Urgensi: ${r.urgency} · Confidence: ${r.confidence}`}>
+                          <button key={r.id} onClick={() => open({ kind: "record", title: r.title, record: r as unknown as AnyRecord, dataset: "recommendations" })} className="mb-1 block w-full rounded-sm border-l-[3px] bg-[#050E1F]/85 px-1.5 py-1 text-left text-[11px] leading-snug text-ink hover:text-cyan" style={{ borderLeftColor: heat(i, p) }} title={`Urgensi: ${r.urgency} · Confidence: ${r.confidence}`}>
                             {r.trigger}
                             <span className="mt-0.5 block text-[10px] text-dim">
                               {r.urgency} · conf. {r.confidence}
@@ -64,12 +77,12 @@ export function StrategyTab() {
             {AREAS.map((a) => {
               const xs = scored.filter((r) => r.opportunityArea === a);
               return (
-                <div key={a} className={cx("rounded-sm border p-3", xs.length ? "border-bsblue/60 bg-bsblue/10" : "border-line bg-card/30")}>
+                <div key={a} className={cx("rounded-sm border border-l-4 p-3", !xs.length && "opacity-60")} style={{ borderColor: xs.length ? `${AREA_COLOR[a]}99` : undefined, borderLeftColor: AREA_COLOR[a], background: xs.length ? `${AREA_COLOR[a]}26` : undefined }}>
                   <div className="flex items-center justify-between">
-                    <span className="text-sm font-semibold text-ink">{a}</span>
-                    <span className="num text-xs text-cyan">{xs.length}</span>
+                    <span className="text-sm font-semibold" style={{ color: xs.length ? AREA_COLOR[a] : undefined }}>{a}</span>
+                    <span className="num rounded-full px-2 text-xs font-bold" style={{ background: xs.length ? AREA_COLOR[a] : "transparent", color: xs.length ? "#050E1F" : "#6B7490" }}>{xs.length}</span>
                   </div>
-                  <div className="mt-1 text-xs text-muted">{xs[0]?.title ?? "Belum ada pemicu kompetitif."}</div>
+                  <div className="mt-1 text-xs text-ink/85">{xs[0]?.title ?? "Belum ada pemicu kompetitif."}</div>
                 </div>
               );
             })}

@@ -1,16 +1,37 @@
 "use client";
 import { AlertTriangle, Calculator } from "lucide-react";
 import { useMemo, useState } from "react";
-import { Bar, BarChart, CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { REGIONS, SERIES, regionLabel } from "@/lib/constants";
+import { Bar, BarChart, CartesianGrid, Cell, LabelList, Legend, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { SERIES, regionLabel } from "@/lib/constants";
 import { fmtDate, idr, normalizePrice, premiumPct, validateRecord } from "@/lib/logic";
 import { useCompetitorName, useStore } from "@/lib/store";
 import type { AnyRecord, PriceBasis, PriceObservation, RegionId } from "@/lib/types";
-import { IndonesiaMap } from "../charts";
 import { Btn, Card, DataTable, Empty, EvidenceBadge, ExportBtns, SectionTitle, cx } from "../ui";
 
 type Metric = "perMeter" | "perM2Nominal" | "perM2Effective" | "raw";
 const METRIC_LABEL: Record<Metric, string> = { raw: "Harga asli (unit asli)", perMeter: "per meter lari", perM2Nominal: "per m² nominal", perM2Effective: "per m² efektif terpasang" };
+/** One fixed theme tone per price basis, reused on the buttons and every chart. */
+const METRIC_COLOR: Record<Metric, string> = { raw: "#E76624", perMeter: "#00B4D4", perM2Nominal: "#338CED", perM2Effective: "#1AA88F" };
+const BENCH_COLOR = "#FFE600";
+const MON = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+/** Week-of-month bucket: days 1–7 = W1, 8–14 = W2, ... (W5 = 29–31). */
+const weekKey = (d: string) => `${d.slice(0, 7)}-W${Math.ceil(Number(d.slice(8, 10)) / 7)}`;
+const weekLabel = (k: string) => `${k.slice(-2)} ${MON[Number(k.slice(5, 7)) - 1]} ${k.slice(2, 4)}`;
+function weekRange(from: string, to: string) {
+  const out: string[] = [];
+  let [y, m, w] = [Number(from.slice(0, 4)), Number(from.slice(5, 7)), Number(from.slice(-1))];
+  const end = to;
+  for (let guard = 0; guard < 200; guard++) {
+    const days = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    const k = `${y}-${String(m).padStart(2, "0")}-W${w}`;
+    out.push(k);
+    if (k === end) break;
+    w++;
+    if (w > Math.ceil(days / 7)) { w = 1; m++; if (m > 12) { m = 1; y++; } }
+  }
+  return out;
+}
+const shortIdr = (v: number) => (Math.abs(v) >= 1_000_000 ? `${(v / 1_000_000).toLocaleString("id-ID", { maximumFractionDigits: 2 })} jt` : `${Math.round(v / 1000).toLocaleString("id-ID")}rb`);
 const TT = { contentStyle: { background: "#050E1F", border: "1px solid #1C3766", fontSize: 12 }, labelStyle: { color: "#E7E8EC" } };
 
 function NormalizationCalculator() {
@@ -74,6 +95,7 @@ export function PricingTab() {
   const [group, setGroup] = useState<PriceGroup | "">("");
   const [channel, setChannel] = useState("");
   const [bench, setBench] = useState("");
+  const [showSingle, setShowSingle] = useState(false);
   const [region, setRegion] = useState<RegionId | "">("");
 
   const rows = useMemo(
@@ -102,17 +124,17 @@ export function PricingTab() {
   const benchRow = specRows.find((r) => r.id === bench);
   const incomplete = rows.filter((r) => !r.n.specComplete).length;
 
-  const compData = specRows.filter((r) => val(r)).map((r) => ({ label: `${name(r.competitorId).split(" /")[0]} · ${r.distributor.replace(/ \(laporan #\d+\)/, "")} · ${shortDate(r.publicationDate)}${r.channel === "Wholesale" ? " · grosir" : ""}`, v: Math.round(val(r)!), id: r.id }));
+  const compBase = specRows.filter((r) => val(r)).map((r) => ({ label: `${name(r.competitorId).split(" /")[0]} · ${r.distributor.replace(/ \(laporan #\d+\)/, "")} · ${shortDate(r.publicationDate)}${r.channel === "Wholesale" ? " grosir" : ""}`, sub: `${shortDate(r.publicationDate)}${r.channel === "Wholesale" ? " · grosir" : ""}`, v: Math.round(val(r)!), id: r.id }));
+  const benchVal = benchRow && val(benchRow) ? Math.round(val(benchRow)!) : compBase.length ? Math.min(...compBase.map((c) => c.v)) : 0;
+  const benchId = benchRow && val(benchRow) ? benchRow.id : compBase.find((c) => c.v === benchVal)?.id;
+  const compData = compBase
+    .map((c) => ({ ...c, diff: c.v - benchVal, pct: benchVal ? ((c.v - benchVal) / benchVal) * 100 : 0, isBench: c.id === benchId }))
+    .sort((a, b) => a.v - b.v);
+  const diffText = (d: { diff: number; pct: number; isBench: boolean }) => (d.isBench ? "Benchmark" : `${d.diff >= 0 ? "+" : "−"}${shortIdr(Math.abs(d.diff))} (${d.pct >= 0 ? "+" : "−"}${Math.abs(d.pct).toLocaleString("id-ID", { maximumFractionDigits: 1 })}%)`);
   const channelData = ["Retail", "Wholesale", "Project"].map((c) => {
     const xs = specRows.filter((r) => r.channel === c && val(r));
     return { channel: c, median: xs.length ? Math.round(median(xs.map((x) => val(x)!))) : null, n: xs.length };
   });
-  const regionData = REGIONS.filter((g) => g.id !== "nasional")
-    .map((g) => {
-      const xs = specRows.filter((r) => r.regions?.includes(g.id) && val(r));
-      return { region: g.label, id: g.id, median: xs.length ? Math.round(median(xs.map((x) => val(x)!))) : null, n: xs.length };
-    })
-    .filter((x) => x.n);
   // Trend only per identical SKU + seller + channel; different distributor listings are never treated as movements.
   const skuKey = (r: (typeof rows)[number]) => `${r.competitorId}|${r.productName}|${r.distributor}|${r.channel}`;
   const trendRows = specRows.filter((r) => r.publicationDate && val(r));
@@ -121,13 +143,25 @@ export function PricingTab() {
     const [c, p, d] = k.split("|");
     return `${name(c)} · ${p} · ${d}`;
   };
-  const dates = [...new Set(trendRows.filter((r) => seriesKeys.includes(skuKey(r))).map((r) => r.publicationDate))].sort();
-  const trend = dates.map((d) => Object.fromEntries([["date", d], ...seriesKeys.map((k) => [k, avgOrNull(trendRows.filter((r) => r.publicationDate === d && skuKey(r) === k).map((r) => val(r)!))])]));
-  const premiumBySpec = specs.map((s) => {
-    const xs = groupRows.filter((r) => r.n.specKey === s && r.n.perMeter);
-    return { spec: s, min: xs.length ? Math.min(...xs.map((x) => x.n.perMeter!)) : 0, max: xs.length ? Math.max(...xs.map((x) => x.n.perMeter!)) : 0, n: xs.length };
-  });
-
+  const usedRows = trendRows.filter((r) => seriesKeys.includes(skuKey(r)));
+  const wks = [...new Set(usedRows.map((r) => weekKey(r.publicationDate!)))].sort();
+  const weeks = wks.length ? weekRange(wks[0], wks[wks.length - 1]) : [];
+  const trend = weeks.map((w) => Object.fromEntries([["week", weekLabel(w)], ...seriesKeys.map((k) => [k, avgOrNull(usedRows.filter((r) => weekKey(r.publicationDate!) === w && skuKey(r) === k).map((r) => val(r)!))])]));
+  // Chart 5: price range per product (same product name across sellers) within the active product group.
+  const prodRange = [...new Set(groupRows.filter((r) => val(r)).map((r) => `${r.competitorId}|${r.productName}`))]
+    .map((k) => {
+      const xs = groupRows.filter((r) => `${r.competitorId}|${r.productName}` === k && val(r)).map((r) => val(r)!);
+      const [c, pn] = k.split("|");
+      const mn = Math.min(...xs), mx = Math.max(...xs);
+      return { key: k, brand: name(c).split(" /")[0], product: pn, min: mn, max: mx, med: median(xs), n: xs.length, spread: mn ? ((mx - mn) / mn) * 100 : 0 };
+    })
+    .sort((a, b) => b.spread - a.spread || b.n - a.n);
+  const multi = prodRange.filter((p) => p.n > 1);
+  const single = prodRange.filter((p) => p.n === 1);
+  const shownRange = showSingle || !multi.length ? prodRange : multi;
+  const rMin = prodRange.length ? Math.min(...prodRange.map((p) => p.min)) : 0;
+  const rMax = prodRange.length ? Math.max(...prodRange.map((p) => p.max)) : 1;
+  const pos = (v: number) => (rMax === rMin ? 50 : ((v - rMin) / (rMax - rMin)) * 100);
   const noData = !data.prices.length;
   const emptyHint = "Belum ada observasi harga. Impor data harga (CSV/Excel/JSON) di tab Kelola Data — sertakan grade, BMT/TCT, coating mass, lebar efektif, PPN, ongkir, MOQ, dan masa berlaku quotation.";
 
@@ -181,10 +215,16 @@ export function PricingTab() {
 
       <div className="no-print flex flex-wrap items-center gap-2">
         <span className="text-xs text-muted">Metrik:</span>
-        {(Object.keys(METRIC_LABEL) as Metric[]).map((m) => (
-          <Btn key={m} active={metric === m} onClick={() => setMetric(m)}>
+        {(["raw", "perMeter", "perM2Nominal", "perM2Effective"] as Metric[]).map((m) => (
+          <button
+            key={m}
+            onClick={() => setMetric(m)}
+            className={cx("flex h-8 items-center gap-1.5 rounded-sm border px-2.5 text-xs font-semibold transition", metric === m ? "text-[#050E1F]" : "bg-card text-ink hover:brightness-125")}
+            style={{ borderColor: METRIC_COLOR[m], background: metric === m ? METRIC_COLOR[m] : undefined }}
+          >
+            <i className="inline-block h-2 w-2 rounded-full" style={{ background: metric === m ? "#050E1F" : METRIC_COLOR[m] }} />
             {METRIC_LABEL[m]}
-          </Btn>
+          </button>
         ))}
         <select value={channel} onChange={(e) => setChannel(e.target.value)} className="h-8 rounded-sm border border-line bg-card px-2 text-xs text-ink">
           <option value="">Semua channel</option>
@@ -199,32 +239,78 @@ export function PricingTab() {
         )}
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-2">
-        <Card eyebrow="Chart 1" title="Competitor Price Comparison (spec-matched)">
-          {!compData.length ? (
-            <Empty hint={noData ? emptyHint : "Tidak ada harga yang dapat dinormalisasi untuk grup spesifikasi ini."} />
-          ) : (
-            <ResponsiveContainer width="100%" height={Math.max(220, compData.length * 30 + 40)}>
-              <BarChart data={compData} layout="vertical" margin={{ left: 8, right: 24 }}>
-                <CartesianGrid horizontal={false} stroke="#1C3766" />
-                <XAxis type="number" tick={{ fill: "#9DA2B3", fontSize: 11 }} tickFormatter={(v) => (v / 1000).toFixed(0) + "k"} />
-                <YAxis type="category" dataKey="label" width={250} interval={0} tick={{ fill: "#E7E8EC", fontSize: 11 }} />
-                <Tooltip {...TT} formatter={(v) => [idr(v as number), METRIC_LABEL[metric]]} />
-                <Bar dataKey="v" fill={SERIES[0]} radius={[0, 4, 4, 0]} barSize={16} />
+      <Card eyebrow="Chart 1" title="Competitor Price Comparison (spec-matched)" action={<span className="text-[11px] text-muted">Selisih vs {benchRow ? "benchmark terpilih" : "harga termurah"}</span>}>
+        {!compData.length ? (
+          <Empty hint={noData ? emptyHint : "Tidak ada harga yang dapat dinormalisasi untuk grup spesifikasi ini."} />
+        ) : (
+          <>
+            <ResponsiveContainer width="100%" height={360}>
+              <BarChart data={compData} margin={{ top: 28, right: 16, left: 70, bottom: 8 }}>
+                <CartesianGrid vertical={false} stroke="#1C3766" />
+                <XAxis dataKey="label" interval={0} angle={-35} textAnchor="end" height={110} tick={{ fill: "#E7E8EC", fontSize: 10 }} />
+                <YAxis tick={{ fill: "#9DA2B3", fontSize: 11 }} tickFormatter={(v) => shortIdr(v as number)} domain={[0, (m: number) => m * 1.12]} />
+                <ReferenceLine y={benchVal} stroke={BENCH_COLOR} strokeDasharray="4 3" />
+                <Tooltip
+                  {...TT}
+                  cursor={{ fill: "rgba(0,180,212,0.08)" }}
+                  formatter={(v, _n, p) => {
+                    const d = p.payload as (typeof compData)[number];
+                    return [`${idr(v as number)} · ${diffText(d)}`, `${METRIC_LABEL[metric]} · ${d.sub}`];
+                  }}
+                />
+                <Bar dataKey="v" radius={[4, 4, 0, 0]} maxBarSize={46} onClick={(d: { id?: string }) => { const r = specRows.find((x) => x.id === d.id); if (r) open({ kind: "record", title: r.productName, record: r as unknown as AnyRecord, dataset: "prices" }); }} className="cursor-pointer">
+                  {compData.map((d) => (
+                    <Cell key={d.id} fill={d.isBench ? BENCH_COLOR : METRIC_COLOR[metric]} />
+                  ))}
+                  <LabelList dataKey="v" position="top" content={(props) => {
+                    const { x, y, width, index } = props as { x: number; y: number; width: number; index: number };
+                    const d = compData[index];
+                    return (
+                      <g>
+                        <text x={x + width / 2} y={y - 16} textAnchor="middle" fill="#E7E8EC" fontSize={10}>{shortIdr(d.v)}</text>
+                        <text x={x + width / 2} y={y - 4} textAnchor="middle" fill={d.isBench ? BENCH_COLOR : d.diff > 0 ? "#F05252" : "#0AC84E"} fontSize={10} fontWeight={700}>{d.isBench ? "Benchmark" : `${d.pct >= 0 ? "+" : "−"}${Math.abs(d.pct).toLocaleString("id-ID", { maximumFractionDigits: 1 })}%`}</text>
+                      </g>
+                    );
+                  }} />
+                </Bar>
               </BarChart>
             </ResponsiveContainer>
-          )}
-        </Card>
-        <Card eyebrow="Chart 2" title="Weekly / Monthly Price Trend">
+            <div className="scroll-thin mt-2 overflow-x-auto">
+              <table className="w-full text-xs">
+                <thead>
+                  <tr className="text-left text-[10px] uppercase tracking-wide text-muted">
+                    <th className="py-1">Listing</th><th>Tanggal</th><th className="text-right">{METRIC_LABEL[metric]}</th><th className="text-right">Selisih Rp</th><th className="text-right">Selisih %</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {compData.map((d) => (
+                    <tr key={d.id} className={cx("border-t border-line/50", d.isBench && "bg-[#FFE600]/10")}>
+                      <td className="py-1 text-ink">{d.label}</td>
+                      <td className="num text-muted">{d.sub}</td>
+                      <td className="num text-right text-ink">{idr(d.v)}</td>
+                      <td className={cx("num text-right", d.isBench ? "text-[#FFE600]" : d.diff > 0 ? "text-crit" : "text-good")}>{d.isBench ? "benchmark" : `${d.diff >= 0 ? "+" : "−"}${idr(Math.abs(d.diff))}`}</td>
+                      <td className={cx("num text-right font-semibold", d.isBench ? "text-[#FFE600]" : d.diff > 0 ? "text-crit" : "text-good")}>{d.isBench ? "—" : `${d.pct >= 0 ? "+" : "−"}${Math.abs(d.pct).toLocaleString("id-ID", { maximumFractionDigits: 1 })}%`}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-1 text-[11px] text-dim">Kuning = benchmark (pilih di dropdown Benchmark; default harga termurah). Selisih antar-listing adalah perbedaan harga antar penjual pada titik waktu masing-masing, bukan pergerakan harga.</p>
+          </>
+        )}
+      </Card>
+
+      <div className="grid gap-5 xl:grid-cols-2">
+        <Card eyebrow="Chart 2" title="Weekly Price Trend (per minggu)">
           {!seriesKeys.length ? (
             <Empty hint={noData ? emptyHint : "Tren membutuhkan ≥ 2 observasi bertanggal untuk SKU, penjual, dan channel yang sama. Listing dari distributor berbeda tidak dihitung sebagai pergerakan harga."} />
           ) : (
             <ResponsiveContainer width="100%" height={260}>
               <LineChart data={trend} margin={{ right: 16 }}>
                 <CartesianGrid vertical={false} stroke="#1C3766" />
-                <XAxis dataKey="date" tick={{ fill: "#9DA2B3", fontSize: 11 }} tickFormatter={fmtDate} />
-                <YAxis domain={[0, (m: number) => Math.ceil((m * 1.15) / 1000) * 1000]} tick={{ fill: "#9DA2B3", fontSize: 11 }} tickFormatter={(v) => (v / 1000).toFixed(0) + "k"} />
-                <Tooltip {...TT} formatter={(v, n) => [idr(v as number), seriesLabel(String(n))]} labelFormatter={(l) => fmtDate(String(l))} />
+                <XAxis dataKey="week" tick={{ fill: "#9DA2B3", fontSize: 11 }} interval={0} angle={-30} textAnchor="end" height={50} />
+                <YAxis domain={[0, (m: number) => Math.ceil((m * 1.15) / 1000) * 1000]} tick={{ fill: "#9DA2B3", fontSize: 11 }} tickFormatter={(v) => shortIdr(v as number)} />
+                <Tooltip {...TT} formatter={(v, n) => [idr(v as number), seriesLabel(String(n))]} labelFormatter={(l) => `Minggu ${String(l)}`} />
                 <Legend formatter={(v) => <span className="text-xs text-ink">{seriesLabel(String(v))}</span>} />
                 {seriesKeys.map((k, i) => (
                   <Line key={k} dataKey={k} stroke={SERIES[i]} strokeWidth={2} dot={{ r: 4, strokeWidth: 2, stroke: "#0A1A35" }} connectNulls isAnimationActive={false} />
@@ -232,24 +318,7 @@ export function PricingTab() {
               </LineChart>
             </ResponsiveContainer>
           )}
-        </Card>
-        <Card eyebrow="Chart 3" title="Regional Price Comparison">
-          <IndonesiaMap values={Object.fromEntries(regionData.map((r) => [r.id, r.n]))} unit="observasi" selected={region} onSelect={(r) => setRegion(r === region ? "" : r)} height={220} />
-          {regionData.length ? (
-            <table className="mt-3 w-full text-xs">
-              <tbody>
-                {regionData.map((r) => (
-                  <tr key={r.id} className="border-b border-line/50">
-                    <td className="py-1.5 text-ink">{r.region}</td>
-                    <td className="num py-1.5 text-right">{idr(r.median!)}</td>
-                    <td className="num py-1.5 text-right text-dim">n={r.n}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          ) : (
-            <p className="mt-2 text-xs text-dim">Insufficient Verified Data per wilayah.</p>
-          )}
+          <p className="mt-1 text-[11px] text-dim">W1 = tanggal 1–7, W2 = 8–14, W3 = 15–21, W4 = 22–28, W5 = 29–31. Hanya SKU + penjual + channel yang sama; minggu tanpa observasi dibiarkan kosong.</p>
         </Card>
         <Card eyebrow="Chart 4" title="Retail vs Wholesale vs Project">
           {!channelData.some((c) => c.n) ? (
@@ -259,28 +328,44 @@ export function PricingTab() {
               <BarChart data={channelData}>
                 <CartesianGrid vertical={false} stroke="#1C3766" />
                 <XAxis dataKey="channel" tick={{ fill: "#E7E8EC", fontSize: 12 }} />
-                <YAxis tick={{ fill: "#9DA2B3", fontSize: 11 }} tickFormatter={(v) => (v / 1000).toFixed(0) + "k"} />
+                <YAxis tick={{ fill: "#9DA2B3", fontSize: 11 }} tickFormatter={(v) => shortIdr(v as number)} />
                 <Tooltip {...TT} formatter={(v, _n, p) => [`${idr(v as number)} (median, n=${(p.payload as { n: number }).n})`, METRIC_LABEL[metric]]} />
-                <Bar dataKey="median" fill={SERIES[2]} radius={[4, 4, 0, 0]} barSize={40} />
+                <Bar dataKey="median" fill={METRIC_COLOR[metric]} radius={[4, 4, 0, 0]} barSize={40} />
               </BarChart>
             </ResponsiveContainer>
           )}
         </Card>
       </div>
 
-      <Card eyebrow="Chart 5" title="Price Premium by Product Specification (rentang harga per m')">
-        {!premiumBySpec.some((p) => p.n) ? (
-          <Empty hint={noData ? emptyHint : undefined} />
+      <Card eyebrow="Chart 5" title={`Product vs Range Spread (${METRIC_LABEL[metric]})`}>
+        {!prodRange.length ? (
+          <Empty hint={noData ? emptyHint : "Tidak ada harga yang dapat dinormalisasi untuk metrik ini pada kategori aktif."} />
         ) : (
-          <div className="space-y-2">
-            {premiumBySpec.map((p) => (
-              <div key={p.spec} className="grid grid-cols-[1fr_auto] gap-3 text-xs">
-                <span className="truncate text-ink">{specLabel(p.spec)}</span>
-                <span className="num text-muted">
-                  {idr(p.min)} – {idr(p.max)} <span className="text-dim">(n={p.n}, spread {p.min ? (((p.max - p.min) / p.min) * 100).toFixed(1) : "—"}%)</span>
+          <div className="space-y-2.5">
+            <div className="grid grid-cols-[minmax(180px,260px)_1fr_150px] gap-3 text-[10px] uppercase tracking-wide text-muted">
+              <span>Produk</span>
+              <span className="flex justify-between"><span className="num">{shortIdr(rMin)}</span><span className="num">{shortIdr(rMax)}</span></span>
+              <span className="text-right">Rentang · spread</span>
+            </div>
+            {shownRange.map((p) => (
+              <div key={p.key} className="grid grid-cols-[minmax(180px,260px)_1fr_150px] items-center gap-3 text-xs" title={`${p.brand} ${p.product}: ${idr(p.min)} – ${idr(p.max)}, median ${idr(p.med)}, n=${p.n}`}>
+                <span className="truncate text-ink"><b>{p.brand}</b> · {p.product}</span>
+                <div className="relative h-5 rounded-sm bg-card">
+                  <div className="absolute top-1 h-3 rounded-full" style={{ left: `${pos(p.min)}%`, width: `${Math.max(pos(p.max) - pos(p.min), 0.8)}%`, background: METRIC_COLOR[metric], opacity: 0.85 }} />
+                  <div className="absolute top-0 h-5 w-[3px] rounded-sm bg-[#FFE600]" style={{ left: `calc(${pos(p.med)}% - 1px)` }} title="median" />
+                </div>
+                <span className="num text-right text-muted">
+                  {p.n > 1 ? <>{shortIdr(p.min)}–{shortIdr(p.max)} · <b className={p.spread >= 10 ? "text-crit" : p.spread >= 5 ? "text-warn" : "text-good"}>{p.spread.toLocaleString("id-ID", { maximumFractionDigits: 1 })}%</b></> : <>{shortIdr(p.min)} · <span className="text-dim">1 listing</span></>}
+                  <span className="text-dim"> (n={p.n})</span>
                 </span>
               </div>
             ))}
+            {multi.length > 0 && single.length > 0 && (
+              <button onClick={() => setShowSingle(!showSingle)} className="no-print text-xs font-semibold text-cyan hover:underline">
+                {showSingle ? "Sembunyikan" : "Tampilkan"} {single.length} produk dengan 1 listing
+              </button>
+            )}
+            <p className="pt-1 text-[11px] text-dim">Batang = rentang min–maks harga produk yang sama di berbagai penjual (kategori aktif, metrik aktif); garis kuning = median. Spread = (maks − min) ÷ min. Spread mencerminkan perbedaan antar penjual/waktu, bukan pergerakan harga mingguan.</p>
           </div>
         )}
       </Card>

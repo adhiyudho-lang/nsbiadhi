@@ -27,13 +27,13 @@ import { Btn, EvidenceBadge, cx } from "./ui";
 
 export const TABS = [
   { id: "overview", label: "Executive Overview", short: "Overview", icon: GaugeIcon },
-  { id: "product", label: "Product & Innovation", short: "Produk", icon: Boxes },
-  { id: "pricing", label: "Pricing Intelligence", short: "Harga", icon: TagIcon },
-  { id: "channel", label: "Channel & Distribution", short: "Channel", icon: Truck },
-  { id: "promo", label: "Promotion & Commercial", short: "Promosi", icon: Megaphone },
-  { id: "digital", label: "Digital Marketing & E-Commerce", short: "Digital", icon: MonitorSmartphone },
-  { id: "profiles", label: "Competitor Profiles", short: "Profil", icon: Users },
   { id: "strategy", label: "Strategic Insights", short: "Strategi", icon: Lightbulb },
+  { id: "digital", label: "Digital Marketing & E-Commerce", short: "Digital", icon: MonitorSmartphone },
+  { id: "product", label: "Product & Innovation", short: "Produk", icon: Boxes },
+  { id: "channel", label: "Channel & Distribution", short: "Channel", icon: Truck },
+  { id: "pricing", label: "Pricing Intelligence", short: "Harga", icon: TagIcon },
+  { id: "promo", label: "Promotion & Commercial", short: "Promosi", icon: Megaphone },
+  { id: "profiles", label: "Competitor Profiles", short: "Profil", icon: Users },
   { id: "reports", label: "Weekly Reports & Trends", short: "Laporan", icon: CalendarClock },
   { id: "data", label: "Kelola Data & Governance", short: "Data", icon: Settings2 },
 ] as const;

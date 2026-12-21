@@ -197,11 +197,16 @@ def main(path, root, modified=None):
                 if period_txt and period_txt not in (same[0].get("notes") or ""):
                     same[0]["notes"] = ((same[0].get("notes") or "") + f" Log {r.get('Frekuensi') or ''}: {period_txt}.").strip()
                 continue
-            prev = last(c, p)
+            if fol is None and not period_txt:
+                continue  # empty cell = not yet verified by the team; no row
+            prev = last(c, p) or max([s for s in social if s["competitorId"] == c and s["platform"] == p], key=lambda s: s["snapshotDate"], default=None)
+            if not prev:
+                print(f"Log: {c}/{p} {d} dilewati (akun belum ada di social.json; tambahkan dulu dengan bukti)")
+                continue
             nlog += 1
             row = {
                 "id": f"SOC-LOG-{d.replace('-', '')}-{nlog:03d}", "competitorId": c, "platform": p, "account": (prev or {}).get("account", ""),
-                "url": (prev or {}).get("url", ""), "presence": (prev or {}).get("presence", "Ada – resmi"), "snapshotDate": d, "metricsAccess": "Manual",
+                "url": (prev or {}).get("url", ""), "presence": prev["presence"], "snapshotDate": d, "metricsAccess": "Manual",
                 "followers": fol, "evidenceStatus": "Verified" if fol is not None else "Company Claim", "confidence": "Tinggi",
                 "sourceName": SRC_NAME, "sourceUrl": "", "sourceType": "Laporan Internal", "category": "Digital & E-Commerce", "regions": ["nasional"],
                 "publicationDate": d, "verificationDate": d, "reportingWeek": week,
@@ -237,8 +242,9 @@ def main(path, root, modified=None):
                 if p == "YouTube" and "kanal" in ref.lower():  # e.g. SSBB counted from a playlist, channel subscribers excluded
                     note = f"Peta Drive ({stamp}): {acct}. {ref}"
                     targets = [s for s in social if s["competitorId"] == c and s["platform"] == p]
+            body = note.split("): ", 1)[1]
             for s in targets:
-                if note not in (s.get("notes") or ""):
+                if body not in (s.get("notes") or ""):  # same mapping already noted in an earlier run
                     s["notes"] = ((s.get("notes") or "") + " " + note).strip()
     open(sp, "w").write(json.dumps(social, ensure_ascii=False, indent=1) + "\n")
     print(f"Log: {nlog} baris baru · Peta: {npeta} akun naik ke 'Ada – resmi'")

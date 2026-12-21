@@ -1,6 +1,6 @@
 {
- "lastSuccessfulUpdate": "2026-12-18",
- "updateNote": "18 Des 2026 (update manual): snapshot YouTube/TikTok/Google Play dari halaman publik; impor Drive 'Digital Marketing nsbi.xlsx' (diubah 18 Des 01:27 UTC; struktur baru: sheet Pantau, Log, Peta, Panduan; 6 tab lama menjadi arsip 10–17 Des; sheet 'Uji NSBI' tidak dipublikasikan). Harga MATERIALKU dicek ulang (13 SKU, tidak berubah); SMS Perkasa >30 hari → Historical Benchmark. Instagram/Facebook terhalang login dan tidak ada browser yang terhubung ke sesi ini, jadi metriknya tetap dari Drive/manual. Rating Google Play tidak terbaca (nilai lama dipakai). Isi lengkap berita KENCANA dimuat lewat API yang tidak diizinkan jaringan; ringkasan diambil dari cuplikan halaman berita.",
- "nextScheduledUpdate": "2026-12-21 08:00 WIB (riset web terjadwal otomatis)",
- "currentReportingWeek": "2026-R10"
+ "lastSuccessfulUpdate": "2026-12-21",
+ "updateNote": "21 Des 2026 (terjadwal): Drive 'Digital Marketing nsbi.xlsx' diperbarui (21 Des 00:02 UTC) → 17 snapshot Log 20 Des diimpor (angka Drive diutamakan; TikTok Kencana Drive 3.808 per 20 Des vs web 3.803 per 21 Des). Snapshot web YouTube (6), TikTok (3), Google Play (3). Harga MATERIALKU 13 SKU dicek: tidak berubah; SMS Perkasa daftar harga belum diperbarui. Berita KENCANA, Tatalogam, Aplus, Sarana, Alexindo, Java Pacific, NAI: tidak ada rilis baru. Gagal diakses: bisnis.com & konstruksimedia (403), kontan tag (404), Instagram/Facebook (login wall, tidak ditembus), rating Google Play tidak terbaca.",
+ "nextScheduledUpdate": "2026-12-28 08:00 WIB (riset web terjadwal otomatis)",
+ "currentReportingWeek": "2026-R11"
 }

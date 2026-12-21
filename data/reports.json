@@ -133,5 +133,19 @@
    "Pricing",
    "Kompetitor"
   ]
+ },
+ {
+  "id": "2026-R11",
+  "label": "#11 · 21 Des 2026 — Update mingguan terjadwal",
+  "periodStart": "2026-12-21",
+  "periodEnd": "2026-12-27",
+  "type": "Mingguan",
+  "status": "Diimpor – Perlu Revalidasi",
+  "summary": "Update terjadwal 21 Des. Drive 'Digital Marketing nsbi.xlsx' berubah (21 Des 00:02 UTC): sheet Log berisi observasi mingguan 20 Des untuk 17 akun, termasuk followers Instagram pertama dari tim digital (Tatalogam @simantap 59,9 rb; Kencana 20,4 rb; Sunrise 14,8 rb; Alexindo 11 rb; SSBB @ssbb.id 2.818) dan Facebook Kencana 2,3 rb / Alexindo 3,3 rb. Pergerakan: TikTok Tatalogam 105,8 rb → 106,2 rb; YouTube Tatalogam 23,2 rb → 23,3 rb (1.031 video); TikTok SSBB 563 → 562; YouTube BlueScope tetap 1,53 rb. Harga: 13 SKU MATERIALKU tidak berubah sejak 16 Des; daftar harga SMS Perkasa masih bertanggal 16 Nov / 29 Sep. Berita: tidak ada rilis baru KENCANA/Tatalogam/coil sejak 16 Des. Instagram/Facebook hanya dari Drive (login wall).",
+  "themes": [
+   "Digital",
+   "Pricing",
+   "Kompetitor"
+  ]
  }
 ]

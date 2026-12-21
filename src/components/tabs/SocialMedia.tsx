@@ -2,6 +2,9 @@
 import { useMemo, useState } from "react";
 import { Bar, BarChart, CartesianGrid, Cell, Legend, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis, ZAxis } from "recharts";
 import drive from "../../../data/digital_drive.json";
+import visuals from "../../../data/content_visuals.json";
+import { FaGlobe, FaYoutube } from "react-icons/fa6";
+import { ImageOff } from "lucide-react";
 import { fmtDate } from "@/lib/logic";
 import { useStore } from "@/lib/store";
 import type { AnyRecord, SocialPlatform, SocialSnapshot } from "@/lib/types";
@@ -287,6 +290,43 @@ function SampleTable() {
   );
 }
 
+type Visual = { kind: string; title: string; url: string; image: string; note: string };
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+function VisualThumb({ v }: { v: Visual }) {
+  const [bad, setBad] = useState(false);
+  const src = v.image.startsWith("http") ? v.image : `${BASE}/${v.image}`;
+  const yt = v.kind.startsWith("youtube");
+  return (
+    <a href={v.url} target="_blank" rel="noreferrer" title={`${v.title} · ${v.note}`} className="group block min-w-0">
+      <div className="relative overflow-hidden rounded-sm border border-line bg-bg">
+        {bad ? (
+          <div className="flex aspect-video items-center justify-center text-dim"><ImageOff className="h-4 w-4" /></div>
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={src} alt={v.title} loading="lazy" referrerPolicy="no-referrer" onError={() => setBad(true)} className={cx("aspect-video w-full transition-transform duration-300 group-hover:scale-105", yt ? "object-cover" : "object-cover object-top")} />
+        )}
+        <span className="absolute left-1 top-1 flex items-center gap-1 rounded-sm bg-black/70 px-1 py-0.5 text-[9px] font-semibold text-white">
+          {yt ? <FaYoutube className="h-2.5 w-2.5 text-[#FF0000]" /> : <FaGlobe className="h-2.5 w-2.5 text-cyan" />}
+          {v.kind === "youtube-short" ? "Shorts" : yt ? "YouTube" : "Situs"}
+        </span>
+      </div>
+      <div className="mt-1 line-clamp-2 text-[10px] leading-snug text-ink/80 group-hover:text-cyan">{v.title}</div>
+      <div className="text-[9px] text-dim">{v.note}</div>
+    </a>
+  );
+}
+
+function VisualStrip({ id }: { id: string }) {
+  const items = (visuals.items as Record<string, Visual[]>)[id];
+  if (!items?.length) return null;
+  return (
+    <div className={cx("mt-2 grid gap-2", items.length >= 3 ? "grid-cols-3" : "grid-cols-2")}>
+      {items.slice(0, 3).map((v) => <VisualThumb key={v.url + v.image} v={v} />)}
+    </div>
+  );
+}
+
 export function ContentStrategySection() {
   const nm = useBrandName();
   const [co, setCo] = useState("");
@@ -301,6 +341,7 @@ export function ContentStrategySection() {
                 <span className={cx("text-sm font-semibold", s.competitorId === "bluescope" ? "text-cyan" : "text-ink")}>{nm(s.competitorId ?? "")}</span>
                 <span className="text-[10px] uppercase tracking-wide text-dim">{s.basis}</span>
               </div>
+              <VisualStrip id={s.competitorId ?? ""} />
               <dl className="mt-2 space-y-1.5 text-xs">
                 <div><dt className="text-[10px] uppercase tracking-wide text-muted">Konten diamati</dt><dd className="text-ink/90">{s.observed}</dd></div>
                 <div><dt className="text-[10px] uppercase tracking-wide text-muted">Audiens potensial</dt><dd className="text-ink/90">{s.audience}</dd></div>
@@ -310,7 +351,7 @@ export function ContentStrategySection() {
             </div>
           ))}
         </div>
-        <p className="mt-2 text-[11px] text-dim">Audiens dan tujuan pemasaran adalah interpretasi atas materi publik (bukan data internal pesaing).</p>
+        <p className="mt-2 text-[11px] text-dim">Audiens dan tujuan pemasaran adalah interpretasi atas materi publik (bukan data internal pesaing). Gambar: thumbnail video YouTube (ditautkan dari YouTube) dan screenshot situs resmi per {fmtDate(visuals.asOf)}; klik untuk membuka sumber. Instagram/Facebook tidak ditampilkan karena terhalang login.</p>
       </Card>
 
       <Card eyebrow={drive.period.split(".")[0]} title="Content Log (konten teridentifikasi)">

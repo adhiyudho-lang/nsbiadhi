@@ -52,6 +52,9 @@ Dashboard tidak live; data hanya berubah ketika run ini (atau impor manual) mela
    JANGAN diekspor atau dipublikasikan (situs publik). Bila angka Drive berbeda dengan snapshot web, angka Drive dipakai dan
    selisihnya dicatat di `notes`. Bila file tidak berubah sejak run sebelumnya, catat "Drive: tidak ada pembaruan" di `updateNote`.
    Bila konektor Drive tidak tersedia, lanjutkan riset web dan catat di `updateNote`.
+4c. Visual Content Strategy (`data/content_visuals.json`): bila strategi di Drive berubah, ganti contoh visual per merek
+   (2–3 item: video YouTube yang menjadi dasar strategi → thumbnail `i.ytimg.com/vi/<id>/hqdefault.jpg`; tanpa video → screenshot
+   situs resmi ke `public/content/`). Jangan screenshot Instagram/Facebook (login wall).
 5. Perbarui `meta.json`: `lastSuccessfulUpdate` (tanggal run), `updateNote` (ringkas apa yang dicek dan yang gagal diakses),
    `nextScheduledUpdate` (Senin berikutnya 08:00 WIB).
 6. Jaga format JSON: `indent=1`, `ensure_ascii=False`, newline di akhir file.

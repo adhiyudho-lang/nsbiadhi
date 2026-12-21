@@ -1,0 +1,146 @@
+{
+ "note": "Visual pendukung kartu Content Strategy. Thumbnail YouTube ditautkan langsung dari YouTube (i.ytimg.com); screenshot situs diambil 21 Des 2026 dari halaman publik resmi dan disimpan di public/content. Umur video = teks YouTube per 21 Des 2026.",
+ "asOf": "2026-12-21",
+ "items": {
+  "bluescope": [
+   {
+    "kind": "youtube",
+    "title": "Cara Belanja Mudah di Steel Solutions by BlueScope (tutorial 6:05)",
+    "url": "https://www.youtube.com/watch?v=EDFPQPXnVnI",
+    "image": "https://i.ytimg.com/vi/EDFPQPXnVnI/hqdefault.jpg",
+    "note": "4 hari lalu"
+   },
+   {
+    "kind": "youtube",
+    "title": "Indonesia Steel Architectural Award 2026 | Awarding Night",
+    "url": "https://www.youtube.com/watch?v=CQuU3rEcC5A",
+    "image": "https://i.ytimg.com/vi/CQuU3rEcC5A/hqdefault.jpg",
+    "note": "1 bulan lalu"
+   },
+   {
+    "kind": "youtube",
+    "title": "NS BlueScope Indonesia - Pelopor Baja Lapis Inovatif",
+    "url": "https://www.youtube.com/watch?v=5zG3whWcW5k",
+    "image": "https://i.ytimg.com/vi/5zG3whWcW5k/hqdefault.jpg",
+    "note": "3 bulan lalu"
+   }
+  ],
+  "tatalogam": [
+   {
+    "kind": "youtube-short",
+    "title": "Shorts: lantai dua tanpa semen (±21 rb views)",
+    "url": "https://www.youtube.com/shorts/NELsHA6KKUc",
+    "image": "https://i.ytimg.com/vi/NELsHA6KKUc/hqdefault.jpg",
+    "note": "Desember 2026"
+   },
+   {
+    "kind": "youtube-short",
+    "title": "Shorts: purlin untuk wilayah pesisir (korosi)",
+    "url": "https://www.youtube.com/shorts/igGpi3MF6Eo",
+    "image": "https://i.ytimg.com/vi/igGpi3MF6Eo/hqdefault.jpg",
+    "note": "Desember 2026"
+   },
+   {
+    "kind": "youtube-short",
+    "title": "Shorts: humor mengusir kantuk",
+    "url": "https://www.youtube.com/shorts/_jYZL0dxdH4",
+    "image": "https://i.ytimg.com/vi/_jYZL0dxdH4/hqdefault.jpg",
+    "note": "Desember 2026"
+   }
+  ],
+  "sunrise": [
+   {
+    "kind": "youtube",
+    "title": "ZINIUM EMERALD AZ 100",
+    "url": "https://www.youtube.com/watch?v=wSGHGLaZGmk",
+    "image": "https://i.ytimg.com/vi/wSGHGLaZGmk/hqdefault.jpg",
+    "note": "2 tahun lalu"
+   },
+   {
+    "kind": "youtube",
+    "title": "Proyek ZINIUM - GOR Jayabaya Kediri",
+    "url": "https://www.youtube.com/watch?v=vi9pMPXJpBo",
+    "image": "https://i.ytimg.com/vi/vi9pMPXJpBo/hqdefault.jpg",
+    "note": "2 tahun lalu"
+   },
+   {
+    "kind": "youtube",
+    "title": "Pabrik baja lapis aluminium seng di Mojokerto",
+    "url": "https://www.youtube.com/watch?v=vOeSDE4Ne2M",
+    "image": "https://i.ytimg.com/vi/vOeSDE4Ne2M/hqdefault.jpg",
+    "note": "2 tahun lalu"
+   }
+  ],
+  "sarana": [
+   {
+    "kind": "youtube",
+    "title": "Saranacentral x Indomaxi Coil Handling",
+    "url": "https://www.youtube.com/watch?v=sPK-IyT4yzY",
+    "image": "https://i.ytimg.com/vi/sPK-IyT4yzY/hqdefault.jpg",
+    "note": "6 bulan lalu"
+   },
+   {
+    "kind": "youtube",
+    "title": "Saranacentral Bajatama - Neng Sara",
+    "url": "https://www.youtube.com/watch?v=6iiq1PekdN8",
+    "image": "https://i.ytimg.com/vi/6iiq1PekdN8/hqdefault.jpg",
+    "note": "1 tahun lalu"
+   },
+   {
+    "kind": "site",
+    "title": "SARANACOLOR / XTRACOLOR di situs resmi",
+    "url": "https://saranacentral.com/products/xtracolor/",
+    "image": "content/sarana-saranacolor.jpg",
+    "note": "Screenshot situs resmi, 21 Des 2026"
+   }
+  ],
+  "alexindo": [
+   {
+    "kind": "youtube",
+    "title": "ALEXINDO — Company Profile | Aluminium & Steel Solutions",
+    "url": "https://www.youtube.com/watch?v=8Hk5b46vq1Q",
+    "image": "https://i.ytimg.com/vi/8Hk5b46vq1Q/hqdefault.jpg",
+    "note": "3 bulan lalu"
+   },
+   {
+    "kind": "youtube",
+    "title": "Cold Rolled Steel Coil - Company Profile PT. Alexindo",
+    "url": "https://www.youtube.com/watch?v=oDDogacNOPE",
+    "image": "https://i.ytimg.com/vi/oDDogacNOPE/hqdefault.jpg",
+    "note": "5 tahun lalu"
+   }
+  ],
+  "javapacific": [
+   {
+    "kind": "site",
+    "title": "Beranda situs: foto pabrik & produk coil",
+    "url": "https://www.javapacific.co.id/",
+    "image": "content/javapacific-beranda.jpg",
+    "note": "Screenshot situs resmi, 21 Des 2026"
+   },
+   {
+    "kind": "site",
+    "title": "Produk & Kapasitas Produksi",
+    "url": "https://www.javapacific.co.id/products/",
+    "image": "content/javapacific-produk-kapasitas.jpg",
+    "note": "Screenshot situs resmi, 21 Des 2026"
+   }
+  ],
+  "newasia": [
+   {
+    "kind": "site",
+    "title": "Beranda situs PT New Asia International",
+    "url": "https://ptnai.co.id/",
+    "image": "content/nai-beranda.jpg",
+    "note": "Screenshot situs resmi, 21 Des 2026"
+   },
+   {
+    "kind": "site",
+    "title": "Produk & kapasitas (HRC, galvanized, CRC)",
+    "url": "https://ptnai.co.id/",
+    "image": "content/nai-produk-kapasitas.jpg",
+    "note": "Screenshot situs resmi, 21 Des 2026"
+   }
+  ]
+ }
+}

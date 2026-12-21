@@ -43,7 +43,7 @@ function StatusCell({ s }: { s: DigitalStatus }) {
 export function DigitalTab() {
   const { data, all, open } = useStore();
   const name = useCompetitorName();
-  const comps = all.competitors.filter((c) => c.isSelf || data.digital.some((d) => d.competitorId === c.id) || !c.isSelf);
+  const comps = all.competitors.filter((c) => !c.offRadar);
   const status = (cid: string, f: DigitalFeature): DigitalStatus => data.digital.find((d) => d.competitorId === cid && d.feature === f)?.status ?? "Not Assessed";
   const rec = (cid: string, f: DigitalFeature) => data.digital.find((d) => d.competitorId === cid && d.feature === f);
   const digitalEvents = data.events.filter((e) => e.category === "Digital & E-Commerce");

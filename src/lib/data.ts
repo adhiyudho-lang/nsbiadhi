@@ -116,6 +116,15 @@ export function mergeDataset(base: Dataset, o: Overlay): Dataset {
     for (const r of extra) map.set(String((r as { id: string }).id), { ...(map.get(String((r as { id: string }).id)) as object), ...r });
     (out as unknown as Record<string, unknown>)[k] = [...map.values()];
   }
+  // Competitors marked offRadar keep their profile (tab Profil) but leave every other view.
+  const off = new Set(out.competitors.filter((c) => c.offRadar).map((c) => c.id));
+  if (off.size) {
+    for (const k of DATASET_KEYS) {
+      const rows = (out as unknown as Record<string, unknown>)[k];
+      if (k === "competitors" || !Array.isArray(rows)) continue;
+      (out as unknown as Record<string, unknown>)[k] = rows.filter((r) => !off.has((r as { competitorId?: string }).competitorId ?? ""));
+    }
+  }
   if (o.updatedAt) {
     out.meta.lastSuccessfulUpdate = o.updatedAt;
     out.meta.updateNote = o.note ?? "Data lokal (impor/edit di browser ini) — belum dipublikasikan ke repositori.";

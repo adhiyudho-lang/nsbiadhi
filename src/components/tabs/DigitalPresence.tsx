@@ -9,7 +9,7 @@ import type { AnyRecord, PresenceStatus, SocialPlatform, SocialSnapshot } from "
 import { BarList } from "../charts";
 import { Btn, Card, DataTable, EvidenceBadge, ExportBtns, cx } from "../ui";
 
-export const PRESENCE_SET = ["bluescope", "tatalogam", "kencana", "sunrise", "aplus", "sarana", "alexindo", "javapacific", "newasia"];
+export const PRESENCE_SET = ["bluescope", "tatalogam", "kencana", "sunrise", "sarana", "alexindo", "javapacific", "newasia"];
 const PLATFORMS: SocialPlatform[] = ["Website", "Instagram", "Facebook", "TikTok", "YouTube", "LinkedIn", "WhatsApp", "Aplikasi"];
 export const PLAT_ICON: Record<SocialPlatform, { I: IconType; c: string }> = {
   Website: { I: FaGlobe, c: "#00B4D4" },
@@ -34,7 +34,7 @@ export function compact(n?: number | null) {
   if (n >= 1e3) return `${nf.format(n / 1e3)} rb`;
   return nf.format(n);
 }
-const SHORT: Record<string, string> = { sunrise: "Sunrise", tatalogam: "Tatalogam", kencana: "Kencana", aplus: "Aplus", sarana: "Sarana", alexindo: "Alexindo", javapacific: "Java Pacific", newasia: "NAI" };
+const SHORT: Record<string, string> = { sunrise: "Sunrise", tatalogam: "Tatalogam", kencana: "Kencana", sarana: "Sarana", alexindo: "Alexindo", javapacific: "Java Pacific", newasia: "NAI" };
 const pct = (n?: number | null) => (n == null || !Number.isFinite(n) ? "—" : `${nf.format(n)}%`);
 
 const METRIC_KEYS = ["followers", "posts", "totalViews", "totalLikes", "recentMedianViews", "recentSample", "lastPostAge", "engagementRatePct", "downloads", "rating", "reviews", "url"] as const;

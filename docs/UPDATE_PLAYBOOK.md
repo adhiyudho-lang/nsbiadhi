@@ -14,6 +14,8 @@ Dashboard tidak live; data hanya berubah ketika run ini (atau impor manual) mela
   Jika halaman tidak punya tanggal, tanggal observasi = tanggal akses, dan ditulis di `notes`.
 - Promo hanya ditandai "baru" (`novelty: New`, `launchDateVerified: true`) jika tanggal mulainya terverifikasi.
 - Alamat hanya dari sumber resmi; jangan menebak koordinat.
+- Aplus di luar radar (permintaan Adhi, 21 Des 2026): profil tetap di tab Profil (`offRadar: true` di `competitors.json`),
+  tetapi jangan menambah event, harga, produk, lokasi, atau snapshot digital Aplus. Record lama otomatis disembunyikan.
 - Kapasitas atau klaim dari situs perusahaan = `Company Claim`. Data 2022 atau lebih lama = `Historical Benchmark`.
 - Laporan historis adalah input referensi, bukan sumber kebenaran.
 - Tulis "BlueScope" (bukan Bluescope). Tanpa emoji.
@@ -26,7 +28,6 @@ Dashboard tidak live; data hanya berubah ketika run ini (atau impor manual) mela
 | Harga listing | https://www.materialku.com/produk/... (SKU C75 TASO/Kencana, spandek, Prima Supreme) · https://www.smsperkasa.com/produk/atap-galvalum, /produk/kanal-c-galvalum (daftar harga bertanggal, termasuk PPN, loco Surabaya) |
 | KENCANA | https://kencanaindonesia.co.id/ (berita, produk, direktori cabang via API situs) |
 | Tatalogam/TASO | https://tatalogam.com/ (berita, Roofmart, reseller) |
-| Aplus | https://www.aplus.co.id/ |
 | Coil lapis | https://saranacentral.com/ (news, investor) · https://pt-alexindo.com/steel-product/ · https://www.javapacific.co.id/news/ · https://ptnai.co.id/ |
 | Sosial media | YouTube & TikTok (publik), Google Play; tautan akun dari situs resmi masing-masing |
 | Media | jawapos, bisnis.com, kontan, sindonews, konstruksimedia, steelorbis, bcasekuritas (berita emiten BAJA) |

@@ -104,6 +104,8 @@ export interface Competitor {
   weaknesses?: string[];
   threats?: string[];
   isSelf?: boolean;
+  /** Profil tetap ditampilkan di tab Profil, tetapi semua record & tampilan kompetitor/digital mengabaikannya. */
+  offRadar?: boolean;
 }
 
 export interface CompetitorEvent extends EvidenceFields {

@@ -33,7 +33,7 @@ export function ChannelTab() {
     <div className="space-y-5">
       <SectionTitle sub="Pertanyaan #4: di mana kompetitor memperluas jaringan distribusi? Hanya alamat dan lokasi terverifikasi yang diplot; cabang, pabrik, atau kapasitas tidak pernah diasumsikan.">Channel & Distribution</SectionTitle>
 
-      <div className="grid gap-5 xl:grid-cols-[1.5fr_1fr]">
+      <div>
         <Card eyebrow="Interactive Indonesia Distribution Map" title={sel ? `Wilayah: ${regionLabel(sel)}` : "Kehadiran kompetitor per wilayah"} action={sel && <button onClick={() => setSel("")} className="text-xs text-cyan">Reset wilayah</button>}>
           <IndonesiaMap
             values={regionCounts(data.locations)}
@@ -42,32 +42,11 @@ export function ChannelTab() {
             onSelect={(r) => setSel(r === sel ? "" : r)}
             markers={verifiedLoc.filter((l) => l.lat != null && l.lng != null).map((l) => ({ id: l.id, lat: l.lat!, lng: l.lng!, label: `${name(l.competitorId)} · ${l.name}`, color: colorOf(l.competitorId), onClick: () => open({ kind: "record", title: l.name, record: l as unknown as AnyRecord, dataset: "locations" }) }))}
           />
+          {!!data.locations.length && <p className="mt-2 text-[11px] text-dim">Klik wilayah untuk menyaring daftar <b className="text-muted">Lokasi terverifikasi</b> di bawah Fulfillment Capability Comparison; klik titik untuk detail lokasi.</p>}
           {!data.locations.length && (
             <div className="mt-3">
               <Empty hint="Belum ada lokasi distributor, dealer, atau roll former terverifikasi. Impor data lokasi (alamat, kota, koordinat, URL sumber) di tab Kelola Data." onAction={() => goTab("data")} />
             </div>
-          )}
-        </Card>
-        <Card eyebrow={sel ? regionLabel(sel) : "Semua wilayah"} title="Lokasi terverifikasi">
-          {!shown.length ? (
-            <Empty hint="Tidak ada lokasi terverifikasi untuk pilihan ini." />
-          ) : (
-            <ul className="scroll-thin max-h-[380px] space-y-2 overflow-y-auto">
-              {shown.map((l) => (
-                <li key={l.id}>
-                  <button onClick={() => open({ kind: "record", title: l.name, record: l as unknown as AnyRecord, dataset: "locations" })} className="w-full rounded-sm border border-line bg-card/50 p-2.5 text-left hover:border-cyan/50">
-                    <div className="flex items-center gap-2">
-                      <span className="h-2.5 w-2.5 rounded-full" style={{ background: colorOf(l.competitorId) }} />
-                      <span className="text-sm font-semibold text-ink">{l.name}</span>
-                      <Tag>{l.locationType}</Tag>
-                    </div>
-                    <div className="mt-1 text-xs text-muted">
-                      {name(l.competitorId)} · {l.address}, {l.city}
-                    </div>
-                  </button>
-                </li>
-              ))}
-            </ul>
           )}
         </Card>
       </div>
@@ -143,6 +122,29 @@ export function ChannelTab() {
             { key: "omni", label: "Online/Offline" },
           ]}
         />
+      </Card>
+
+      <Card eyebrow={sel ? regionLabel(sel) : "Semua wilayah"} title={`Lokasi terverifikasi (${shown.length})`} action={sel && <button onClick={() => setSel("")} className="text-xs text-cyan">Tampilkan semua wilayah</button>}>
+        {!shown.length ? (
+          <Empty hint="Tidak ada lokasi terverifikasi untuk pilihan ini." />
+        ) : (
+          <ul className="scroll-thin grid max-h-[520px] gap-2 overflow-y-auto pr-1 md:grid-cols-2 xl:grid-cols-3">
+            {shown.map((l) => (
+              <li key={l.id}>
+                <button onClick={() => open({ kind: "record", title: l.name, record: l as unknown as AnyRecord, dataset: "locations" })} className="h-full w-full rounded-sm border border-line bg-card/50 p-2.5 text-left hover:border-cyan/50">
+                  <div className="flex items-center gap-2">
+                    <span className="h-2.5 w-2.5 rounded-full" style={{ background: colorOf(l.competitorId) }} />
+                    <span className="text-sm font-semibold text-ink">{l.name}</span>
+                    <Tag>{l.locationType}</Tag>
+                  </div>
+                  <div className="mt-1 text-xs text-muted">
+                    {name(l.competitorId)} · {l.address}, {l.city}
+                  </div>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
       </Card>
 
       <Card eyebrow="Steel Solution by BlueScope" title={<span className="flex items-center gap-2"><Handshake className="h-4 w-4 text-cyan" /> Potential Fulfillment Partnership Opportunities</span>}>

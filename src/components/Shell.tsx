@@ -209,7 +209,7 @@ export function FilterBar() {
           <label className="flex h-8 items-center gap-1 rounded-sm border border-line bg-card px-2 text-xs text-muted">
             s/d <input type="date" value={f.dateTo} onChange={(e) => set({ dateTo: e.target.value })} className="bg-transparent text-ink [color-scheme:dark]" />
           </label>
-          <MultiSelect label="Kompetitor" options={all.competitors.filter((c) => !c.isSelf).map((c) => ({ v: c.id, l: c.name }))} value={f.competitors} onChange={(v) => set({ competitors: v })} />
+          <MultiSelect label="Kompetitor" options={all.competitors.filter((c) => !c.isSelf && !c.offRadar).map((c) => ({ v: c.id, l: c.name }))} value={f.competitors} onChange={(v) => set({ competitors: v })} />
           <MultiSelect label="Produk" options={o(PRODUCT_CATEGORIES)} value={f.productCategories} onChange={(v) => set({ productCategories: v })} />
           <MultiSelect label="Wilayah" options={REGIONS.map((r) => ({ v: r.id, l: r.label }))} value={f.regions} onChange={(v) => set({ regions: v })} />
           <MultiSelect label="Kategori Intel" options={o(INTEL_CATEGORIES)} value={f.intelCategories} onChange={(v) => set({ intelCategories: v })} />

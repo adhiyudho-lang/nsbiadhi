@@ -1602,5 +1602,21 @@
  "Kembalikan draf": "Restore draft",
  "Browser menolak akses salin. Gunakan tombol Unduh Word.": "The browser blocked copying. Use the Download Word button.",
  "File Word gagal dibuat. Muat ulang halaman lalu coba lagi, atau gunakan Salin teks.": "The Word file could not be created. Reload the page and try again, or use Copy text.",
- "Diperiksa": "Checked"
+ "Diperiksa": "Checked",
+ "Matrix interaktif": "Interactive matrix",
+ "Matrix Audiens & Value Proposition": "Audience & Value Proposition Matrix",
+ "Matrix segmen dan kebutuhan": "Segment and need matrix",
+ "Klik sel untuk melihat buktinya, atau klik segmen dan kebutuhan untuk ringkasannya": "Click a cell to see its evidence, or click a segment or need for its summary",
+ "Tanda strip berarti tidak berhubungan": "A dash means not related",
+ "Bersaing": "Contested",
+ "Pesaing dan BlueScope sama-sama punya pesan": "Both competitors and BlueScope have a message",
+ "Celah BlueScope": "BlueScope gap",
+ "Pesaing sudah bicara, bukti publik BlueScope belum ditemukan": "Competitors already speak to this; no public BlueScope evidence found yet",
+ "BlueScope punya bukti, pesan pesaing belum tercatat": "BlueScope has evidence; no competitor message recorded yet",
+ "Belum ada pesan": "No message yet",
+ "Belum ada pesan dari siapa pun yang tercatat": "No message from anyone recorded yet",
+ "Pesaing: belum ada": "Competitors: none yet",
+ "Lihat detail segmen": "View segment details",
+ "Belum ada pesan pesaing yang tercatat untuk kebutuhan ini": "No competitor message recorded for this need yet",
+ "Belum ditemukan bukti publik BlueScope untuk kebutuhan ini": "No public BlueScope evidence found for this need yet"
 }

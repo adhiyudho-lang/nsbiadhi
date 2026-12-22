@@ -5,7 +5,7 @@ import { fmtDate } from "@/lib/logic";
 import { useCompetitorName, useStore } from "@/lib/store";
 import type { AnyRecord, DigitalFeature, DigitalStatus } from "@/lib/types";
 import { useState } from "react";
-import { AudienceMap } from "./AudienceMap";
+import { AudienceMatrix } from "./AudienceMatrix";
 import { BriefGenerator } from "./BriefGenerator";
 import { DigitalPresence, SocialMetricsAndKpi, compact, latest } from "./DigitalPresence";
 import { ContentStrategySection, SocialSection } from "./SocialMedia";
@@ -18,7 +18,7 @@ const SUB_STYLE: Record<SubTab, { I: LucideIcon; c: string; d: string }> = {
   "Social Media": { I: Share2, c: "#C463D6", d: "Heatmap & perbandingan" },
   "E-Commerce": { I: ShoppingCart, c: "#FF9500", d: "Marketplace & aplikasi" },
   "Contents Strategy": { I: Clapperboard, c: "#16C45A", d: "Pesan & performa konten" },
-  "Audience & Value": { I: UsersRound, c: "#FFD400", d: "Peta segmen interaktif" },
+  "Audience & Value": { I: UsersRound, c: "#FFD400", d: "Matrix segmen dan kebutuhan" },
   "Campaign Brief": { I: FilePenLine, c: "#FF6B8A", d: "Susun, edit, unduh Word" },
 };
 const ECOM_FEATURES: DigitalFeature[] = ["Shopee", "Tokopedia", "B2B Marketplace / e-Catalog", "WhatsApp Commerce", "Digital Quotation", "Kalkulator Material", "Katalog Produk Online", "AI Chatbot / Omnichannel", "Registrasi Pelanggan", "Registrasi Garansi"];
@@ -130,7 +130,7 @@ export function DigitalTab() {
         </>
       )}
 
-      {sub === "Audience & Value" && <AudienceMap onBrief={(s) => (setBriefFor(s), setSub("Campaign Brief"), window.scrollTo({ top: 0 }))} />}
+      {sub === "Audience & Value" && <AudienceMatrix onBrief={(s) => (setBriefFor(s), setSub("Campaign Brief"), window.scrollTo({ top: 0 }))} />}
       {sub === "Campaign Brief" && <BriefGenerator segment={briefFor} />}
 
       {sub === "Social Media" && (

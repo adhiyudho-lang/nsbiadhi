@@ -1,21 +1,25 @@
 "use client";
-import { Check, CircleDashed, Clapperboard, FileCheck2, Globe, Minus, Share2, ShoppingCart, type LucideIcon } from "lucide-react";
+import { Check, CircleDashed, Clapperboard, FileCheck2, FilePenLine, Globe, Minus, Share2, ShoppingCart, UsersRound, type LucideIcon } from "lucide-react";
 import { DIGITAL_FEATURES } from "@/lib/constants";
 import { fmtDate } from "@/lib/logic";
 import { useCompetitorName, useStore } from "@/lib/store";
 import type { AnyRecord, DigitalFeature, DigitalStatus } from "@/lib/types";
 import { useState } from "react";
+import { AudienceMap } from "./AudienceMap";
+import { BriefGenerator } from "./BriefGenerator";
 import { DigitalPresence, SocialMetricsAndKpi, compact, latest } from "./DigitalPresence";
 import { ContentStrategySection, SocialSection } from "./SocialMedia";
 import { Btn, Card, DataTable, Empty, EvidenceBadge, ExportBtns, SectionTitle, cx } from "../ui";
 
-const SUBTABS = ["Digital Presence", "Social Media", "E-Commerce", "Contents Strategy"] as const;
+const SUBTABS = ["Digital Presence", "Social Media", "E-Commerce", "Contents Strategy", "Audience & Value", "Campaign Brief"] as const;
 type SubTab = (typeof SUBTABS)[number];
 const SUB_STYLE: Record<SubTab, { I: LucideIcon; c: string; d: string }> = {
   "Digital Presence": { I: Globe, c: "#00B4D4", d: "Kehadiran kanal & fitur" },
   "Social Media": { I: Share2, c: "#C463D6", d: "Heatmap & perbandingan" },
   "E-Commerce": { I: ShoppingCart, c: "#FF9500", d: "Marketplace & aplikasi" },
   "Contents Strategy": { I: Clapperboard, c: "#16C45A", d: "Pesan & performa konten" },
+  "Audience & Value": { I: UsersRound, c: "#FFD400", d: "Peta segmen interaktif" },
+  "Campaign Brief": { I: FilePenLine, c: "#FF6B8A", d: "Susun, edit, unduh Word" },
 };
 const ECOM_FEATURES: DigitalFeature[] = ["Shopee", "Tokopedia", "B2B Marketplace / e-Catalog", "WhatsApp Commerce", "Digital Quotation", "Kalkulator Material", "Katalog Produk Online", "AI Chatbot / Omnichannel", "Registrasi Pelanggan", "Registrasi Garansi"];
 
@@ -49,6 +53,7 @@ export function DigitalTab() {
   const digitalEvents = data.events.filter((e) => e.category === "Digital & E-Commerce");
   const content = digitalEvents.filter((e) => e.eventType === "Content & Community");
   const [sub, setSub] = useState<SubTab>("Digital Presence");
+  const [briefFor, setBriefFor] = useState("");
 
   return (
     <div className="space-y-5">
@@ -61,7 +66,7 @@ export function DigitalTab() {
           return (
             <button
               key={t}
-              onClick={() => setSub(t)}
+              onClick={() => (setBriefFor(""), setSub(t))}
               aria-pressed={on}
               className={cx("flex items-center gap-2.5 rounded-md border-2 px-3.5 py-2 text-left transition", on ? "shadow-lg" : "hover:brightness-125")}
               style={{ borderColor: on ? c : `${c}66`, background: on ? c : `${c}1A`, boxShadow: on ? `0 0 18px -4px ${c}` : undefined }}
@@ -124,6 +129,9 @@ export function DigitalTab() {
 
         </>
       )}
+
+      {sub === "Audience & Value" && <AudienceMap onBrief={(s) => (setBriefFor(s), setSub("Campaign Brief"), window.scrollTo({ top: 0 }))} />}
+      {sub === "Campaign Brief" && <BriefGenerator segment={briefFor} />}
 
       {sub === "Social Media" && (
         <SocialSection>

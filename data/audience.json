@@ -1,0 +1,732 @@
+{
+ "asOf": "2026-12-22",
+ "note": "Segmen dan kebutuhan adalah hipotesis analis dari sinyal publik, belum hasil riset pelanggan. Pesan pesaing ditautkan ke record bukti. Bukti BlueScope dikutip dari situs resmi nsbluescope.com/id.",
+ "proofs": [
+  {
+   "id": "pf-zinc",
+   "text": "ZINCALUME® steel tersedia dalam AZ150 dan AZ200, garansi karat hingga 25 tahun",
+   "url": "https://www.nsbluescope.com/id/en/our-brands/zincalume",
+   "terms": true
+  },
+  {
+   "id": "pf-colorbond",
+   "text": "COLORBOND® steel: garansi karat hingga 35 tahun dan warna hingga 12 tahun",
+   "url": "https://www.nsbluescope.com/id/en/our-brands/colorbond",
+   "terms": true
+  },
+  {
+   "id": "pf-zacs",
+   "text": "BlueScope Zacs® memakai AZ100, garansi karat hingga 10 tahun dan warna hingga 5 tahun",
+   "url": "https://www.nsbluescope.com/id/en/our-brands/bluescope-zacs",
+   "terms": true
+  },
+  {
+   "id": "pf-truecore",
+   "text": "TRUECORE® steel untuk rangka memakai AZ150, garansi karat hingga 30 tahun",
+   "url": "https://www.nsbluescope.com/id/en/our-brands/truecore",
+   "terms": true
+  },
+  {
+   "id": "pf-precise",
+   "text": "TRUECORE® steel: dimensi presisi, ringan, tidak terbakar",
+   "url": "https://www.nsbluescope.com/id/en/our-brands/truecore",
+   "terms": false
+  },
+  {
+   "id": "pf-cert",
+   "text": "Produk sesuai ISO 9001:2015, ISO 14001:2015, SNI 8305:2019 dan SNI 4096:2007",
+   "url": "https://www.nsbluescope.com/id/en/homeowner",
+   "terms": false
+  },
+  {
+   "id": "pf-colour",
+   "text": "COLORBOND® steel: 15 warna terinspirasi alam dengan teknologi THERMATECH® yang memantulkan panas matahari",
+   "url": "https://www.nsbluescope.com/id/en/our-brands/colorbond",
+   "terms": false
+  },
+  {
+   "id": "pf-zacscool",
+   "text": "BlueScope Zacs® Cool memantulkan panas dan membantu menjaga suhu atap lebih rendah",
+   "url": "https://www.nsbluescope.com/id/en/our-brands/bluescope-zacs",
+   "terms": false
+  },
+  {
+   "id": "pf-local",
+   "text": "ZINCALUME® steel diproduksi di Indonesia dengan teknologi BlueScope Steel Limited",
+   "url": "https://www.nsbluescope.com/id/en/our-brands/zincalume",
+   "terms": false
+  },
+  {
+   "id": "pf-years",
+   "text": "Lebih dari 30 tahun pengalaman teknologi lapisan di Indonesia",
+   "url": "https://www.nsbluescope.com/id/en/our-brands/zincalume",
+   "terms": false
+  },
+  {
+   "id": "pf-shop",
+   "text": "Tutorial belanja Steel Solutions by BlueScope dari pendaftaran hingga pemesanan",
+   "url": "https://www.youtube.com/watch?v=EDFPQPXnVnI",
+   "terms": false
+  },
+  {
+   "id": "pf-wa",
+   "text": "Layanan WhatsApp resmi untuk pemilik rumah, UKM dan aplikator",
+   "url": "https://www.nsbluescope.com/id/en/contact-us",
+   "terms": false
+  },
+  {
+   "id": "pf-award",
+   "text": "Steel Architecture Award 2026 dan portofolio proyek untuk komunitas arsitek",
+   "url": "https://www.nsbluescope.com/id/en/projects",
+   "terms": false
+  },
+  {
+   "id": "pf-library",
+   "text": "E-Library resmi memuat datasheet dan panduan perawatan produk",
+   "url": "https://www.nsbluescope.com/id/en/e-library",
+   "terms": false
+  }
+ ],
+ "needs": [
+  {
+   "id": "n-karat",
+   "label": "Tahan karat dan umur pakai jelas"
+  },
+  {
+   "id": "n-hitung",
+   "label": "Hitungan material dan biaya"
+  },
+  {
+   "id": "n-pasang",
+   "label": "Mudah dipasang dan dilatih"
+  },
+  {
+   "id": "n-pasok",
+   "label": "Stok, harga dan pengiriman pasti"
+  },
+  {
+   "id": "n-sistem",
+   "label": "Sistem lengkap dan cepat dibangun"
+  },
+  {
+   "id": "n-estetika",
+   "label": "Warna, desain dan rumah sejuk"
+  },
+  {
+   "id": "n-spek",
+   "label": "Spesifikasi dan sertifikasi jelas"
+  }
+ ],
+ "messages": [
+  {
+   "id": "m-hapi",
+   "competitorId": "kencana",
+   "text": "Pelatihan aplikator bersama HAPI di banyak kota",
+   "needs": [
+    "n-pasang"
+   ],
+   "segments": [
+    "aplikator",
+    "kontraktor"
+   ],
+   "events": [
+    "EV-2026-11-011",
+    "EV-2026-10-012"
+   ]
+  },
+  {
+   "id": "m-kalk",
+   "competitorId": "kencana",
+   "text": "Kalkulator biaya dan artikel kebutuhan material rumah",
+   "needs": [
+    "n-hitung"
+   ],
+   "segments": [
+    "aplikator",
+    "kontraktor",
+    "rumah"
+   ],
+   "events": [
+    "EV-2026-12-023",
+    "EV-2026-12-007"
+   ]
+  },
+  {
+   "id": "m-karat",
+   "competitorId": "kencana",
+   "text": "Edukasi karat dan lapisan AZ100",
+   "needs": [
+    "n-karat",
+    "n-spek"
+   ],
+   "segments": [
+    "aplikator",
+    "kontraktor",
+    "rumah",
+    "developer"
+   ],
+   "events": [
+    "EV-2026-11-020",
+    "EV-2026-12-003"
+   ]
+  },
+  {
+   "id": "m-desain",
+   "competitorId": "kencana",
+   "text": "Baja ringan untuk interior dan karya seni",
+   "needs": [
+    "n-estetika"
+   ],
+   "segments": [
+    "arsitek"
+   ],
+   "events": [
+    "EV-2026-12-002",
+    "EV-2026-12-038"
+   ]
+  },
+  {
+   "id": "m-zigma",
+   "competitorId": "kencana",
+   "text": "Sistem struktur ZIGMA dengan pesan tahan gempa",
+   "needs": [
+    "n-sistem"
+   ],
+   "segments": [
+    "developer",
+    "arsitek",
+    "kontraktor"
+   ],
+   "events": [
+    "EV-2026-11-001"
+   ]
+  },
+  {
+   "id": "m-app",
+   "competitorId": "tatalogam",
+   "text": "Sistem atap terintegrasi dengan aplikasi pesan, hitung dan garansi",
+   "needs": [
+    "n-sistem",
+    "n-hitung",
+    "n-pasok"
+   ],
+   "segments": [
+    "aplikator",
+    "rumah",
+    "kontraktor"
+   ],
+   "events": [
+    "EV-2026-12-004",
+    "EV-2026-12-017"
+   ]
+  },
+  {
+   "id": "m-lgsf",
+   "competitorId": "tatalogam",
+   "text": "Rumah cepat Domus Fastrack dan akses e-catalog REI",
+   "needs": [
+    "n-sistem",
+    "n-pasok"
+   ],
+   "segments": [
+    "developer"
+   ],
+   "events": [
+    "EV-2026-08-016",
+    "EV-2026-12-006"
+   ]
+  },
+  {
+   "id": "m-stok",
+   "competitorId": "regional",
+   "text": "Penawaran digital, stok dan harga tampil di katalog",
+   "needs": [
+    "n-pasok"
+   ],
+   "segments": [
+    "aplikator",
+    "kontraktor",
+    "rollformer"
+   ],
+   "events": [
+    "EV-2026-12-009",
+    "EV-2026-12-028"
+   ]
+  },
+  {
+   "id": "m-xtra",
+   "competitorId": "sarana",
+   "text": "Cat tahan cuaca tropis dengan tabel umur pakai",
+   "needs": [
+    "n-karat",
+    "n-estetika",
+    "n-spek"
+   ],
+   "segments": [
+    "rollformer",
+    "arsitek"
+   ],
+   "events": [
+    "EV-2026-12-033"
+   ]
+  },
+  {
+   "id": "m-coil",
+   "competitorId": "alexindo",
+   "text": "Kapasitas besar dan rentang lapisan coil",
+   "needs": [
+    "n-pasok",
+    "n-spek"
+   ],
+   "segments": [
+    "rollformer"
+   ],
+   "events": [
+    "EV-2025-11-034"
+   ]
+  }
+ ],
+ "values": [
+  {
+   "id": "v-lapisan",
+   "label": "Lapisan tepat untuk tiap lokasi",
+   "needs": [
+    "n-karat",
+    "n-spek"
+   ],
+   "segments": [
+    "aplikator",
+    "kontraktor",
+    "rumah",
+    "developer",
+    "arsitek",
+    "rollformer"
+   ],
+   "proofs": [
+    "pf-zinc",
+    "pf-colorbond",
+    "pf-zacs"
+   ]
+  },
+  {
+   "id": "v-standar",
+   "label": "Garansi dan standar yang bisa dicek",
+   "needs": [
+    "n-spek",
+    "n-karat"
+   ],
+   "segments": [
+    "kontraktor",
+    "developer",
+    "arsitek",
+    "rollformer",
+    "rumah"
+   ],
+   "proofs": [
+    "pf-cert",
+    "pf-library"
+   ]
+  },
+  {
+   "id": "v-rangka",
+   "label": "Rangka presisi untuk kerja lebih cepat",
+   "needs": [
+    "n-pasang",
+    "n-sistem"
+   ],
+   "segments": [
+    "aplikator",
+    "kontraktor",
+    "developer",
+    "arsitek"
+   ],
+   "proofs": [
+    "pf-precise",
+    "pf-truecore"
+   ]
+  },
+  {
+   "id": "v-warna",
+   "label": "Warna awet dan rumah lebih sejuk",
+   "needs": [
+    "n-estetika"
+   ],
+   "segments": [
+    "rumah",
+    "arsitek",
+    "rollformer"
+   ],
+   "proofs": [
+    "pf-colour",
+    "pf-zacscool",
+    "pf-award"
+   ]
+  },
+  {
+   "id": "v-beli",
+   "label": "Mudah tanya dan beli secara resmi",
+   "needs": [
+    "n-pasok"
+   ],
+   "segments": [
+    "aplikator",
+    "kontraktor",
+    "rumah",
+    "developer"
+   ],
+   "proofs": [
+    "pf-shop",
+    "pf-wa"
+   ]
+  },
+  {
+   "id": "v-lokal",
+   "label": "Produksi lokal, pengalaman 30+ tahun",
+   "needs": [
+    "n-pasok",
+    "n-spek"
+   ],
+   "segments": [
+    "rollformer",
+    "developer"
+   ],
+   "proofs": [
+    "pf-local",
+    "pf-years"
+   ]
+  }
+ ],
+ "segments": [
+  {
+   "id": "aplikator",
+   "name": "Aplikator",
+   "color": "#00B4D4",
+   "who": "Tukang dan tim pemasang rangka serta atap",
+   "needs": [
+    "n-pasang",
+    "n-karat",
+    "n-hitung",
+    "n-pasok"
+   ],
+   "statement": "Material yang presisi dan jelas lapisannya, sehingga pekerjaan lebih rapi dan lebih mudah dipertanggungjawabkan ke pelanggan.",
+   "channels": [
+    "TikTok",
+    "YouTube",
+    "WhatsApp",
+    "Event / pelatihan"
+   ],
+   "ideas": [
+    {
+     "t": "Video pendek: cara membaca kode lapisan dan ketebalan pada baja ringan",
+     "c": [
+      "TikTok",
+      "YouTube",
+      "Instagram"
+     ]
+    },
+    {
+     "t": "Demo pemasangan rangka langkah demi langkah oleh aplikator",
+     "c": [
+      "TikTok",
+      "YouTube",
+      "Event / pelatihan"
+     ]
+    },
+    {
+     "t": "Kartu saku pilihan lapisan sesuai lokasi untuk dibagikan di grup",
+     "c": [
+      "WhatsApp",
+      "Event / pelatihan"
+     ]
+    },
+    {
+     "t": "Cerita aplikator tentang pekerjaan yang selesai dengan baik",
+     "c": [
+      "TikTok",
+      "Instagram",
+      "Facebook"
+     ]
+    }
+   ],
+   "validate": [
+    "Apa alasan utama aplikator memilih merek saat ini?",
+    "Seberapa sering aplikator menentukan merek, bukan pemilik rumah?"
+   ]
+  },
+  {
+   "id": "kontraktor",
+   "name": "Kontraktor",
+   "color": "#3F8CFF",
+   "who": "Kontraktor kecil dan menengah untuk rumah, ruko dan gudang",
+   "needs": [
+    "n-pasok",
+    "n-hitung",
+    "n-spek",
+    "n-sistem"
+   ],
+   "statement": "Spesifikasi dan standar yang jelas dengan jalur pembelian resmi, sehingga proyek lebih mudah direncanakan.",
+   "channels": [
+    "YouTube",
+    "WhatsApp",
+    "Facebook",
+    "Event / pelatihan"
+   ],
+   "ideas": [
+    {
+     "t": "Panduan membandingkan penawaran: samakan dulu ketebalan, mutu baja dan lapisan",
+     "c": [
+      "YouTube",
+      "Facebook",
+      "WhatsApp"
+     ]
+    },
+    {
+     "t": "Tutorial singkat pendaftaran hingga pemesanan di Steel Solution",
+     "c": [
+      "YouTube",
+      "WhatsApp"
+     ]
+    },
+    {
+     "t": "Studi kasus satu proyek dari spesifikasi hingga selesai",
+     "c": [
+      "YouTube",
+      "Facebook",
+      "Instagram",
+      "LinkedIn"
+     ]
+    },
+    {
+     "t": "Sesi tanya jawab teknis bersama tim BlueScope",
+     "c": [
+      "Event / pelatihan",
+      "Instagram"
+     ]
+    }
+   ],
+   "validate": [
+    "Faktor apa yang paling menentukan: harga, stok, tempo bayar atau spesifikasi?",
+    "Dokumen apa yang diminta pemilik proyek?"
+   ]
+  },
+  {
+   "id": "developer",
+   "name": "Developer",
+   "color": "#C463D6",
+   "who": "Pengembang perumahan dan tim pengadaannya",
+   "needs": [
+    "n-sistem",
+    "n-pasok",
+    "n-spek",
+    "n-karat"
+   ],
+   "statement": "Material bersertifikat dari produsen dengan produksi lokal, sehingga mutu rumah lebih mudah dijelaskan kepada pembeli.",
+   "channels": [
+    "LinkedIn",
+    "Email",
+    "Event / pelatihan",
+    "WhatsApp"
+   ],
+   "ideas": [
+    {
+     "t": "Lembar fakta satu halaman: standar, garansi dan pilihan lapisan",
+     "c": [
+      "Email",
+      "LinkedIn",
+      "WhatsApp"
+     ]
+    },
+    {
+     "t": "Kunjungan pabrik atau sesi teknis untuk tim pengadaan",
+     "c": [
+      "Event / pelatihan",
+      "Email"
+     ]
+    },
+    {
+     "t": "Seri konten risiko atap setelah serah terima dan cara mencegahnya",
+     "c": [
+      "LinkedIn",
+      "YouTube"
+     ]
+    },
+    {
+     "t": "Video proyek perumahan yang memakai material BlueScope",
+     "c": [
+      "LinkedIn",
+      "YouTube",
+      "Instagram"
+     ]
+    }
+   ],
+   "validate": [
+    "Siapa yang memutuskan merek: pengadaan, perencana atau kontraktor?",
+    "Seberapa penting kecepatan bangun dibanding biaya?"
+   ]
+  },
+  {
+   "id": "arsitek",
+   "name": "Arsitek",
+   "color": "#FF9500",
+   "who": "Arsitek dan konsultan yang menulis spesifikasi",
+   "needs": [
+    "n-estetika",
+    "n-spek",
+    "n-karat"
+   ],
+   "statement": "Pilihan warna dan bentuk yang luas dengan data teknis yang siap dimasukkan ke spesifikasi.",
+   "channels": [
+    "Instagram",
+    "LinkedIn",
+    "YouTube",
+    "Event / pelatihan"
+   ],
+   "ideas": [
+    {
+     "t": "Seri proyek pilihan: konsep, profil atap dan alasan memilih warna",
+     "c": [
+      "Instagram",
+      "LinkedIn",
+      "YouTube"
+     ]
+    },
+    {
+     "t": "Paket data teknis dan contoh teks spesifikasi yang mudah diunduh",
+     "c": [
+      "LinkedIn",
+      "Email"
+     ]
+    },
+    {
+     "t": "Diskusi bersama peserta penghargaan arsitektur baja",
+     "c": [
+      "YouTube",
+      "Event / pelatihan",
+      "Instagram"
+     ]
+    },
+    {
+     "t": "Papan inspirasi warna untuk iklim tropis",
+     "c": [
+      "Instagram"
+     ]
+    }
+   ],
+   "validate": [
+    "Format data teknis apa yang paling sering dipakai arsitek?",
+    "Kapan dalam proses desain merek atap ditentukan?"
+   ]
+  },
+  {
+   "id": "rumah",
+   "name": "Pemilik rumah",
+   "color": "#16C45A",
+   "who": "Pemilik rumah yang membangun atau mengganti atap",
+   "needs": [
+    "n-karat",
+    "n-estetika",
+    "n-hitung",
+    "n-pasok"
+   ],
+   "statement": "Atap yang tahan cuaca tropis dan membantu rumah lebih sejuk, dengan garansi yang jelas syaratnya.",
+   "channels": [
+    "Instagram",
+    "TikTok",
+    "YouTube",
+    "Facebook"
+   ],
+   "ideas": [
+    {
+     "t": "Video pendek: tanda atap mulai berkarat dan apa yang harus dicek",
+     "c": [
+      "TikTok",
+      "Instagram",
+      "YouTube"
+     ]
+    },
+    {
+     "t": "Sebelum dan sesudah ganti atap pada rumah nyata",
+     "c": [
+      "Instagram",
+      "TikTok",
+      "Facebook"
+     ]
+    },
+    {
+     "t": "Penjelasan sederhana: beda garansi karat dan garansi warna",
+     "c": [
+      "YouTube",
+      "Instagram",
+      "Facebook"
+     ]
+    },
+    {
+     "t": "Lima pertanyaan sebelum membeli atap baja",
+     "c": [
+      "Facebook",
+      "TikTok",
+      "WhatsApp"
+     ]
+    }
+   ],
+   "validate": [
+    "Apakah pemilik rumah memilih merek sendiri atau mengikuti saran tukang?",
+    "Mana yang lebih penting: sejuk, tahan karat atau harga?"
+   ]
+  },
+  {
+   "id": "rollformer",
+   "name": "Roll former & distributor",
+   "color": "#FFD400",
+   "who": "Pengolah coil dan distributor baja lapis",
+   "needs": [
+    "n-pasok",
+    "n-spek",
+    "n-karat",
+    "n-estetika"
+   ],
+   "statement": "Bahan baku konsisten dari produsen berpengalaman, dengan merek yang membantu penjualan ke pelanggan akhir.",
+   "channels": [
+    "Email",
+    "LinkedIn",
+    "WhatsApp",
+    "Event / pelatihan"
+   ],
+   "ideas": [
+    {
+     "t": "Panduan penyimpanan dan penanganan coil",
+     "c": [
+      "YouTube",
+      "WhatsApp",
+      "Email"
+     ]
+    },
+    {
+     "t": "Cerita mitra yang memakai logo Steel Supplied by BlueScope",
+     "c": [
+      "LinkedIn",
+      "YouTube",
+      "Email"
+     ]
+    },
+    {
+     "t": "Sesi teknis tentang lapisan, cat dan pengujian",
+     "c": [
+      "Event / pelatihan"
+     ]
+    },
+    {
+     "t": "Materi penjualan siap pakai untuk pelanggan mitra",
+     "c": [
+      "WhatsApp",
+      "Email"
+     ]
+    }
+   ],
+   "validate": [
+    "Apa yang paling memengaruhi pilihan pemasok coil?",
+    "Dukungan pemasaran apa yang paling membantu mitra?"
+   ]
+  }
+ ]
+}

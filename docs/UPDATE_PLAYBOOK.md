@@ -55,6 +55,10 @@ Dashboard tidak live; data hanya berubah ketika run ini (atau impor manual) mela
 4c. Visual Content Strategy (`data/content_visuals.json`): bila strategi di Drive berubah, ganti contoh visual per merek
    (2–3 item: video YouTube yang menjadi dasar strategi → thumbnail `i.ytimg.com/vi/<id>/hqdefault.jpg`; tanpa video → screenshot
    situs resmi ke `public/content/`). Jangan screenshot Instagram/Facebook (login wall).
+4d. Audience & Value + Campaign Brief (`data/audience.json`): bila ada event baru yang relevan untuk suatu segmen, tambahkan id-nya
+   ke `messages[].events` (atau buat pesan baru dengan `needs` dan `segments`). `proofs` hanya dari halaman resmi BlueScope;
+   cek ulang angka garansinya minimal sebulan sekali dan perbarui `asOf`. Jangan memuat budget, target, atau rencana internal (repo publik).
+   Kebutuhan segmen tetap ditulis sebagai hipotesis sampai ada riset pelanggan.
 5. Perbarui `meta.json`: `lastSuccessfulUpdate` (tanggal run), `updateNote` (ringkas apa yang dicek dan yang gagal diakses),
    `nextScheduledUpdate` (Senin berikutnya 08:00 WIB).
 6. Jaga format JSON: `indent=1`, `ensure_ascii=False`, newline di akhir file.

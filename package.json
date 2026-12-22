@@ -10,6 +10,7 @@
     "gen:map": "node scripts/gen-map.mjs"
   },
   "dependencies": {
+    "docx": "^9.19.0",
     "lucide-react": "^1.92.0",
     "next": "^15.5.31",
     "papaparse": "^5.7.2",

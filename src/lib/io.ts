@@ -10,7 +10,7 @@ function flatten(rows: Record<string, unknown>[]) {
   return rows.map((r) => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, flat(v)])));
 }
 
-function download(blob: Blob, name: string) {
+export function download(blob: Blob, name: string) {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = name;

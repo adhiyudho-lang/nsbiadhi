@@ -21,6 +21,7 @@ import { useEffect, useMemo, useState } from "react";
 import { CONFIDENCE, EVIDENCE, IMPACTS, INTEL_CATEGORIES, PRIORITIES, PRODUCT_CATEGORIES, REGIONS, SOURCE_TYPES, TITLE } from "@/lib/constants";
 import { DATASET_KEYS, DATASET_LABEL } from "@/lib/data";
 import { EMPTY_FILTERS, activeFilterCount, fmtDate, type Filters } from "@/lib/logic";
+import { getLang, setLang, translate, useLang } from "@/lib/i18n";
 import { useCompetitorName, useStore } from "@/lib/store";
 import type { AnyRecord } from "@/lib/types";
 import { Btn, EvidenceBadge, cx } from "./ui";
@@ -129,10 +130,25 @@ export function Header({ onSearch }: { onSearch: () => void }) {
               <Settings2 className="h-4 w-4" /> Editor
             </Btn>
           </span>
+          <LangSwitch />
         </div>
       </div>
       <Ticker />
     </header>
+  );
+}
+
+/** EN / ID switch; the choice is remembered in this browser. */
+function LangSwitch() {
+  const lang = useLang();
+  return (
+    <div data-no-i18n role="group" aria-label="Language / Bahasa" className="flex h-10 shrink-0 items-center gap-0.5 rounded-md border border-line bg-card p-1">
+      {(["en", "id"] as const).map((l) => (
+        <button key={l} onClick={() => setLang(l)} aria-pressed={lang === l} title={l === "en" ? "Switch to English" : "Ganti ke Bahasa Indonesia"} className={cx("h-full rounded-sm px-2 text-xs font-bold uppercase transition-colors", lang === l ? "bg-cyan text-[#04121F]" : "text-muted hover:text-ink")}>
+          {l}
+        </button>
+      ))}
+    </div>
   );
 }
 
@@ -230,6 +246,12 @@ export function FilterBar() {
   );
 }
 
+/** Record text for search; in English mode the translated text is searchable too. */
+function searchText(r: AnyRecord) {
+  const vals = Object.values(r).flat().filter((v) => v != null && typeof v !== "object").map(String);
+  return (JSON.stringify(r) + " " + (getLang() === "en" ? vals.map(translate).join(" ") : "")).toLowerCase();
+}
+
 export function SearchModal({ onClose }: { onClose: () => void }) {
   const { all, open } = useStore();
   const name = useCompetitorName();
@@ -240,7 +262,7 @@ export function SearchModal({ onClose }: { onClose: () => void }) {
     const out: { ds: (typeof DATASET_KEYS)[number]; r: AnyRecord; label: string }[] = [];
     for (const k of DATASET_KEYS) {
       for (const r of all[k] as unknown as AnyRecord[]) {
-        const blob = JSON.stringify(r).toLowerCase() + " " + name(r.competitorId as string).toLowerCase();
+        const blob = searchText(r) + " " + name(r.competitorId as string).toLowerCase();
         if (blob.includes(s)) out.push({ ds: k, r, label: String(r.title ?? r.name ?? r.productName ?? r.offer ?? r.feature ?? r.label ?? r.id) });
       }
     }

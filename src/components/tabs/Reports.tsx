@@ -4,6 +4,7 @@ import { useState } from "react";
 import { INTEL_CATEGORIES, TITLE } from "@/lib/constants";
 import { fmtDate, pressureIndex, rankEvents, scoreRecommendations } from "@/lib/logic";
 import { exportXLSX } from "@/lib/io";
+import { tr } from "@/lib/i18n";
 import { useCompetitorName, useStore } from "@/lib/store";
 import type { CompetitorEvent } from "@/lib/types";
 import { Btn, Card, Empty, EvidenceBadge, Pill, SectionTitle, Tag } from "../ui";
@@ -37,7 +38,9 @@ export function ReportsTab() {
       ...recs.map((r, i) => `${i + 1}. [${r.priority}] ${r.action} (Owner: ${r.owner}; target ${fmtDate(r.targetDate)})`),
       "",
       `Indeks tekanan kompetitif: ${pressureIndex(a) ?? "n/a"} (periode lalu ${pressureIndex(b) ?? "n/a"})`,
-    ].join("\n");
+    ]
+      .map(tr)
+      .join("\n");
   };
 
   const diff = (x: CompetitorEvent[], y: CompetitorEvent[]) => x.filter((e) => !y.some((f) => f.id === e.id));

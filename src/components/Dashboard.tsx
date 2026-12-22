@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { StoreProvider, useStore } from "@/lib/store";
+import { initLang } from "@/lib/i18n";
 import { TITLE } from "@/lib/constants";
 import { fmtDate } from "@/lib/logic";
 import { Drawer } from "./Drawer";
@@ -34,6 +35,7 @@ function Body({ tab }: { tab: TabId }) {
 export function App() {
   const [tab, setTab] = useState<TabId>("overview");
   const [search, setSearch] = useState(false);
+  useEffect(initLang, []);
   useEffect(() => {
     const read = () => {
       const h = window.location.hash.replace("#", "") as TabId;

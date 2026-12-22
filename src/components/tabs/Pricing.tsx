@@ -53,7 +53,7 @@ function NormalizationCalculator() {
           Basis harga
           <select className={inp} value={basis} onChange={(e) => setBasis(e.target.value as PriceBasis)}>
             {["per batang", "per lembar", "per meter lari", "per m² nominal"].map((b) => (
-              <option key={b}>{b}</option>
+              <option key={b} value={b}>{b}</option>
             ))}
           </select>
         </label>
@@ -228,9 +228,9 @@ export function PricingTab() {
         ))}
         <select value={channel} onChange={(e) => setChannel(e.target.value)} className="h-8 rounded-sm border border-line bg-card px-2 text-xs text-ink">
           <option value="">Semua channel</option>
-          <option>Retail</option>
-          <option>Wholesale</option>
-          <option>Project</option>
+          <option value="Retail">Retail</option>
+          <option value="Wholesale">Wholesale</option>
+          <option value="Project">Project</option>
         </select>
         {region && (
           <Btn onClick={() => setRegion("")} active>

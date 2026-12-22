@@ -119,7 +119,7 @@ export function StrategyTab() {
                 editor ? (
                   <select value={String(r.status)} onClick={(e) => e.stopPropagation()} onChange={(e) => upsert("recommendations", [{ ...r, status: e.target.value }])} className="rounded-sm border border-line bg-bg px-1 py-0.5 text-xs text-ink">
                     {STATUSES.map((s) => (
-                      <option key={s}>{s}</option>
+                      <option key={s} value={s}>{s}</option>
                     ))}
                   </select>
                 ) : (

@@ -58,6 +58,11 @@ Dashboard tidak live; data hanya berubah ketika run ini (atau impor manual) mela
 5. Perbarui `meta.json`: `lastSuccessfulUpdate` (tanggal run), `updateNote` (ringkas apa yang dicek dan yang gagal diakses),
    `nextScheduledUpdate` (Senin berikutnya 08:00 WIB).
 6. Jaga format JSON: `indent=1`, `ensure_ascii=False`, newline di akhir file.
+6b. Terjemahan Inggris (tombol EN / ID): jalankan `node --no-warnings scripts/i18n-check.mjs`. Setiap teks yang muncul harus
+   diberi terjemahan di `data/i18n_en.json` (`"kunci": "English"`) sampai hasilnya OK. Di kunci, angka/tanggal/harga ditulis `{}`;
+   jumlah `{}` di terjemahan harus sama (`{0}`, `{1}` bila urutannya berubah) dan `{*}` mewakili nama apa pun.
+   Pemeriksa ini memakai daftar kata Indonesia, jadi baca juga hasil `--all` untuk teks pendek yang baru.
+   Nama merek, alamat dan judul sumber dibiarkan asli. Terjemahan tidak boleh mengubah tingkat bukti atau kepastian klaim.
 7. `npm run build` harus lolos. Jika gagal, perbaiki atau batalkan perubahan; jangan push build rusak.
 8. Commit (`Weekly update YYYY-MM-DD`) dan push. Jika tidak ada temuan baru, tetap perbarui `meta`
    dan ringkasan laporan dengan "tidak ada perubahan terverifikasi".
